@@ -38,7 +38,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
@@ -46,9 +45,6 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
-
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 import java.util.Optional;
 import java.util.Random;
@@ -58,7 +54,6 @@ import java.util.concurrent.CompletableFuture;
 public class CreateBitterballen {
 
     public static final String MOD_ID = "create_bic_bit";
-    public static final Logger LOGGER = LogManager.getLogger();
     public static final CreateRegistrate REGISTRATE = CreateRegistrate.create(CreateBitterballen.MOD_ID)
         .defaultCreativeTab((ResourceKey<CreativeModeTab>) null)
         .setTooltipModifierFactory(item ->
@@ -68,7 +63,7 @@ public class CreateBitterballen {
 
     public static final Random RANDOM = new Random();
 
-    public CreateBitterballen(IEventBus eventBus, ModContainer modContainer) {
+    public CreateBitterballen(IEventBus eventBus) {
         REGISTRATE.registerEventListeners(eventBus);
         FluidRegistry.register();
         EntityRegistry.register(eventBus);

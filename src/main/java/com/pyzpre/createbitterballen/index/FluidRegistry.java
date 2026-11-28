@@ -55,20 +55,20 @@ public class FluidRegistry {
 
     public static final FluidEntry<BaseFlowingFluid.Flowing> KETCHUP =
         REGISTRATE.standardFluid("ketchup", SolidRenderedPlaceableFluidType.create(0x9B1C1D, fogDistance))
-        .lang("Ketchup")
-        .properties(b -> b
-            .viscosity(1500)
-            .density(1400))
-        .fluidProperties(p -> p
-            .levelDecreasePerBlock(2)
-            .tickRate(25)
-            .slopeFindDistance(3)
-            .explosionResistance(100f))
-        .source(BaseFlowingFluid.Source::new)
-        .bucket()
-        .tag(AllTags.AllItemTags.UPRIGHT_ON_BELT.tag)
-        .build()
-        .register();
+            .lang("Ketchup")
+            .properties(b -> b
+                .viscosity(1500)
+                .density(1400))
+            .fluidProperties(p -> p
+                .levelDecreasePerBlock(2)
+                .tickRate(25)
+                .slopeFindDistance(3)
+                .explosionResistance(100f))
+            .source(BaseFlowingFluid.Source::new)
+            .bucket()
+            .tag(AllTags.AllItemTags.UPRIGHT_ON_BELT.tag)
+            .build()
+            .register();
 
     public static final FluidEntry<BaseFlowingFluid.Flowing> MAYONNAISE =
         REGISTRATE.standardFluid("mayonnaise", SolidRenderedPlaceableFluidType.create(0xC9C79C, fogDistance))
@@ -104,10 +104,11 @@ public class FluidRegistry {
             .register();
     @SuppressWarnings("unused")
     public static final FluidEntry<VirtualFluid> STAMPPOT = REGISTRATE.virtualFluid("stamppot")
-            .lang("Stamppot")
-            .register();
+        .lang("Stamppot")
+        .register();
 
-    public static void register() {}
+    public static void register() {
+    }
 
     public static void registerFluidInteractions() {
         FluidInteractionRegistry.addInteraction(NeoForgeMod.LAVA_TYPE.value(), new FluidInteractionRegistry.InteractionInformation(
