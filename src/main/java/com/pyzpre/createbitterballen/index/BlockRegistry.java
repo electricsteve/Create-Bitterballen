@@ -83,7 +83,7 @@ public class BlockRegistry {
             .lang("Young Cheese")
             .item(AssemblyOperatorBlockItem::new)
             .transform(ItemModelGen.blockItemGenerated())
-            .blockstate((i1, i2) -> {})
+            .blockstate(BlockstateGen::cheese)
             .register();
     public static final BlockEntry<CheeseBlock> WAXED_YOUNG_CHEESE =
         REGISTRATE.block("waxed_young_cheese", props -> new CheeseBlock(props, CheeseBlock.AgingState.YOUNG, true))
