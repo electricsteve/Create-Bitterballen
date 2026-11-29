@@ -1,4 +1,4 @@
-package com.pyzpre.createbitterballen.datagen;
+package com.pyzpre.createbitterballen.datagen.registrate;
 
 import com.pyzpre.createbitterballen.block.CBSunflowerBlock;
 import com.tterrag.registrate.providers.loot.RegistrateBlockLootTables;

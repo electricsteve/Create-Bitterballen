@@ -4,32 +4,25 @@ import static com.pyzpre.createbitterballen.CreateBitterballen.REGISTRATE;
 import static com.simibubi.create.foundation.data.ModelGen.customItemModel;
 import static com.simibubi.create.foundation.data.TagGen.pickaxeOnly;
 
+import com.pyzpre.createbitterballen.block.CBSunflowerBlock;
 import com.pyzpre.createbitterballen.block.CheeseBlock;
 import com.pyzpre.createbitterballen.block.mechanicalfryer.MechanicalFryer;
-import com.pyzpre.createbitterballen.block.CBSunflowerBlock;
-import com.pyzpre.createbitterballen.datagen.BlockstateGen;
-import com.pyzpre.createbitterballen.datagen.LootTableGen;
+import com.pyzpre.createbitterballen.datagen.registrate.BlockstateGen;
+import com.pyzpre.createbitterballen.datagen.registrate.ItemModelGen;
+import com.pyzpre.createbitterballen.datagen.registrate.LootTableGen;
 import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.processing.AssemblyOperatorBlockItem;
 import com.simibubi.create.foundation.data.AssetLookup;
 import com.simibubi.create.foundation.data.SharedProperties;
 import com.tterrag.registrate.util.entry.BlockEntry;
 
-import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.minecraft.world.level.storage.loot.LootPool;
-import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
 public class BlockRegistry {
     public static final BlockEntry<MechanicalFryer> MECHANICAL_FRYER =
@@ -56,8 +49,7 @@ public class BlockRegistry {
                 .mapColor(MapColor.PLANT)
                 .sound(SoundType.GRASS))
             .item()
-            .model((c, p) -> p.generated(c))
-            .build()
+            .transform(ItemModelGen.blockItemGenerated())
             .lang("Sunflower Seeds")
             .loot(LootTableGen::sunflower)
             .blockstate(BlockstateGen::sunflower)
@@ -69,9 +61,7 @@ public class BlockRegistry {
             .transform(pickaxeOnly())
             .lang("Unripe Cheese")
             .item(AssemblyOperatorBlockItem::new)
-//            .transform(customItemModel())
-            .model((i1, i2) -> {})
-            .build()
+            .transform(ItemModelGen.blockItemGenerated())
             .blockstate((i1, i2) -> {})
             .register();
     public static final BlockEntry<CheeseBlock> WAXED_UNRIPE_CHEESE =
@@ -81,9 +71,7 @@ public class BlockRegistry {
             .transform(pickaxeOnly())
             .lang("Waxed Unripe Cheese")
             .item(AssemblyOperatorBlockItem::new)
-//            .transform(customItemModel())
-            .model((i1, i2) -> {})
-            .build()
+            .transform(ItemModelGen.blockItemGenerated("waxed_"))
             .blockstate((i1, i2) -> {})
             .register();
     public static final BlockEntry<CheeseBlock> YOUNG_CHEESE =
@@ -93,9 +81,7 @@ public class BlockRegistry {
             .transform(pickaxeOnly())
             .lang("Young Cheese")
             .item(AssemblyOperatorBlockItem::new)
-//            .transform(customItemModel())
-            .model((i1, i2) -> {})
-            .build()
+            .transform(ItemModelGen.blockItemGenerated())
             .blockstate((i1, i2) -> {})
             .register();
     public static final BlockEntry<CheeseBlock> WAXED_YOUNG_CHEESE =
@@ -105,9 +91,7 @@ public class BlockRegistry {
             .transform(pickaxeOnly())
             .lang("Waxed Young Cheese")
             .item(AssemblyOperatorBlockItem::new)
-//            .transform(customItemModel())
-            .model((i1, i2) -> {})
-            .build()
+            .transform(ItemModelGen.blockItemGenerated("waxed_"))
             .blockstate((i1, i2) -> {})
             .register();
     public static final BlockEntry<CheeseBlock> AGED_CHEESE =
@@ -117,9 +101,7 @@ public class BlockRegistry {
             .transform(pickaxeOnly())
             .lang("Aged Cheese")
             .item(AssemblyOperatorBlockItem::new)
-//            .transform(customItemModel())
-            .model((i1, i2) -> {})
-            .build()
+            .transform(ItemModelGen.blockItemGenerated())
             .blockstate((i1, i2) -> {})
             .register();
     public static final BlockEntry<CheeseBlock> WAXED_AGED_CHEESE =
@@ -129,9 +111,7 @@ public class BlockRegistry {
             .transform(pickaxeOnly())
             .lang("Waxed Aged Cheese")
             .item(AssemblyOperatorBlockItem::new)
-//            .transform(customItemModel())
-            .model((i1, i2) -> {})
-            .build()
+            .transform(ItemModelGen.blockItemGenerated("waxed_"))
             .blockstate((i1, i2) -> {})
             .register();
 

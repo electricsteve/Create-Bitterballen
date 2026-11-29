@@ -1,4 +1,4 @@
-package com.pyzpre.createbitterballen.datagen;
+package com.pyzpre.createbitterballen.datagen.registrate;
 
 import static com.pyzpre.createbitterballen.block.CBSunflowerBlock.AGE;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF;
