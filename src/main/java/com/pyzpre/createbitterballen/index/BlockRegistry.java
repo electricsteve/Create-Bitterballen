@@ -7,6 +7,8 @@ import static com.simibubi.create.foundation.data.TagGen.pickaxeOnly;
 import com.pyzpre.createbitterballen.block.CheeseBlock;
 import com.pyzpre.createbitterballen.block.mechanicalfryer.MechanicalFryer;
 import com.pyzpre.createbitterballen.block.CBSunflowerBlock;
+import com.pyzpre.createbitterballen.datagen.BlockstateGen;
+import com.pyzpre.createbitterballen.datagen.LootTableGen;
 import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.processing.AssemblyOperatorBlockItem;
 import com.simibubi.create.foundation.data.AssetLookup;
@@ -43,22 +45,22 @@ public class BlockRegistry {
             .register();
     public static final BlockEntry<CBSunflowerBlock> SUNFLOWERSTEM =
         REGISTRATE.block("sunflower_seeds", CBSunflowerBlock::new)
-            .properties(p -> p.noOcclusion().strength(1.0f))
-            .properties(p -> p.sound(SoundType.GRASS))
-            .properties(p -> p.offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.DESTROY).noCollission().instabreak().mapColor(MapColor.PLANT))
+            .properties(p -> p
+                .offsetType(BlockBehaviour.OffsetType.XZ)
+                .ignitedByLava()
+                .noCollission()
+                .instabreak()
+                .noOcclusion()
+                .strength(1.0f)
+                .pushReaction(PushReaction.DESTROY)
+                .mapColor(MapColor.PLANT)
+                .sound(SoundType.GRASS))
             .item()
-            .model((i1, i2) -> {})
+            .model((c, p) -> p.generated(c))
             .build()
             .lang("Sunflower Seeds")
-            .loot((lootTables, block) -> lootTables.add(block,
-                LootTable.lootTable().withPool(lootTables.applyExplosionCondition(block,
-                    LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(block))
-                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(
-                            StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER)
-                        )))
-                )
-            ))
-            .blockstate((i1, i2) -> {})
+            .loot(LootTableGen::sunflower)
+            .blockstate(BlockstateGen::sunflower)
             .register();
     public static final BlockEntry<CheeseBlock> UNRIPE_CHEESE =
         REGISTRATE.block("unripe_cheese", props -> new CheeseBlock(props, CheeseBlock.AgingState.UNRIPE, false))
