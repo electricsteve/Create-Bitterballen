@@ -1,0 +1,6 @@
+{
+  "parent": "create_bic_bit:block/cheese",
+  "textures": {
+    "texture": "create_bic_bit:block/young_cheese"
+  }
+}

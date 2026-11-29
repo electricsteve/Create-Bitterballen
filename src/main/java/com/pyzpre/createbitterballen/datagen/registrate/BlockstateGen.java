@@ -4,11 +4,14 @@ import static com.pyzpre.createbitterballen.block.CBSunflowerBlock.AGE;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF;
 
 import com.pyzpre.createbitterballen.block.CBSunflowerBlock;
+import com.pyzpre.createbitterballen.block.CheeseBlock;
 import com.tterrag.registrate.providers.DataGenContext;
 import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 
 public class BlockstateGen {
@@ -29,6 +32,14 @@ public class BlockstateGen {
                     };
                 }
             });
+    }
+
+    public static void cheese(DataGenContext<Block, CheeseBlock> c, RegistrateBlockstateProvider p) {
+        ResourceLocation texture = p.blockTexture(c.get());
+        if (texture.getPath().contains("waxed_"))
+            texture = ResourceLocation.fromNamespaceAndPath(texture.getNamespace(), texture.getPath().replace("waxed_", ""));
+        BlockModelBuilder model = p.models().singleTexture(c.getName(), p.modLoc("block/cheese"), texture);
+        p.getVariantBuilder(c.get()).partialState().setModels(new ConfiguredModel(model));
     }
 
     private static ConfiguredModel[] sunflower(RegistrateBlockstateProvider p, int i) {

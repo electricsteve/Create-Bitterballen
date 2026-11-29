@@ -62,7 +62,7 @@ public class BlockRegistry {
             .lang("Unripe Cheese")
             .item(AssemblyOperatorBlockItem::new)
             .transform(ItemModelGen.blockItemGenerated())
-            .blockstate((i1, i2) -> {})
+            .blockstate(BlockstateGen::cheese)
             .register();
     public static final BlockEntry<CheeseBlock> WAXED_UNRIPE_CHEESE =
         REGISTRATE.block("waxed_unripe_cheese", props -> new CheeseBlock(props, CheeseBlock.AgingState.UNRIPE, true))
@@ -72,7 +72,7 @@ public class BlockRegistry {
             .lang("Waxed Unripe Cheese")
             .item(AssemblyOperatorBlockItem::new)
             .transform(ItemModelGen.blockItemGenerated("waxed_"))
-            .blockstate((i1, i2) -> {})
+            .blockstate(BlockstateGen::cheese)
             .register();
     public static final BlockEntry<CheeseBlock> YOUNG_CHEESE =
         REGISTRATE.block("young_cheese", props -> new CheeseBlock(props, CheeseBlock.AgingState.YOUNG, false))
@@ -92,7 +92,7 @@ public class BlockRegistry {
             .lang("Waxed Young Cheese")
             .item(AssemblyOperatorBlockItem::new)
             .transform(ItemModelGen.blockItemGenerated("waxed_"))
-            .blockstate((i1, i2) -> {})
+            .blockstate(BlockstateGen::cheese)
             .register();
     public static final BlockEntry<CheeseBlock> AGED_CHEESE =
         REGISTRATE.block("aged_cheese", props -> new CheeseBlock(props, CheeseBlock.AgingState.AGED, false))
@@ -102,7 +102,7 @@ public class BlockRegistry {
             .lang("Aged Cheese")
             .item(AssemblyOperatorBlockItem::new)
             .transform(ItemModelGen.blockItemGenerated())
-            .blockstate((i1, i2) -> {})
+            .blockstate(BlockstateGen::cheese)
             .register();
     public static final BlockEntry<CheeseBlock> WAXED_AGED_CHEESE =
         REGISTRATE.block("waxed_aged_cheese", props -> new CheeseBlock(props, CheeseBlock.AgingState.AGED, true))
@@ -112,7 +112,7 @@ public class BlockRegistry {
             .lang("Waxed Aged Cheese")
             .item(AssemblyOperatorBlockItem::new)
             .transform(ItemModelGen.blockItemGenerated("waxed_"))
-            .blockstate((i1, i2) -> {})
+            .blockstate(BlockstateGen::cheese)
             .register();
 
 
