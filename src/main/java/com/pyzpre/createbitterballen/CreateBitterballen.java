@@ -97,11 +97,9 @@ public class CreateBitterballen {
     }
 
 
-    @SuppressWarnings("deprecation")
     private void setupClient(final FMLClientSetupEvent event) {
         ItemBlockRenderTypes.setRenderLayer(FluidRegistry.FRYING_OIL.get(), RenderType.translucent());
         ItemBlockRenderTypes.setRenderLayer(FluidRegistry.FRYING_OIL.getSource(), RenderType.translucent());
-        ItemBlockRenderTypes.setRenderLayer(BlockRegistry.CRYSTALLISED_OIL.get(), RenderType.translucent());
         PonderIndex.addPlugin(new CBPonderPlugin());
     }
 

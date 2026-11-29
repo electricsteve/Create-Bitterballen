@@ -16,6 +16,7 @@ import com.simibubi.create.foundation.data.AssetLookup;
 import com.simibubi.create.foundation.data.SharedProperties;
 import com.tterrag.registrate.util.entry.BlockEntry;
 
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TransparentBlock;
@@ -121,9 +122,11 @@ public class BlockRegistry {
             .properties(p -> p.lightLevel(s -> 10))
             .properties(p -> p.instrument(NoteBlockInstrument.HAT).strength(1F).sound(SoundType.GLASS).noOcclusion().isValidSpawn((state, reader, pos, entity) -> false).isRedstoneConductor((state, world, pos) -> false).isSuffocating((state, reader, pos) -> false).isViewBlocking((state, reader, pos) -> false))
             .transform(pickaxeOnly())
-            .item()
-            .model((i1, i2) -> {})
-            .build()
+            .simpleItem()
+            .blockstate((c, p) -> {
+                TransparentBlock block = c.get();
+                p.simpleBlock(block, p.models().cubeAll(c.getName(), p.blockTexture(block)).renderType(RenderType.translucent().name));
+            })
             .lang("Crystallised Oil")
             .register();
 
