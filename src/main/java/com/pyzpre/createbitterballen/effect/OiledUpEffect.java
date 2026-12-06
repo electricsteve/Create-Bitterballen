@@ -69,10 +69,10 @@ public class OiledUpEffect extends MobEffect {
     }
 
     private void applyLevitationEffect(LivingEntity entity) {
+        if (!entity.isInRain()) return;
         MobEffectInstance levitation = new MobEffectInstance(MobEffects.LEVITATION, 20, 0);
         entity.addEffect(levitation);
 
-        // Only grant the advancement criterion if the entity is a player
         if (entity instanceof ServerPlayer serverPlayer)
             AdvancementRegistry.STEP3.awardTo(serverPlayer);
     }
