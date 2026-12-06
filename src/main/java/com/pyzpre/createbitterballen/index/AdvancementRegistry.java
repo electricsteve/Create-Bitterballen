@@ -25,7 +25,6 @@ import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
@@ -256,17 +255,6 @@ public class AdvancementRegistry implements DataProvider {
             return titleKey() + ".desc";
         }
 
-        public boolean isAlreadyAwardedTo(Player player) {
-            if (!(player instanceof ServerPlayer sp)) return true;
-            MinecraftServer server = sp.getServer();
-            if (server == null) return true;
-            AdvancementHolder advancement = server.getAdvancements().get(CreateBitterballen.asResource(id));
-            if (advancement == null) return true;
-            return sp.getAdvancements()
-                .getOrStartProgress(advancement)
-                .isDone();
-        }
-
         public void awardTo(Player player) {
             if (!(player instanceof ServerPlayer sp))
                 return;
@@ -361,10 +349,6 @@ public class AdvancementRegistry implements DataProvider {
                 return this;
             }
 
-            Builder whenBlockPlaced(Block block) {
-                return externalTrigger(ItemUsedOnLocationTrigger.TriggerInstance.placedBlock(block));
-            }
-
             Builder whenBlockPlaced(TagKey<Block> blockTag) {
                 return externalTrigger(ItemUsedOnLocationTrigger.TriggerInstance.placedBlock(
                     LocationCheck.checkLocation(LocationPredicate.Builder.location()
@@ -378,15 +362,6 @@ public class AdvancementRegistry implements DataProvider {
 
             Builder whenIconCollected() {
                 return externalTrigger(InventoryChangeTrigger.TriggerInstance.hasItems(icon.getItem()));
-            }
-
-            Builder whenItemCollected(ItemProviderEntry<?, ?> item) {
-                return whenItemCollected(item.asStack()
-                    .getItem());
-            }
-
-            Builder whenItemCollected(ItemLike itemProvider) {
-                return externalTrigger(InventoryChangeTrigger.TriggerInstance.hasItems(itemProvider));
             }
 
             Builder whenItemCollected(TagKey<Item> tag) {
