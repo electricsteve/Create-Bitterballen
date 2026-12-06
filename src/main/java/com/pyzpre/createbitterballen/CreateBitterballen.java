@@ -4,6 +4,7 @@ import static net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
 
 import com.pyzpre.createbitterballen.block.mechanicalfryer.MechanicalFryerEntity;
 import com.pyzpre.createbitterballen.datagen.CBBlockTagsProvider;
+import com.pyzpre.createbitterballen.datagen.CBItemTagsProvider;
 import com.pyzpre.createbitterballen.datagen.CBLootTableProvider;
 import com.pyzpre.createbitterballen.datagen.registrate.LangGen;
 import com.pyzpre.createbitterballen.events.EntityEffectHandler;
@@ -34,9 +35,11 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -124,6 +127,7 @@ public class CreateBitterballen {
         generator.addProvider(event.includeClient(), SoundsRegistry.provider(generator));
         generator.addProvider(event.includeServer(), new AdvancementRegistry(output, lookupProvider));
         generator.addProvider(event.includeServer(), new CBLootTableProvider(output, lookupProvider));
-        generator.addProvider(event.includeServer(), new CBBlockTagsProvider(output, lookupProvider, existingFileHelper));
+        TagsProvider<Block> blockTagsProvider = generator.addProvider(event.includeServer(), new CBBlockTagsProvider(output, lookupProvider, existingFileHelper));
+        generator.addProvider(event.includeServer(), new CBItemTagsProvider(output, lookupProvider, blockTagsProvider.contentsGetter(), existingFileHelper));
     }
 }

@@ -1,8 +1,0 @@
-{
-    "replace": false,
-    "values": [
-        "create_bic_bit:ketchup_bucket",
-        "create_bic_bit:mayonnaise_bucket",
-        "create_bic_bit:frying_oil_bucket"
-    ]
-}
