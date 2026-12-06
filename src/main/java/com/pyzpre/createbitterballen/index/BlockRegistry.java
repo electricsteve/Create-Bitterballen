@@ -51,7 +51,6 @@ public class BlockRegistry {
                 .sound(SoundType.GRASS))
             .item()
             .transform(ItemModelGen.blockItemGenerated())
-            .lang("Sunflower Seeds")
             .loot(LootTableGen::sunflower)
             .blockstate(BlockstateGen::sunflower)
             .register();

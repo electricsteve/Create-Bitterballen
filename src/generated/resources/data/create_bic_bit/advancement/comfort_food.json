@@ -1,0 +1,32 @@
+{
+  "parent": "create_bic_bit:spanish_inquisition",
+  "criteria": {
+    "0": {
+      "conditions": {
+        "item": {
+          "items": "create_bic_bit:mayonnaise_bottle"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.create_bic_bit.comfort_food.desc"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "create_bic_bit:mayonnaise_bottle"
+    },
+    "title": {
+      "translate": "advancement.create_bic_bit.comfort_food"
+    }
+  },
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

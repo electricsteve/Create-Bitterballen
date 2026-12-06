@@ -1,0 +1,32 @@
+{
+  "parent": "create_bic_bit:spanish_inquisition",
+  "criteria": {
+    "0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#create_bic_bit:wrapped_snacks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.create_bic_bit.wrapped_up.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:paper"
+    },
+    "title": {
+      "translate": "advancement.create_bic_bit.wrapped_up"
+    }
+  },
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

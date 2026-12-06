@@ -28,7 +28,7 @@ public class CreateBitterballenTabs {
 
     private static CreativeModeTab base(ResourceLocation id) {
         return CreativeModeTab.builder()
-            .title(Component.translatable("item_group.create_bic_bit.tabs"))
+            .title(Component.translatable("itemGroup.create_bic_bit"))
             .icon(STROOPWAFEL::asStack)
             .displayItems(CreateBitterballenTabs::buildBaseContents)
             .build();

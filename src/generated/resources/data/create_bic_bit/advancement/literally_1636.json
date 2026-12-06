@@ -1,0 +1,32 @@
+{
+  "parent": "create_bic_bit:spanish_inquisition",
+  "criteria": {
+    "0": {
+      "conditions": {
+        "item": {
+          "items": "#create_bic_bit:tulip"
+        }
+      },
+      "trigger": "minecraft:villager_trade"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.create_bic_bit.literally_1636.desc"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "minecraft:red_tulip"
+    },
+    "title": {
+      "translate": "advancement.create_bic_bit.literally_1636"
+    }
+  },
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

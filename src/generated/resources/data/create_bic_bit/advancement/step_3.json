@@ -1,0 +1,27 @@
+{
+  "parent": "create_bic_bit:fry_about_it",
+  "criteria": {
+    "0": {
+      "trigger": "create:step_3_builtin"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.create_bic_bit.step_3.desc"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "minecraft:elytra"
+    },
+    "title": {
+      "translate": "advancement.create_bic_bit.step_3"
+    }
+  },
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

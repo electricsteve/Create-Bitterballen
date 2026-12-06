@@ -1,0 +1,27 @@
+{
+  "parent": "create_bic_bit:stamppot",
+  "criteria": {
+    "0": {
+      "trigger": "create:fry_about_it_builtin"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.create_bic_bit.fry_about_it.desc"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "minecraft:ice"
+    },
+    "title": {
+      "translate": "advancement.create_bic_bit.fry_about_it"
+    }
+  },
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

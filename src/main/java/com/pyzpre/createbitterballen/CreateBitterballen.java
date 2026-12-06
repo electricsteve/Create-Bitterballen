@@ -3,10 +3,14 @@ package com.pyzpre.createbitterballen;
 import static net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
 
 import com.pyzpre.createbitterballen.block.mechanicalfryer.MechanicalFryerEntity;
+import com.pyzpre.createbitterballen.datagen.CBBlockTagsProvider;
 import com.pyzpre.createbitterballen.datagen.CBLootTableProvider;
+import com.pyzpre.createbitterballen.datagen.registrate.LangGen;
 import com.pyzpre.createbitterballen.events.EntityEffectHandler;
 import com.pyzpre.createbitterballen.events.LootTableInjections;
 import com.pyzpre.createbitterballen.events.SunflowerInteractionHandler;
+import com.pyzpre.createbitterballen.index.AdvancementRegistry;
+import com.pyzpre.createbitterballen.index.AdvancementTriggers;
 import com.pyzpre.createbitterballen.index.BlockEntityRegistry;
 import com.pyzpre.createbitterballen.index.BlockRegistry;
 import com.pyzpre.createbitterballen.index.EffectRegistry;
@@ -29,6 +33,7 @@ import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
@@ -45,6 +50,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 import java.util.Optional;
 import java.util.Random;
@@ -81,7 +87,9 @@ public class CreateBitterballen {
         eventBus.addListener(this::setupClient);
         eventBus.addListener(this::dataGen);
         eventBus.addListener(SoundsRegistry::register);
+        eventBus.addListener(this::onRegister);
         EVENT_BUS.register(SunflowerInteractionHandler.class);
+        LangGen.addLang(REGISTRATE);
     }
 
     @EventBusSubscriber(modid = CreateBitterballen.MOD_ID)
@@ -96,6 +104,12 @@ public class CreateBitterballen {
         event.enqueueWork(FluidRegistry::registerFluidInteractions);
     }
 
+    public void onRegister(final RegisterEvent event) {
+        if (event.getRegistry() == BuiltInRegistries.TRIGGER_TYPES) {
+            AdvancementRegistry.register();
+            AdvancementTriggers.register();
+        }
+    }
 
     private void setupClient(final FMLClientSetupEvent event) {
         ItemBlockRenderTypes.setRenderLayer(FluidRegistry.FRYING_OIL.get(), RenderType.translucent());
@@ -112,10 +126,10 @@ public class CreateBitterballen {
         PackOutput output = generator.getPackOutput();
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
-        generator.addProvider(
-            event.includeServer(),
-            new CBLootTableProvider(output, lookupProvider)
-        );
+        generator.addProvider(event.includeClient(), SoundsRegistry.provider(generator));
+        generator.addProvider(event.includeServer(), new AdvancementRegistry(output, lookupProvider));
+        generator.addProvider(event.includeServer(), new CBLootTableProvider(output, lookupProvider));
+        generator.addProvider(event.includeServer(), new CBBlockTagsProvider(output, lookupProvider, existingFileHelper));
     }
 
     public static void grantAdvancementCriterion(ServerPlayer player, String advancementID, String criterionKey) {

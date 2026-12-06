@@ -1,0 +1,36 @@
+{
+  "parent": "create_bic_bit:root",
+  "criteria": {
+    "0": {
+      "trigger": "create:lawn_defender_builtin"
+    },
+    "1": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:sunflower"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.create_bic_bit.lawn_defender.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:sunflower"
+    },
+    "title": {
+      "translate": "advancement.create_bic_bit.lawn_defender"
+    }
+  },
+  "requirements": [
+    [
+      "0",
+      "1"
+    ]
+  ]
+}

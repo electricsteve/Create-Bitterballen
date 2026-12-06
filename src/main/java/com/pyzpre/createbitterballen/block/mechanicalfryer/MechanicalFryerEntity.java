@@ -299,8 +299,8 @@ public class MechanicalFryerEntity extends FryerOperatingBlockEntity {
                 for (int slot = 0; slot < inputInv.getSlots(); slot++) {
                     ItemStack stackInSlot = inputInv.getStackInSlot(slot);
                     if (isIce(stackInSlot)) {
-                        causeExplosion();
                         inputInv.setStackInSlot(slot, ItemStack.EMPTY);
+                        causeExplosion();
                         break;
                     }
                 }
@@ -346,7 +346,7 @@ public class MechanicalFryerEntity extends FryerOperatingBlockEntity {
             AABB area = new AABB(worldPosition).inflate(radius);
             List<ServerPlayer> players = level.getEntitiesOfClass(ServerPlayer.class, area);
             for (ServerPlayer player : players) {
-                CreateBitterballen.grantAdvancementCriterion(player, "create_bic_bit:fry_about_it", "ice_exploded");
+                CreateBitterballen.grantAdvancementCriterion(player, "create_bic_bit:fry_about_it", "0");
             }
         }
     }

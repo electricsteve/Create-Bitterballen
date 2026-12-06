@@ -1,0 +1,43 @@
+{
+  "parent": "create_bic_bit:lawn_defender",
+  "criteria": {
+    "0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#create_bic_bit:snacks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "1": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#create_bic_bit:snacks_deepfried"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.create_bic_bit.local_snackbar.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create_bic_bit:frying_oil_bucket"
+    },
+    "title": {
+      "translate": "advancement.create_bic_bit.local_snackbar"
+    }
+  },
+  "requirements": [
+    [
+      "0",
+      "1"
+    ]
+  ]
+}

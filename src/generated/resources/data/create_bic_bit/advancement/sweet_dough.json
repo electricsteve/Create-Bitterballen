@@ -1,0 +1,32 @@
+{
+  "parent": "create_bic_bit:root",
+  "criteria": {
+    "0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "create_bic_bit:sweet_dough"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.create_bic_bit.sweet_dough.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create_bic_bit:sweet_dough"
+    },
+    "title": {
+      "translate": "advancement.create_bic_bit.sweet_dough"
+    }
+  },
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

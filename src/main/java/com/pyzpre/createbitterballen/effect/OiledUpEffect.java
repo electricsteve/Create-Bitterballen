@@ -74,7 +74,7 @@ public class OiledUpEffect extends MobEffect {
 
         // Only grant the advancement criterion if the entity is a player
         if (entity instanceof ServerPlayer serverPlayer)
-            CreateBitterballen.grantAdvancementCriterion(serverPlayer, "create_bic_bit:step_3", "got_levitation");
+            CreateBitterballen.grantAdvancementCriterion(serverPlayer, "create_bic_bit:step_3", "0");
     }
 
     private void maybeFallOffLadder(LivingEntity entity) {

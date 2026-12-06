@@ -1,0 +1,27 @@
+{
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "create_bic_bit:textures/screens/tulipbanner.png",
+    "description": {
+      "translate": "advancement.create_bic_bit.root.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create_bic_bit:bitterballen"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancement.create_bic_bit.root"
+    }
+  },
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

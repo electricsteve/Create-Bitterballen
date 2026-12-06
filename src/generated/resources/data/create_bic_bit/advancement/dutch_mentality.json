@@ -1,0 +1,32 @@
+{
+  "parent": "create_bic_bit:wrapped_up",
+  "criteria": {
+    "0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "create_bic_bit:crushed_nether_wart"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.create_bic_bit.dutch_mentality.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create_bic_bit:crushed_nether_wart"
+    },
+    "title": {
+      "translate": "advancement.create_bic_bit.dutch_mentality"
+    }
+  },
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

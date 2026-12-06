@@ -1,0 +1,32 @@
+{
+  "parent": "create_bic_bit:fish",
+  "criteria": {
+    "0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "create_bic_bit:stamppot_bowl"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.create_bic_bit.stamppot.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create_bic_bit:stamppot_bowl"
+    },
+    "title": {
+      "translate": "advancement.create_bic_bit.stamppot"
+    }
+  },
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}

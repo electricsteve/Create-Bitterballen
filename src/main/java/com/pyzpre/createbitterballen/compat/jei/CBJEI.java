@@ -75,6 +75,11 @@ public class CBJEI implements IModPlugin {
             allCategories.add(category);
             return category;
         }
+
+        @Override
+        public CreateRecipeCategory<T> build(String name, CreateRecipeCategory.Factory<T> factory) {
+            return build(CreateBitterballen.asResource(name), factory);
+        }
     }
 }
 

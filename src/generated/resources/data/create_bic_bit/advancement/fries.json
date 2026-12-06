@@ -1,0 +1,32 @@
+{
+  "parent": "create_bic_bit:local_snackbar",
+  "criteria": {
+    "0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "create_bic_bit:fries"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.create_bic_bit.fries.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create_bic_bit:fries"
+    },
+    "title": {
+      "translate": "advancement.create_bic_bit.fries"
+    }
+  },
+  "requirements": [
+    [
+      "0"
+    ]
+  ]
+}
