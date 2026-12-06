@@ -1,8 +1,8 @@
 package com.pyzpre.createbitterballen.events;
 
 
-import com.pyzpre.createbitterballen.CreateBitterballen;
 import com.pyzpre.createbitterballen.block.CBSunflowerBlock;
+import com.pyzpre.createbitterballen.index.AdvancementRegistry;
 import com.pyzpre.createbitterballen.index.BlockRegistry;
 
 import net.minecraft.core.BlockPos;
@@ -47,7 +47,7 @@ public class SunflowerInteractionHandler {
         );
         world.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 1.0F);
         if (player instanceof ServerPlayer serverPlayer)
-            CreateBitterballen.grantAdvancementCriterion(serverPlayer, "create_bic_bit:lawn_defender", "0");
+            AdvancementRegistry.LAWN_DEFENDER.awardTo(serverPlayer);
         event.setCancellationResult(InteractionResult.SUCCESS);
         event.setCanceled(true);
     }

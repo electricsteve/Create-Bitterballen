@@ -46,7 +46,6 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
-import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 public class AdvancementRegistry implements DataProvider {
@@ -59,7 +58,7 @@ public class AdvancementRegistry implements DataProvider {
 
     public static final List<CBAdvancement> ENTRIES = new ArrayList<>();
 
-    @SuppressWarnings("unused")
+    @SuppressWarnings({"unused"})
     public static final CBAdvancement START = null,
         ROOT = create("root", b -> b.icon(ItemRegistry.BITTERBALLEN)
             .title("Welcome to Bitterballen!")
@@ -172,8 +171,6 @@ public class AdvancementRegistry implements DataProvider {
     private static CBAdvancement create(String id, UnaryOperator<CBAdvancement.Builder> b) {
         return new CBAdvancement(id, b);
     }
-
-    // Datagen
 
     private final PackOutput output;
     private final CompletableFuture<HolderLookup.Provider> registries;

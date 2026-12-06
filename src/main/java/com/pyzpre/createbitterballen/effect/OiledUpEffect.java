@@ -1,6 +1,6 @@
 package com.pyzpre.createbitterballen.effect;
 
-import com.pyzpre.createbitterballen.CreateBitterballen;
+import com.pyzpre.createbitterballen.index.AdvancementRegistry;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
@@ -74,7 +74,7 @@ public class OiledUpEffect extends MobEffect {
 
         // Only grant the advancement criterion if the entity is a player
         if (entity instanceof ServerPlayer serverPlayer)
-            CreateBitterballen.grantAdvancementCriterion(serverPlayer, "create_bic_bit:step_3", "0");
+            AdvancementRegistry.STEP3.awardTo(serverPlayer);
     }
 
     private void maybeFallOffLadder(LivingEntity entity) {
@@ -98,9 +98,5 @@ public class OiledUpEffect extends MobEffect {
     @Override
     public void onEffectAdded(LivingEntity entity, int amplifier) {
         super.onEffectAdded(entity, amplifier);
-    }
-
-    @Override
-    public void onEffectStarted(LivingEntity entity, int amplifier) {
     }
 }

@@ -1,6 +1,6 @@
 package com.pyzpre.createbitterballen.block.mechanicalfryer;
 
-import com.pyzpre.createbitterballen.CreateBitterballen;
+import com.pyzpre.createbitterballen.index.AdvancementRegistry;
 import com.pyzpre.createbitterballen.index.BlockEntityRegistry;
 import com.pyzpre.createbitterballen.index.RecipeRegistry;
 import com.pyzpre.createbitterballen.index.SoundsRegistry;
@@ -17,14 +17,12 @@ import com.simibubi.create.foundation.item.SmartInventory;
 import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.math.VecHelper;
 import net.minecraft.MethodsReturnNonnullByDefault;
-import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.PlayerAdvancements;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
@@ -346,7 +344,7 @@ public class MechanicalFryerEntity extends FryerOperatingBlockEntity {
             AABB area = new AABB(worldPosition).inflate(radius);
             List<ServerPlayer> players = level.getEntitiesOfClass(ServerPlayer.class, area);
             for (ServerPlayer player : players) {
-                CreateBitterballen.grantAdvancementCriterion(player, "create_bic_bit:fry_about_it", "0");
+                AdvancementRegistry.FRY_ABOUT_IT.awardTo(player);
             }
         }
     }
