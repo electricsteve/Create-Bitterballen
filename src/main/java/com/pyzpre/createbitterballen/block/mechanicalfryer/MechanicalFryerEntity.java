@@ -1,9 +1,9 @@
 package com.pyzpre.createbitterballen.block.mechanicalfryer;
 
-import com.pyzpre.createbitterballen.index.AdvancementRegistry;
-import com.pyzpre.createbitterballen.index.BlockEntityRegistry;
-import com.pyzpre.createbitterballen.index.RecipeRegistry;
-import com.pyzpre.createbitterballen.index.SoundsRegistry;
+import com.pyzpre.createbitterballen.index.CBAdvancements;
+import com.pyzpre.createbitterballen.index.CBBlockEntities;
+import com.pyzpre.createbitterballen.index.CBRecipes;
+import com.pyzpre.createbitterballen.index.CBSounds;
 import com.simibubi.create.content.fluids.FluidFX;
 import com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
@@ -344,7 +344,7 @@ public class MechanicalFryerEntity extends FryerOperatingBlockEntity {
             AABB area = new AABB(worldPosition).inflate(radius);
             List<ServerPlayer> players = level.getEntitiesOfClass(ServerPlayer.class, area);
             for (ServerPlayer player : players) {
-                AdvancementRegistry.FRY_ABOUT_IT.awardTo(player);
+                CBAdvancements.FRY_ABOUT_IT.awardTo(player);
             }
         }
     }
@@ -430,7 +430,7 @@ public class MechanicalFryerEntity extends FryerOperatingBlockEntity {
     }
 
     private Optional<DeepFryingRecipe> findMatchingRecipe(Level level) {
-        for (RecipeHolder<? extends Recipe<?>> holder : level.getRecipeManager().getAllRecipesFor(RecipeRegistry.DEEP_FRYING.getType())) {
+        for (RecipeHolder<? extends Recipe<?>> holder : level.getRecipeManager().getAllRecipesFor(CBRecipes.DEEP_FRYING.getType())) {
             Recipe<?> recipe = holder.value();
             if (recipe instanceof DeepFryingRecipe deepFryingRecipe && matchesRecipe(deepFryingRecipe))
                 return Optional.of(deepFryingRecipe);
@@ -497,7 +497,7 @@ public class MechanicalFryerEntity extends FryerOperatingBlockEntity {
 
     @Override
     protected boolean matchStaticFilters(RecipeHolder<? extends Recipe<?>> holder) {
-        return holder.value().getType() == RecipeRegistry.DEEP_FRYING.getType();
+        return holder.value().getType() == CBRecipes.DEEP_FRYING.getType();
     }
 
 
@@ -534,7 +534,7 @@ public class MechanicalFryerEntity extends FryerOperatingBlockEntity {
         boolean slow = Math.abs(getSpeed()) < 65;
         if (slow && AnimationTickHolder.getTicks() % 2 == 0) return;
         if (runningTicks == 20) {
-            SoundsRegistry.FRYING.playAt(level, worldPosition, .75f, 1, true);
+            CBSounds.FRYING.playAt(level, worldPosition, .75f, 1, true);
             renderParticles();
         }
     }
@@ -542,7 +542,7 @@ public class MechanicalFryerEntity extends FryerOperatingBlockEntity {
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(
             Capabilities.ItemHandler.BLOCK,
-            BlockEntityRegistry.MECHANICAL_FRYER.get(),
+            CBBlockEntities.MECHANICAL_FRYER.get(),
             (blockEntity, context) -> blockEntity.inventoryHandler
         );
     }
@@ -553,7 +553,7 @@ public class MechanicalFryerEntity extends FryerOperatingBlockEntity {
         if (lastRecipe != null && isItemValidForRecipe(lastRecipe, stack)) return true;
 
         List<DeepFryingRecipe> recipes = level.getRecipeManager()
-            .getAllRecipesFor(RecipeRegistry.DEEP_FRYING.getType())
+            .getAllRecipesFor(CBRecipes.DEEP_FRYING.getType())
             .stream()
             .map(RecipeHolder::value)
             .toList();

@@ -1,7 +1,7 @@
 package com.pyzpre.createbitterballen.mixin;
 
 import com.pyzpre.createbitterballen.block.CBSunflowerBlock;
-import com.pyzpre.createbitterballen.index.BlockRegistry;
+import com.pyzpre.createbitterballen.index.CBBlocks;
 import com.simibubi.create.content.contraptions.actors.harvester.HarvesterMovementBehaviour;
 import com.simibubi.create.content.contraptions.behaviour.MovementContext;
 
@@ -74,11 +74,11 @@ public abstract class HarvesterMixin {
         world.setBlock(lowerPos, Blocks.AIR.defaultBlockState(), 18);
         world.setBlock(upperPos, Blocks.AIR.defaultBlockState(), 18);
 
-        BlockState lowerStemState = BlockRegistry.SUNFLOWERSTEM.get().defaultBlockState()
+        BlockState lowerStemState = CBBlocks.SUNFLOWERSTEM.get().defaultBlockState()
             .setValue(CBSunflowerBlock.AGE, 2)
             .setValue(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER);
 
-        BlockState upperStemState = BlockRegistry.SUNFLOWERSTEM.get().defaultBlockState()
+        BlockState upperStemState = CBBlocks.SUNFLOWERSTEM.get().defaultBlockState()
             .setValue(CBSunflowerBlock.AGE, 2)
             .setValue(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER);
 

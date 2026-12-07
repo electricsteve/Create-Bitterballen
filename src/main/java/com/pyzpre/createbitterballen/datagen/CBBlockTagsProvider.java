@@ -1,7 +1,7 @@
 package com.pyzpre.createbitterballen.datagen;
 
 import com.pyzpre.createbitterballen.CreateBitterballen;
-import com.pyzpre.createbitterballen.index.BlockRegistry;
+import com.pyzpre.createbitterballen.index.CBBlocks;
 import com.pyzpre.createbitterballen.index.CBTags;
 
 import net.minecraft.core.HolderLookup;
@@ -25,14 +25,14 @@ public class CBBlockTagsProvider extends BlockTagsProvider {
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         // ae2
         this.tag(AETags.GROWTH_ACCELERATABLE)
-            .add(BlockRegistry.SUNFLOWERSTEM.value());
+            .add(CBBlocks.SUNFLOWERSTEM.value());
         // mod
         this.tag(CBTags.Blocks.CHEESE.tag)
-            .add(BlockRegistry.UNRIPE_CHEESE.value())
-            .add(BlockRegistry.WAXED_UNRIPE_CHEESE.value())
-            .add(BlockRegistry.YOUNG_CHEESE.value())
-            .add(BlockRegistry.WAXED_YOUNG_CHEESE.value())
-            .add(BlockRegistry.AGED_CHEESE.value())
-            .add(BlockRegistry.WAXED_AGED_CHEESE.value());
+            .add(CBBlocks.UNRIPE_CHEESE.value())
+            .add(CBBlocks.WAXED_UNRIPE_CHEESE.value())
+            .add(CBBlocks.YOUNG_CHEESE.value())
+            .add(CBBlocks.WAXED_YOUNG_CHEESE.value())
+            .add(CBBlocks.AGED_CHEESE.value())
+            .add(CBBlocks.WAXED_AGED_CHEESE.value());
     }
 }

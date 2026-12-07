@@ -9,7 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import java.util.LinkedList;
 import java.util.List;
 
-public class AdvancementTriggers {
+public class CBAdvancementTriggers {
 
     private static final List<CriterionTriggerBase<?>> triggers = new LinkedList<>();
 

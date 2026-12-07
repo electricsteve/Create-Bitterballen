@@ -2,8 +2,8 @@ package com.pyzpre.createbitterballen.compat.jei;
 
 import com.pyzpre.createbitterballen.CreateBitterballen;
 import com.pyzpre.createbitterballen.block.mechanicalfryer.DeepFryingRecipe;
-import com.pyzpre.createbitterballen.index.BlockRegistry;
-import com.pyzpre.createbitterballen.index.RecipeRegistry;
+import com.pyzpre.createbitterballen.index.CBBlocks;
+import com.pyzpre.createbitterballen.index.CBRecipes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
@@ -35,10 +35,10 @@ public class CBJEI implements IModPlugin {
         allCategories.clear();
 
         new CategoryBuilder<>(DeepFryingRecipe.class)
-            .addTypedRecipes(RecipeRegistry.DEEP_FRYING)
-            .catalyst(BlockRegistry.MECHANICAL_FRYER::get)
+            .addTypedRecipes(CBRecipes.DEEP_FRYING)
+            .catalyst(CBBlocks.MECHANICAL_FRYER::get)
             .catalyst(AllBlocks.BASIN::get)
-            .doubleItemIcon(BlockRegistry.MECHANICAL_FRYER.get(), AllBlocks.BASIN.get())
+            .doubleItemIcon(CBBlocks.MECHANICAL_FRYER.get(), AllBlocks.BASIN.get())
             .emptyBackground(177, 103)
             .build("frying", FryingCategory::standard);
     }

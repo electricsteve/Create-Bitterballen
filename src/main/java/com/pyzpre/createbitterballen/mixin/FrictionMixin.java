@@ -1,6 +1,6 @@
 package com.pyzpre.createbitterballen.mixin;
 
-import com.pyzpre.createbitterballen.index.EffectRegistry;
+import com.pyzpre.createbitterballen.index.CBEffects;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
@@ -17,7 +17,7 @@ public abstract class FrictionMixin {
     @Redirect(method = "travel", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/world/level/block/state/BlockState;getFriction(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/Entity;)F"))
     private float redirectGetFriction(BlockState blockState, LevelReader level, BlockPos pos, Entity entity) {
-        if (entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(EffectRegistry.OILED_UP))
+        if (entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CBEffects.OILED_UP))
             return 0.99f;
         return blockState.getFriction(level, pos, entity);
     }

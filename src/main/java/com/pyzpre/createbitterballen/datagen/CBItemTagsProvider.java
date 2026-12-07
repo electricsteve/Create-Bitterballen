@@ -1,10 +1,10 @@
 package com.pyzpre.createbitterballen.datagen;
 
 import com.pyzpre.createbitterballen.CreateBitterballen;
-import com.pyzpre.createbitterballen.index.BlockRegistry;
+import com.pyzpre.createbitterballen.index.CBBlocks;
 import com.pyzpre.createbitterballen.index.CBTags;
-import com.pyzpre.createbitterballen.index.FluidRegistry;
-import com.pyzpre.createbitterballen.index.ItemRegistry;
+import com.pyzpre.createbitterballen.index.CBFluids;
+import com.pyzpre.createbitterballen.index.CBItems;
 
 import net.mehvahdjukaar.supplementaries.reg.ModTags;
 import net.minecraft.core.HolderLookup;
@@ -36,36 +36,36 @@ public class CBItemTagsProvider extends ItemTagsProvider {
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         // c
         this.tag(Tags.Items.BUCKETS_ENTITY_WATER)
-            .add(ItemRegistry.HERRING_BUCKET.value());
+            .add(CBItems.HERRING_BUCKET.value());
         this.tag(Tags.Items.FOODS_COOKED_FISH)
-            .add(ItemRegistry.COOKED_HERRING.value());
+            .add(CBItems.COOKED_HERRING.value());
         this.tag(Tags.Items.FOODS_RAW_FISH)
-            .add(ItemRegistry.RAW_HERRING.value());
+            .add(CBItems.RAW_HERRING.value());
         this.tag(CBTags.Items.FOODS_SAFE_RAW_FISH.tag)
-            .add(ItemRegistry.RAW_HERRING.value());
+            .add(CBItems.RAW_HERRING.value());
         this.tag(Tags.Items.BUCKETS)
-            .add(FluidRegistry.KETCHUP.getBucket().orElseThrow())
-            .add(FluidRegistry.MAYONNAISE.getBucket().orElseThrow())
-            .add(FluidRegistry.FRYING_OIL.getBucket().orElseThrow());
+            .add(CBFluids.KETCHUP.getBucket().orElseThrow())
+            .add(CBFluids.MAYONNAISE.getBucket().orElseThrow())
+            .add(CBFluids.FRYING_OIL.getBucket().orElseThrow());
         this.tag(CBTags.Items.CHEESE.tag)
-            .add(ItemRegistry.YOUNG_CHEESE_WEDGE.value())
-            .add(ItemRegistry.AGED_CHEESE_WEDGE.value());
+            .add(CBItems.YOUNG_CHEESE_WEDGE.value())
+            .add(CBItems.AGED_CHEESE_WEDGE.value());
         this.tag(Tags.Items.DRINKS)
-            .add(ItemRegistry.KETCHUP_BOTTLE.value())
-            .add(ItemRegistry.MAYONNAISE_BOTTLE.value())
-            .add(ItemRegistry.FRYING_OIL_BOTTLE.value());
+            .add(CBItems.KETCHUP_BOTTLE.value())
+            .add(CBItems.MAYONNAISE_BOTTLE.value())
+            .add(CBItems.FRYING_OIL_BOTTLE.value());
         this.tag(CBTags.Items.ICE.tag)
             .add(Items.ICE)
             .add(Items.PACKED_ICE)
             .add(Items.BLUE_ICE);
         this.tag(CBTags.Items.PAPER.tag)
-            .add(ItemRegistry.DIRTY_PAPER.value());
+            .add(CBItems.DIRTY_PAPER.value());
         this.tag(CBTags.Items.RAW_FISHES.tag)
             .addTag(Tags.Items.FOODS_RAW_FISH);
         this.tag(CBTags.Items.RAW_MEAT.tag)
             .addTag(Tags.Items.FOODS_RAW_MEAT);
         this.tag(Tags.Items.SEEDS)
-            .add(BlockRegistry.SUNFLOWERSTEM.asItem());
+            .add(CBBlocks.SUNFLOWERSTEM.asItem());
         // mod
         this.copy(CBTags.Blocks.CHEESE.tag, CBTags.Items.CHEESE_WHEEL.tag);
         this.tag(CBTags.Items.KETCHUP_INGREDIENT.tag)
@@ -79,15 +79,15 @@ public class CBItemTagsProvider extends ItemTagsProvider {
             .addOptional(fd("mutton_chops"))
             .addOptional(fd("ham"));
         this.tag(CBTags.Items.SNACKS.tag)
-            .add(ItemRegistry.BITTERBALLEN.value())
-            .add(ItemRegistry.FRIKANDEL.value())
-            .add(ItemRegistry.KROKET.value())
-            .add(ItemRegistry.FRIES.value())
-            .add(ItemRegistry.OLIEBOLLEN.value())
-            .add(ItemRegistry.ENDERBALL.value())
-            .add(ItemRegistry.CHURROS.value())
-            .add(ItemRegistry.CHEESE_SOUFFLE.value())
-            .add(ItemRegistry.EGGBALL.value());
+            .add(CBItems.BITTERBALLEN.value())
+            .add(CBItems.FRIKANDEL.value())
+            .add(CBItems.KROKET.value())
+            .add(CBItems.FRIES.value())
+            .add(CBItems.OLIEBOLLEN.value())
+            .add(CBItems.ENDERBALL.value())
+            .add(CBItems.CHURROS.value())
+            .add(CBItems.CHEESE_SOUFFLE.value())
+            .add(CBItems.EGGBALL.value());
         // TODO: move this to deepfried (just add an optional tag here)
         this.tag(CBTags.Items.SNACKS_DEEPFRIED.tag)
             .addOptional(df("corn_dog"))
@@ -110,21 +110,21 @@ public class CBItemTagsProvider extends ItemTagsProvider {
             .add(Items.ORANGE_TULIP)
             .addOptionalTag(CBTags.Items.BWG_FLOWERS_TULIPS.tag);
         this.tag(CBTags.Items.WRAPPED_SNACKS.tag)
-            .add(ItemRegistry.WRAPPED_FRIES.value())
-            .add(ItemRegistry.WRAPPED_CHURROS.value())
-            .add(ItemRegistry.WRAPPED_COATED_CHURROS.value())
-            .add(ItemRegistry.WRAPPED_STROOPWAFEL.value())
-            .add(ItemRegistry.WRAPPED_COATED_STROOPWAFEL.value());
+            .add(CBItems.WRAPPED_FRIES.value())
+            .add(CBItems.WRAPPED_CHURROS.value())
+            .add(CBItems.WRAPPED_COATED_CHURROS.value())
+            .add(CBItems.WRAPPED_STROOPWAFEL.value())
+            .add(CBItems.WRAPPED_COATED_STROOPWAFEL.value());
         // mc
         this.tag(ItemTags.CHICKEN_FOOD)
-            .add(BlockRegistry.SUNFLOWERSTEM.asItem());
+            .add(CBBlocks.SUNFLOWERSTEM.asItem());
         this.tag(ItemTags.FISHES)
-            .add(ItemRegistry.RAW_HERRING.value())
-            .add(ItemRegistry.COOKED_HERRING.value());
+            .add(CBItems.RAW_HERRING.value())
+            .add(CBItems.COOKED_HERRING.value());
         // supplementaries
         this.tag(ModTags.COOKIES)
-            .add(ItemRegistry.STROOPWAFEL.value())
-            .add(ItemRegistry.CHOCOLATE_GLAZED_STROOPWAFEL.value());
+            .add(CBItems.STROOPWAFEL.value())
+            .add(CBItems.CHOCOLATE_GLAZED_STROOPWAFEL.value());
     }
 
     private static TagKey<Item> cTag(String name) {

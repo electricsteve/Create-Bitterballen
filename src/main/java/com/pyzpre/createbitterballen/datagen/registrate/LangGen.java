@@ -1,10 +1,10 @@
 package com.pyzpre.createbitterballen.datagen.registrate;
 
 import com.pyzpre.createbitterballen.CreateBitterballen;
-import com.pyzpre.createbitterballen.index.AdvancementRegistry;
-import com.pyzpre.createbitterballen.index.EffectRegistry;
-import com.pyzpre.createbitterballen.index.EntityRegistry;
-import com.pyzpre.createbitterballen.index.SoundsRegistry;
+import com.pyzpre.createbitterballen.index.CBAdvancements;
+import com.pyzpre.createbitterballen.index.CBEffects;
+import com.pyzpre.createbitterballen.index.CBEntities;
+import com.pyzpre.createbitterballen.index.CBSounds;
 import com.pyzpre.createbitterballen.ponder.CBPonderPlugin;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.providers.ProviderType;
@@ -22,10 +22,10 @@ public class LangGen {
         registrate.addRawLang("itemGroup.create_bic_bit", "Create: Bitterballen");
         registrate.addRawLang("create_bic_bit.recipe.frying", "Frying");
 
-        registrate.addLang("effect", EffectRegistry.OILED_UP.getId(), "Oiled Up");
-        registrate.addLang("effect", EffectRegistry.UNANCHORED.getId(), "Unanchored");
+        registrate.addLang("effect", CBEffects.OILED_UP.getId(), "Oiled Up");
+        registrate.addLang("effect", CBEffects.UNANCHORED.getId(), "Unanchored");
 
-        registrate.addLang("entity", EntityRegistry.HERRING.getId(), "Herring");
+        registrate.addLang("entity", CBEntities.HERRING.getId(), "Herring");
 
         registrate.addLang("item", WRAPPED_TOOLTIP, "part1", "Wrapped ");
         registrate.addLang("item", WRAPPED_TOOLTIP, "part2", "items are consumed faster ");
@@ -37,8 +37,8 @@ public class LangGen {
         registrate.addDataGenerator(ProviderType.LANG, provider -> {
             BiConsumer<String, String> langConsumer = provider::add;
             providePonderLang(langConsumer);
-            SoundsRegistry.provideLang(langConsumer);
-            AdvancementRegistry.provideLang(langConsumer);
+            CBSounds.provideLang(langConsumer);
+            CBAdvancements.provideLang(langConsumer);
         });
     }
 

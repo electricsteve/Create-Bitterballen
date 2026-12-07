@@ -35,7 +35,7 @@ import java.util.function.Supplier;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 // TODO: what is this...
-public class SoundsRegistry {
+public class CBSounds {
     public static final Map<ResourceLocation, SoundEntry> ALL = new HashMap<>();
 
     public static final SoundEntry FRYING = create("frying").subtitle("Frying noises")

@@ -33,7 +33,7 @@ import java.util.function.Supplier;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
-public class FluidRegistry {
+public class CBFluids {
     private static final Supplier<Float> fogDistance = () -> 1f / 8f;
 
     public static final FluidEntry<BaseFlowingFluid.Flowing.Flowing> FRYING_OIL =
@@ -114,7 +114,7 @@ public class FluidRegistry {
         FluidInteractionRegistry.addInteraction(NeoForgeMod.LAVA_TYPE.value(), new FluidInteractionRegistry.InteractionInformation(
             FRYING_OIL.get().getFluidType(),
             fluidState -> fluidState.isSource() ?
-                Blocks.OBSIDIAN.defaultBlockState() : BlockRegistry.CRYSTALLISED_OIL.get().defaultBlockState()
+                Blocks.OBSIDIAN.defaultBlockState() : CBBlocks.CRYSTALLISED_OIL.get().defaultBlockState()
         ));
     }
 

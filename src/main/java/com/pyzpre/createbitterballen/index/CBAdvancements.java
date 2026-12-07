@@ -47,7 +47,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 
-public class AdvancementRegistry implements DataProvider {
+public class CBAdvancements implements DataProvider {
     // TODO: tags class
     private static final TagKey<Item> SNACKS = TagKey.create(Registries.ITEM, CreateBitterballen.asResource("snacks"));
     private static final TagKey<Item> SNACKS_DEEPFRIED = TagKey.create(Registries.ITEM, CreateBitterballen.asResource("snacks_deepfried"));
@@ -59,7 +59,7 @@ public class AdvancementRegistry implements DataProvider {
 
     @SuppressWarnings({"unused"})
     public static final CBAdvancement START = null,
-        ROOT = create("root", b -> b.icon(ItemRegistry.BITTERBALLEN)
+        ROOT = create("root", b -> b.icon(CBItems.BITTERBALLEN)
             .title("Welcome to Bitterballen!")
             .description("Bitterballin'")
             .awardedForFree()
@@ -71,39 +71,39 @@ public class AdvancementRegistry implements DataProvider {
             .or()
             .whenDefault()
             .whenIconCollected()),
-        FISH = create("fish", b -> b.icon(ItemRegistry.RAW_HERRING)
+        FISH = create("fish", b -> b.icon(CBItems.RAW_HERRING)
             .title("You Sir, are a Fish")
             .description("Catch a Herring")
             .after(ROOT)
             .whenIconCollected()),
-        SWEET_DOUGH = create("sweet_dough", b -> b.icon(ItemRegistry.SWEET_DOUGH)
+        SWEET_DOUGH = create("sweet_dough", b -> b.icon(CBItems.SWEET_DOUGH)
             .title("Beeyond Sweet")
             .description("Spout some Honey into dough")
             .after(ROOT)
             .whenIconCollected()),
-        LOCAL_SNACKBAR = create("local_snackbar", b -> b.icon(FluidRegistry.FRYING_OIL.getBucket().orElseThrow())
+        LOCAL_SNACKBAR = create("local_snackbar", b -> b.icon(CBFluids.FRYING_OIL.getBucket().orElseThrow())
             .title("The Perfect Rat Trap")
             .description("Deepfry a Snack")
             .after(LAWN_DEFENDER)
             .or()
             .whenItemCollected(SNACKS)
             .whenItemCollected(SNACKS_DEEPFRIED)),
-        SINTERKLAAS_KAPOENTJE = create("sinterklaas_kapoentje", b -> b.icon(ItemRegistry.SPECULAAS)
+        SINTERKLAAS_KAPOENTJE = create("sinterklaas_kapoentje", b -> b.icon(CBItems.SPECULAAS)
             .title("Sinterklaas Kapoentje")
             .description("Bake Your First Speculaas Cookie")
             .after(SWEET_DOUGH)
             .whenIconCollected()),
-        STAMPPOT = create("stamppot", b -> b.icon(ItemRegistry.STAMPPOT_BOWL)
+        STAMPPOT = create("stamppot", b -> b.icon(CBItems.STAMPPOT_BOWL)
             .title("But This isn't Stamppot?")
             .description("Prepare Stamppot by Pressing Carrots and Potatoes in a Basin")
             .after(FISH)
             .whenIconCollected()),
-        DOUGHLIGHTFUL = create("doughlightful", b -> b.icon(ItemRegistry.OLIEBOLLEN)
+        DOUGHLIGHTFUL = create("doughlightful", b -> b.icon(CBItems.OLIEBOLLEN)
             .title("Doughlightful Treat")
             .description("Enjoy your First Oliebollen")
             .after(SINTERKLAAS_KAPOENTJE)
             .whenIconCollected()),
-        FRIES = create("fries", b -> b.icon(ItemRegistry.FRIES)
+        FRIES = create("fries", b -> b.icon(CBItems.FRIES)
             .title("Not So 'French' After All")
             .description("Deepfry Fries")
             .after(LOCAL_SNACKBAR)
@@ -113,7 +113,7 @@ public class AdvancementRegistry implements DataProvider {
             .description("Deepfried Ice?")
             .special(CBAdvancement.TaskType.SECRET_CHALLENGE)
             .after(STAMPPOT)),
-        SPANISH_INQUISITION = create("spanish_inquisition", b -> b.icon(ItemRegistry.CHURROS)
+        SPANISH_INQUISITION = create("spanish_inquisition", b -> b.icon(CBItems.CHURROS)
             .title("Nobody Expects the Spanish Inquisition")
             .description("Deepfry Churros")
             .after(FRIES)
@@ -123,18 +123,18 @@ public class AdvancementRegistry implements DataProvider {
             .description("Cover Yourself in Oil")
             .special(CBAdvancement.TaskType.SECRET_CHALLENGE)
             .after(FRY_ABOUT_IT)),
-        TASTE_OF_TRADITION = create("tasteof_tradition", b -> b.icon(ItemRegistry.STROOPWAFEL)
+        TASTE_OF_TRADITION = create("tasteof_tradition", b -> b.icon(CBItems.STROOPWAFEL)
             .title("Taste of Tradition")
             .description("Bake your First Stroopwafel")
             .after(DOUGHLIGHTFUL)
             .whenIconCollected()),
-        COMFORT_FOOD = create("comfort_food", b -> b.icon(ItemRegistry.MAYONNAISE_BOTTLE)
+        COMFORT_FOOD = create("comfort_food", b -> b.icon(CBItems.MAYONNAISE_BOTTLE)
             .title("It's Comfort Food, Alright?")
             .description("Drink Mayonnaise")
             .special(CBAdvancement.TaskType.SECRET_CHALLENGE)
             .after(SPANISH_INQUISITION)
             .whenIconConsumed()),
-        ENDERBALL = create("enderball", b -> b.icon(ItemRegistry.ENDERBALL)
+        ENDERBALL = create("enderball", b -> b.icon(CBItems.ENDERBALL)
             .title("No Pondering this Orb")
             .description("Consume an Enderball to Unanchor Yourself")
             .special(CBAdvancement.TaskType.SECRET_CHALLENGE)
@@ -151,17 +151,17 @@ public class AdvancementRegistry implements DataProvider {
             .description("Some Snacks can be Wrapped in Paper to be Consumed Quicker")
             .after(SPANISH_INQUISITION)
             .whenItemCollected(WRAPPED_SNACKS)),
-        DUTCH_MENTALITY = create("dutch_mentality", b -> b.icon(ItemRegistry.CRUSHED_NETHER_WART)
+        DUTCH_MENTALITY = create("dutch_mentality", b -> b.icon(CBItems.CRUSHED_NETHER_WART)
             .title("Dutch Mentality")
             .description("Crush Nether Wart to Obtain Spices")
             .after(WRAPPED_UP)
             .whenIconCollected()),
-        CHEESE = create("cheese", b -> b.icon(ItemRegistry.YOUNG_CHEESE_WEDGE)
+        CHEESE = create("cheese", b -> b.icon(CBItems.YOUNG_CHEESE_WEDGE)
             .title("Feeling Gouda")
             .description("Place Down Cheese to Age it")
             .after(DUTCH_MENTALITY)
             .whenBlockPlaced(CHEESE_TAG)),
-        NETHER_NIBBLES = create("nether_nibbles", b -> b.icon(ItemRegistry.KRUIDNOTEN)
+        NETHER_NIBBLES = create("nether_nibbles", b -> b.icon(CBItems.KRUIDNOTEN)
             .title("Nether Nibbles!")
             .description("Bake Your First Kruidnoten")
             .after(DUTCH_MENTALITY)
@@ -174,7 +174,7 @@ public class AdvancementRegistry implements DataProvider {
     private final PackOutput output;
     private final CompletableFuture<HolderLookup.Provider> registries;
 
-    public AdvancementRegistry(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+    public CBAdvancements(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         this.output = output;
         this.registries = registries;
     }
@@ -237,14 +237,14 @@ public class AdvancementRegistry implements DataProvider {
             b.apply(createBuilder);
 
             if (!createBuilder.externalTrigger) {
-                builtinTrigger = AdvancementTriggers.addSimple(id + "_builtin");
+                builtinTrigger = CBAdvancementTriggers.addSimple(id + "_builtin");
                 mcBuilder.addCriterion("0", builtinTrigger.createCriterion(builtinTrigger.instance()));
             }
 
             if (createBuilder.type == TaskType.SECRET)
                 description += SECRET_SUFFIX;
 
-            AdvancementRegistry.ENTRIES.add(this);
+            CBAdvancements.ENTRIES.add(this);
         }
 
         private String titleKey() {
@@ -380,7 +380,7 @@ public class AdvancementRegistry implements DataProvider {
             }
 
             Builder whenDefault() {
-                builtinTrigger = AdvancementTriggers.addSimple(id + "_builtin");
+                builtinTrigger = CBAdvancementTriggers.addSimple(id + "_builtin");
                 return externalTrigger(builtinTrigger.createCriterion(builtinTrigger.instance()));
             }
 

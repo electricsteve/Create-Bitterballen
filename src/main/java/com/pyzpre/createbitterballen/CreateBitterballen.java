@@ -10,17 +10,17 @@ import com.pyzpre.createbitterballen.datagen.registrate.LangGen;
 import com.pyzpre.createbitterballen.events.EntityEffectHandler;
 import com.pyzpre.createbitterballen.events.LootTableInjections;
 import com.pyzpre.createbitterballen.events.SunflowerInteractionHandler;
-import com.pyzpre.createbitterballen.index.AdvancementRegistry;
-import com.pyzpre.createbitterballen.index.AdvancementTriggers;
-import com.pyzpre.createbitterballen.index.BlockEntityRegistry;
-import com.pyzpre.createbitterballen.index.BlockRegistry;
-import com.pyzpre.createbitterballen.index.EffectRegistry;
-import com.pyzpre.createbitterballen.index.EntityRegistry;
-import com.pyzpre.createbitterballen.index.FluidRegistry;
-import com.pyzpre.createbitterballen.index.ItemRegistry;
-import com.pyzpre.createbitterballen.index.PartialsRegistry;
-import com.pyzpre.createbitterballen.index.RecipeRegistry;
-import com.pyzpre.createbitterballen.index.SoundsRegistry;
+import com.pyzpre.createbitterballen.index.CBAdvancements;
+import com.pyzpre.createbitterballen.index.CBAdvancementTriggers;
+import com.pyzpre.createbitterballen.index.CBBlockEntities;
+import com.pyzpre.createbitterballen.index.CBBlocks;
+import com.pyzpre.createbitterballen.index.CBEffects;
+import com.pyzpre.createbitterballen.index.CBEntities;
+import com.pyzpre.createbitterballen.index.CBFluids;
+import com.pyzpre.createbitterballen.index.CBItems;
+import com.pyzpre.createbitterballen.index.CBPartials;
+import com.pyzpre.createbitterballen.index.CBRecipes;
+import com.pyzpre.createbitterballen.index.CBSounds;
 import com.pyzpre.createbitterballen.ponder.CBPonderPlugin;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.item.ItemDescription;
@@ -69,22 +69,22 @@ public class CreateBitterballen {
 
     public CreateBitterballen(IEventBus eventBus) {
         REGISTRATE.registerEventListeners(eventBus);
-        FluidRegistry.register();
-        EntityRegistry.register(eventBus);
-        SoundsRegistry.prepare();
-        PartialsRegistry.init();
-        BlockRegistry.register();
-        BlockEntityRegistry.register();
+        CBFluids.register();
+        CBEntities.register(eventBus);
+        CBSounds.prepare();
+        CBPartials.init();
+        CBBlocks.register();
+        CBBlockEntities.register();
         EVENT_BUS.register(new EntityEffectHandler());
-        ItemRegistry.register();
+        CBItems.register();
         LootTableInjections.register();
-        EffectRegistry.register(eventBus);
+        CBEffects.register(eventBus);
         CreateBitterballenTabs.register(eventBus);
-        RecipeRegistry.register(eventBus);
+        CBRecipes.register(eventBus);
         eventBus.addListener(this::setup);
         eventBus.addListener(this::setupClient);
         eventBus.addListener(this::dataGen);
-        eventBus.addListener(SoundsRegistry::register);
+        eventBus.addListener(CBSounds::register);
         eventBus.addListener(this::onRegister);
         EVENT_BUS.register(SunflowerInteractionHandler.class);
         LangGen.addLang(REGISTRATE);
@@ -99,19 +99,19 @@ public class CreateBitterballen {
     }
 
     private void setup(final FMLCommonSetupEvent event) {
-        event.enqueueWork(FluidRegistry::registerFluidInteractions);
+        event.enqueueWork(CBFluids::registerFluidInteractions);
     }
 
     public void onRegister(final RegisterEvent event) {
         if (event.getRegistry() == BuiltInRegistries.TRIGGER_TYPES) {
-            AdvancementRegistry.register();
-            AdvancementTriggers.register();
+            CBAdvancements.register();
+            CBAdvancementTriggers.register();
         }
     }
 
     private void setupClient(final FMLClientSetupEvent event) {
-        ItemBlockRenderTypes.setRenderLayer(FluidRegistry.FRYING_OIL.get(), RenderType.translucent());
-        ItemBlockRenderTypes.setRenderLayer(FluidRegistry.FRYING_OIL.getSource(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(CBFluids.FRYING_OIL.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(CBFluids.FRYING_OIL.getSource(), RenderType.translucent());
         PonderIndex.addPlugin(new CBPonderPlugin());
     }
 
@@ -124,8 +124,8 @@ public class CreateBitterballen {
         PackOutput output = generator.getPackOutput();
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
-        generator.addProvider(event.includeClient(), SoundsRegistry.provider(generator));
-        generator.addProvider(event.includeServer(), new AdvancementRegistry(output, lookupProvider));
+        generator.addProvider(event.includeClient(), CBSounds.provider(generator));
+        generator.addProvider(event.includeServer(), new CBAdvancements(output, lookupProvider));
         generator.addProvider(event.includeServer(), new CBLootTableProvider(output, lookupProvider));
         TagsProvider<Block> blockTagsProvider = generator.addProvider(event.includeServer(), new CBBlockTagsProvider(output, lookupProvider, existingFileHelper));
         generator.addProvider(event.includeServer(), new CBItemTagsProvider(output, lookupProvider, blockTagsProvider.contentsGetter(), existingFileHelper));

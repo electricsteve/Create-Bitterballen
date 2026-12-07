@@ -2,8 +2,8 @@ package com.pyzpre.createbitterballen.events;
 
 
 import com.pyzpre.createbitterballen.block.CBSunflowerBlock;
-import com.pyzpre.createbitterballen.index.AdvancementRegistry;
-import com.pyzpre.createbitterballen.index.BlockRegistry;
+import com.pyzpre.createbitterballen.index.CBAdvancements;
+import com.pyzpre.createbitterballen.index.CBBlocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -37,17 +37,17 @@ public class SunflowerInteractionHandler {
         BlockPos upperPartPos = isUpperPart ? pos : pos.above();
         world.setBlock(upperPartPos, Blocks.AIR.defaultBlockState(), 18);
         if (isUpperPart) pos = pos.below();
-        world.setBlock(pos, BlockRegistry.SUNFLOWERSTEM.get().defaultBlockState().setValue(CBSunflowerBlock.AGE, 2), 3);
+        world.setBlock(pos, CBBlocks.SUNFLOWERSTEM.get().defaultBlockState().setValue(CBSunflowerBlock.AGE, 2), 3);
         world.setBlock(
             pos.above(),
-            BlockRegistry.SUNFLOWERSTEM.get().defaultBlockState()
+            CBBlocks.SUNFLOWERSTEM.get().defaultBlockState()
                 .setValue(CBSunflowerBlock.HALF, DoubleBlockHalf.UPPER)
                 .setValue(CBSunflowerBlock.AGE, 2),
             3
         );
         world.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 1.0F);
         if (player instanceof ServerPlayer serverPlayer)
-            AdvancementRegistry.LAWN_DEFENDER.awardTo(serverPlayer);
+            CBAdvancements.LAWN_DEFENDER.awardTo(serverPlayer);
         event.setCancellationResult(InteractionResult.SUCCESS);
         event.setCanceled(true);
     }

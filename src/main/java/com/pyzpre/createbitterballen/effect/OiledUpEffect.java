@@ -1,6 +1,6 @@
 package com.pyzpre.createbitterballen.effect;
 
-import com.pyzpre.createbitterballen.index.AdvancementRegistry;
+import com.pyzpre.createbitterballen.index.CBAdvancements;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
@@ -74,7 +74,7 @@ public class OiledUpEffect extends MobEffect {
         entity.addEffect(levitation);
 
         if (entity instanceof ServerPlayer serverPlayer)
-            AdvancementRegistry.STEP3.awardTo(serverPlayer);
+            CBAdvancements.STEP3.awardTo(serverPlayer);
     }
 
     private void maybeFallOffLadder(LivingEntity entity) {

@@ -1,6 +1,6 @@
 package com.pyzpre.createbitterballen.entity;
 
-import com.pyzpre.createbitterballen.index.ItemRegistry;
+import com.pyzpre.createbitterballen.index.CBItems;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
@@ -60,7 +60,7 @@ public class HerringEntity extends AbstractSchoolingFish {
     @Override
     @Nonnull
     public ItemStack getBucketItemStack() {
-        return new ItemStack(ItemRegistry.HERRING_BUCKET.get());
+        return new ItemStack(CBItems.HERRING_BUCKET.get());
     }
 
     @Override

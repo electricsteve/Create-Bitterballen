@@ -11,7 +11,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-public class EffectRegistry {
+public class CBEffects {
     public static final DeferredRegister<MobEffect> MOB_EFFECTS =
         DeferredRegister.create(Registries.MOB_EFFECT, CreateBitterballen.MOD_ID);
 

@@ -2,7 +2,7 @@ package com.pyzpre.createbitterballen.block.mechanicalfryer;
 
 
 import com.mojang.serialization.MapCodec;
-import com.pyzpre.createbitterballen.index.RecipeRegistry;
+import com.pyzpre.createbitterballen.index.CBRecipes;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinRecipe;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
@@ -180,7 +180,7 @@ public class DeepFryingRecipe extends BasinRecipe {
     }
 
     public DeepFryingRecipe(ProcessingRecipeParams params) {
-        this(RecipeRegistry.DEEP_FRYING, params);
+        this(CBRecipes.DEEP_FRYING, params);
     }
 
     @Override

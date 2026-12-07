@@ -4,7 +4,7 @@ package com.pyzpre.createbitterballen.events;
 import com.pyzpre.createbitterballen.CreateBitterballen;
 import com.pyzpre.createbitterballen.entity.HerringModel;
 import com.pyzpre.createbitterballen.entity.HerringRenderer;
-import com.pyzpre.createbitterballen.index.EntityRegistry;
+import com.pyzpre.createbitterballen.index.CBEntities;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -16,7 +16,7 @@ public class ClientModEventSubscriber {
 
     @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(EntityRegistry.HERRING.get(), HerringRenderer::new);
+        event.registerEntityRenderer(CBEntities.HERRING.get(), HerringRenderer::new);
     }
 
     @SubscribeEvent

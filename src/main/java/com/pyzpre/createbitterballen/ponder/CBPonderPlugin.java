@@ -1,7 +1,7 @@
 package com.pyzpre.createbitterballen.ponder;
 
 import com.pyzpre.createbitterballen.CreateBitterballen;
-import com.pyzpre.createbitterballen.index.PonderIndex;
+import com.pyzpre.createbitterballen.index.CBPonders;
 
 import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
@@ -18,6 +18,6 @@ public class CBPonderPlugin implements PonderPlugin {
 
     @Override
     public void registerScenes(@NotNull PonderSceneRegistrationHelper<ResourceLocation> helper) {
-        PonderIndex.register(helper);
+        CBPonders.register(helper);
     }
 }

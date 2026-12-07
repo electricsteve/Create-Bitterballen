@@ -23,7 +23,7 @@ import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 
 import javax.annotation.Nullable;
 
-public class ItemRegistry {
+public class CBItems {
     public static final ItemEntry<Item> SWEET_DOUGH = simpleItem("sweet_dough");
     public static final ItemEntry<Item> BASKET = simpleItem("andesite_basket");
     public static final ItemEntry<Item> DIRTY_PAPER = simpleItem("dirty_paper");
@@ -182,7 +182,7 @@ public class ItemRegistry {
             .alwaysEdible()
             .nutrition(10)
             .saturationModifier(0.10f)
-            .effect(() -> new MobEffectInstance(EffectRegistry.UNANCHORED, 600, 0), 1F)
+            .effect(() -> new MobEffectInstance(CBEffects.UNANCHORED, 600, 0), 1F)
             .build()))
         .register();
     public static final ItemEntry<BottleItem> KETCHUP_BOTTLE = REGISTRATE.item("ketchup_bottle", BottleItem::new)
@@ -219,14 +219,14 @@ public class ItemRegistry {
         .properties(p -> p.stacksTo(16)
             .food((new FoodProperties.Builder())
                 .alwaysEdible()
-                .effect(() -> new MobEffectInstance(EffectRegistry.OILED_UP, 1200, 0), 1F)
+                .effect(() -> new MobEffectInstance(CBEffects.OILED_UP, 1200, 0), 1F)
                 .effect(() -> new MobEffectInstance(MobEffects.POISON, 200, 0), 1F)
                 .build()))
         .lang("Frying Oil Bottle")
         .register();
     public static final ItemEntry<DeferredSpawnEggItem> HERRING_SPAWN_EGG = REGISTRATE
         .item("herring_spawn_egg", props -> new DeferredSpawnEggItem(
-            EntityRegistry.HERRING,
+            CBEntities.HERRING,
             0x649999,
             0xb18a53,
             props))
@@ -235,7 +235,7 @@ public class ItemRegistry {
 
     public static final ItemEntry<MobBucketItem> HERRING_BUCKET = REGISTRATE.item("herring_bucket",
             properties -> new MobBucketItem(
-                EntityRegistry.HERRING.get(),
+                CBEntities.HERRING.get(),
                 Fluids.WATER,
                 SoundEvents.BUCKET_EMPTY_FISH,
                 properties.stacksTo(1)

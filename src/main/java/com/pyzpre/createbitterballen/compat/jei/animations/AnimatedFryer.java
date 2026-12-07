@@ -2,8 +2,8 @@ package com.pyzpre.createbitterballen.compat.jei.animations;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.pyzpre.createbitterballen.index.BlockRegistry;
-import com.pyzpre.createbitterballen.index.PartialsRegistry;
+import com.pyzpre.createbitterballen.index.CBBlocks;
+import com.pyzpre.createbitterballen.index.CBPartials;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.compat.jei.category.animations.AnimatedKinetics;
@@ -28,7 +28,7 @@ public class AnimatedFryer extends AnimatedKinetics {
             .scale(scale)
             .render(graphics);
 
-        blockElement(BlockRegistry.MECHANICAL_FRYER.getDefaultState())
+        blockElement(CBBlocks.MECHANICAL_FRYER.getDefaultState())
             .atLocal(0, 0, 0)
             .scale(scale)
             .render(graphics);
@@ -40,7 +40,7 @@ public class AnimatedFryer extends AnimatedKinetics {
             .scale(scale)
             .render(graphics);
 
-        blockElement(PartialsRegistry.MECHANICAL_FRYER_HEAD)
+        blockElement(CBPartials.MECHANICAL_FRYER_HEAD)
             .atLocal(0, animation, 0)
             .scale(scale)
             .render(graphics);

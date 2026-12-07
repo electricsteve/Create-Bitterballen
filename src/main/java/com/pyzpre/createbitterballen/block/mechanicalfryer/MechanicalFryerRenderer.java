@@ -6,7 +6,7 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.pyzpre.createbitterballen.index.PartialsRegistry;
+import com.pyzpre.createbitterballen.index.CBPartials;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.ShaftRenderer;
 
@@ -106,7 +106,7 @@ public class MechanicalFryerRenderer extends ShaftRenderer<MechanicalFryerEntity
 
         // Render the mixer head
         VertexConsumer vbCutout = bufferSource.getBuffer(RenderType.cutoutMipped());
-        SuperByteBuffer headRender = CachedBuffers.partialFacing(PartialsRegistry.MECHANICAL_FRYER_HEAD, blockState,
+        SuperByteBuffer headRender = CachedBuffers.partialFacing(CBPartials.MECHANICAL_FRYER_HEAD, blockState,
             blockState.getValue(HORIZONTAL_FACING));
         headRender.translate(0, -renderedHeadOffset, 0)
             .light(light)

@@ -20,7 +20,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.function.Supplier;
 
-public class RecipeRegistry {
+public class CBRecipes {
     public static final CBRecipe<DeepFryingRecipeSerializer, DeepFryingRecipe> DEEP_FRYING =
         new CBRecipe<>(() -> DeepFryingRecipeSerializer.INSTANCE, "deep_frying");
 

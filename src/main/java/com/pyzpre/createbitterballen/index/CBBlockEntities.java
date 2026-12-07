@@ -7,11 +7,11 @@ import com.pyzpre.createbitterballen.block.mechanicalfryer.MechanicalFryerEntity
 import com.pyzpre.createbitterballen.block.mechanicalfryer.MechanicalFryerRenderer;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 
-public class BlockEntityRegistry {
+public class CBBlockEntities {
     public static final BlockEntityEntry<MechanicalFryerEntity> MECHANICAL_FRYER =
         REGISTRATE.blockEntity("mechanical_fryer", MechanicalFryerEntity::new)
             .visual(() -> FryerInstance::new)
-            .validBlocks(BlockRegistry.MECHANICAL_FRYER)
+            .validBlocks(CBBlocks.MECHANICAL_FRYER)
             .renderer(() -> MechanicalFryerRenderer::new)
             .register();
 

@@ -2,8 +2,8 @@ package com.pyzpre.createbitterballen.ponder;
 
 import com.google.common.collect.ImmutableList;
 import com.pyzpre.createbitterballen.block.mechanicalfryer.MechanicalFryerEntity;
-import com.pyzpre.createbitterballen.index.FluidRegistry;
-import com.pyzpre.createbitterballen.index.ItemRegistry;
+import com.pyzpre.createbitterballen.index.CBFluids;
+import com.pyzpre.createbitterballen.index.CBItems;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
@@ -48,9 +48,9 @@ public class FryerScenes {
         BlockPos fryer = util.grid().at(1, 4, 2);
         Selection fryerSelection = util.select().position(fryer);
         Vec3 basinSide = util.vector().blockSurface(basin, Direction.WEST);
-        ItemStack oil = new ItemStack(FluidRegistry.FRYING_OIL.getBucket().get());
-        ItemStack raw = new ItemStack(ItemRegistry.RAW_BITTERBALLEN.get());
-        ItemStack fried = new ItemStack(ItemRegistry.BITTERBALLEN.get());
+        ItemStack oil = new ItemStack(CBFluids.FRYING_OIL.getBucket().get());
+        ItemStack raw = new ItemStack(CBItems.RAW_BITTERBALLEN.get());
+        ItemStack fried = new ItemStack(CBItems.BITTERBALLEN.get());
         scene.overlay().showText(60)
             .pointAt(basinSide)
             .placeNearTarget()

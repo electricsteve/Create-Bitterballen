@@ -10,7 +10,7 @@ import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-public class EntityRegistry {
+public class CBEntities {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
         DeferredRegister.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, CreateBitterballen.MOD_ID);
 
@@ -22,7 +22,7 @@ public class EntityRegistry {
 
     public static void register(IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);
-        eventBus.addListener(EntityRegistry::onRegisterAttributes);
+        eventBus.addListener(CBEntities::onRegisterAttributes);
     }
 
     public static void onRegisterAttributes(EntityAttributeCreationEvent event) {

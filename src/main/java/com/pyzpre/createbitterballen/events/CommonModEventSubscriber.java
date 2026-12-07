@@ -2,7 +2,7 @@ package com.pyzpre.createbitterballen.events;
 
 import com.pyzpre.createbitterballen.CreateBitterballen;
 import com.pyzpre.createbitterballen.entity.HerringEntity;
-import com.pyzpre.createbitterballen.index.EntityRegistry;
+import com.pyzpre.createbitterballen.index.CBEntities;
 
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -16,7 +16,7 @@ public class CommonModEventSubscriber {
     @SubscribeEvent
     public static void onRegisterSpawnPlacements(RegisterSpawnPlacementsEvent event) {
         event.register(
-            EntityRegistry.HERRING.get(),
+            CBEntities.HERRING.get(),
             SpawnPlacementTypes.IN_WATER,
             Heightmap.Types.WORLD_SURFACE,
             HerringEntity::canSpawnHere,

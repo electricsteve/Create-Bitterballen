@@ -1,6 +1,6 @@
 package com.pyzpre.createbitterballen.item;
 
-import com.pyzpre.createbitterballen.index.ItemRegistry;
+import com.pyzpre.createbitterballen.index.CBItems;
 import com.simibubi.create.foundation.item.TooltipHelper;
 
 import net.createmod.catnip.lang.FontHelper;
@@ -33,7 +33,7 @@ public class WrappedItem extends Item {
 
     @Override
     public @NotNull ItemStack finishUsingItem(ItemStack itemstack, Level world, LivingEntity entity) {
-        ItemStack retval = new ItemStack(ItemRegistry.DIRTY_PAPER.get());
+        ItemStack retval = new ItemStack(CBItems.DIRTY_PAPER.get());
         super.finishUsingItem(itemstack, world, entity);
         if (itemstack.isEmpty()) {
             return retval;

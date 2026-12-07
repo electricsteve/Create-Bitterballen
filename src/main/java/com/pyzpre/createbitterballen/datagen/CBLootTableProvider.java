@@ -1,8 +1,8 @@
 package com.pyzpre.createbitterballen.datagen;
 
 import com.pyzpre.createbitterballen.block.CheeseBlock;
-import com.pyzpre.createbitterballen.index.BlockRegistry;
-import com.pyzpre.createbitterballen.index.ItemRegistry;
+import com.pyzpre.createbitterballen.index.CBBlocks;
+import com.pyzpre.createbitterballen.index.CBItems;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -31,12 +31,12 @@ public class CBLootTableProvider extends LootTableProvider {
     private static final HashMap<Holder<Block>, Holder<Item>> CHEESE_MAP = new HashMap<>();
 
     static {
-        CHEESE_MAP.put(BlockRegistry.UNRIPE_CHEESE, ItemRegistry.UNRIPE_CHEESE_WEDGE);
-        CHEESE_MAP.put(BlockRegistry.WAXED_UNRIPE_CHEESE, ItemRegistry.UNRIPE_CHEESE_WEDGE);
-        CHEESE_MAP.put(BlockRegistry.YOUNG_CHEESE, ItemRegistry.YOUNG_CHEESE_WEDGE);
-        CHEESE_MAP.put(BlockRegistry.WAXED_YOUNG_CHEESE, ItemRegistry.YOUNG_CHEESE_WEDGE);
-        CHEESE_MAP.put(BlockRegistry.AGED_CHEESE, ItemRegistry.AGED_CHEESE_WEDGE);
-        CHEESE_MAP.put(BlockRegistry.WAXED_AGED_CHEESE, ItemRegistry.AGED_CHEESE_WEDGE);
+        CHEESE_MAP.put(CBBlocks.UNRIPE_CHEESE, CBItems.UNRIPE_CHEESE_WEDGE);
+        CHEESE_MAP.put(CBBlocks.WAXED_UNRIPE_CHEESE, CBItems.UNRIPE_CHEESE_WEDGE);
+        CHEESE_MAP.put(CBBlocks.YOUNG_CHEESE, CBItems.YOUNG_CHEESE_WEDGE);
+        CHEESE_MAP.put(CBBlocks.WAXED_YOUNG_CHEESE, CBItems.YOUNG_CHEESE_WEDGE);
+        CHEESE_MAP.put(CBBlocks.AGED_CHEESE, CBItems.AGED_CHEESE_WEDGE);
+        CHEESE_MAP.put(CBBlocks.WAXED_AGED_CHEESE, CBItems.AGED_CHEESE_WEDGE);
     }
 
     public CBLootTableProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {

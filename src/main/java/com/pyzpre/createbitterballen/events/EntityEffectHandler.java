@@ -1,25 +1,22 @@
 package com.pyzpre.createbitterballen.events;
 
-import com.pyzpre.createbitterballen.index.BlockRegistry;
-import com.pyzpre.createbitterballen.index.EffectRegistry;
-import com.pyzpre.createbitterballen.index.FluidRegistry;
+import com.pyzpre.createbitterballen.index.CBBlocks;
+import com.pyzpre.createbitterballen.index.CBEffects;
+import com.pyzpre.createbitterballen.index.CBFluids;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
@@ -47,12 +44,12 @@ public class EntityEffectHandler {
 
         Fluid fluid = fluidState.getType();
 
-        return fluid.isSame(FluidRegistry.FRYING_OIL.get());
+        return fluid.isSame(CBFluids.FRYING_OIL.get());
     }
 
     private void applyOilEffect(LivingEntity entity) {
-        if (!entity.hasEffect(EffectRegistry.OILED_UP))
-            entity.addEffect(new MobEffectInstance(EffectRegistry.OILED_UP, 200, 1));
+        if (!entity.hasEffect(CBEffects.OILED_UP))
+            entity.addEffect(new MobEffectInstance(CBEffects.OILED_UP, 200, 1));
     }
 
     @SubscribeEvent(priority = EventPriority.NORMAL, receiveCanceled = true)
@@ -63,7 +60,7 @@ public class EntityEffectHandler {
         ItemStack heldItem = player.getItemInHand(event.getHand());
 
         if (!(target instanceof Chicken chicken)) return;
-        if (heldItem.getItem() != BlockRegistry.SUNFLOWERSTEM.get().asItem()) return;
+        if (heldItem.getItem() != CBBlocks.SUNFLOWERSTEM.get().asItem()) return;
         if (!chicken.isAlive() || chicken.isBaby() || chicken.isInLove()) return;
 
         if (!player.getAbilities().instabuild) heldItem.shrink(1);

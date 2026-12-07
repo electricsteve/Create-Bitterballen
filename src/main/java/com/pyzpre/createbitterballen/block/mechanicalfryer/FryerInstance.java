@@ -1,6 +1,6 @@
 package com.pyzpre.createbitterballen.block.mechanicalfryer;
 
-import com.pyzpre.createbitterballen.index.PartialsRegistry;
+import com.pyzpre.createbitterballen.index.CBPartials;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.ShaftVisual;
 
@@ -26,7 +26,7 @@ public class FryerInstance extends ShaftVisual<MechanicalFryerEntity> implements
         super(context, blockEntity, partialTick);
         this.fryer = blockEntity;
 
-        fryerHead = instancerProvider().instancer(InstanceTypes.ORIENTED, Models.partial(PartialsRegistry.MECHANICAL_FRYER_HEAD))
+        fryerHead = instancerProvider().instancer(InstanceTypes.ORIENTED, Models.partial(CBPartials.MECHANICAL_FRYER_HEAD))
             .createInstance();
 
         fryerPole = instancerProvider().instancer(InstanceTypes.ORIENTED, Models.partial(AllPartialModels.MECHANICAL_MIXER_POLE))

@@ -1,6 +1,6 @@
 package com.pyzpre.createbitterballen.block.mechanicalfryer;
 
-import com.pyzpre.createbitterballen.index.BlockEntityRegistry;
+import com.pyzpre.createbitterballen.index.CBBlockEntities;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllShapes;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
@@ -156,7 +156,7 @@ public class MechanicalFryer extends HorizontalKineticBlock implements IBE<Mecha
 
     @Override
     public BlockEntityType<? extends MechanicalFryerEntity> getBlockEntityType() {
-        return BlockEntityRegistry.MECHANICAL_FRYER.get();
+        return CBBlockEntities.MECHANICAL_FRYER.get();
     }
 
     @Override

@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
-public class BlockRegistry {
+public class CBBlocks {
     public static final BlockEntry<MechanicalFryer> MECHANICAL_FRYER =
         REGISTRATE.block("mechanical_fryer", MechanicalFryer::new)
             .initialProperties(SharedProperties::copperMetal)

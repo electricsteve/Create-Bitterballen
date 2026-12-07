@@ -1,6 +1,6 @@
 package com.pyzpre.createbitterballen.events;
 
-import com.pyzpre.createbitterballen.index.ItemRegistry;
+import com.pyzpre.createbitterballen.index.CBItems;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -22,7 +22,7 @@ public class LootTableInjections {
         if (event.getName().equals(FISHING_FISH)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                 .name("bitterballen_injected_fish")
-                .add(LootItem.lootTableItem(ItemRegistry.RAW_HERRING.get()))
+                .add(LootItem.lootTableItem(CBItems.RAW_HERRING.get()))
                 .setRolls(ConstantValue.exactly(1))
                 .when(LootItemRandomChanceCondition.randomChance(0.10f)); // 10% chance
 
