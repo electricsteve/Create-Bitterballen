@@ -5,6 +5,7 @@ import static net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
 import com.pyzpre.createbitterballen.block.mechanicalfryer.MechanicalFryerEntity;
 import com.pyzpre.createbitterballen.datagen.CBBlockTagsProvider;
 import com.pyzpre.createbitterballen.datagen.CBDataMapProvider;
+import com.pyzpre.createbitterballen.datagen.CBEntriesProvider;
 import com.pyzpre.createbitterballen.datagen.CBItemTagsProvider;
 import com.pyzpre.createbitterballen.datagen.CBLootTableProvider;
 import com.pyzpre.createbitterballen.datagen.registrate.LangGen;
@@ -129,6 +130,7 @@ public class CreateBitterballen {
         generator.addProvider(event.includeServer(), new CBAdvancements(output, lookupProvider));
         generator.addProvider(event.includeServer(), new CBLootTableProvider(output, lookupProvider));
         generator.addProvider(event.includeServer(), new CBDataMapProvider(output, lookupProvider));
+        generator.addProvider(event.includeServer(), new CBEntriesProvider(output, lookupProvider));
         TagsProvider<Block> blockTagsProvider = generator.addProvider(event.includeServer(), new CBBlockTagsProvider(output, lookupProvider, existingFileHelper));
         generator.addProvider(event.includeServer(), new CBItemTagsProvider(output, lookupProvider, blockTagsProvider.contentsGetter(), existingFileHelper));
     }
