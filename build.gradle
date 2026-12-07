@@ -114,12 +114,14 @@ dependencies {
 
     implementation "curse.maven:jade-324717:6291517" //Jade
     implementation "curse.maven:appleskin-248787:5586600" //Appleskin
-    implementation "curse.maven:farmers-delight-398521:6154807" //Farmer's delight
+    implementation("maven.modrinth:R2OftAxM:XTVZDOol") //Farmer's delight
     implementation "curse.maven:applied-energistics-2-223794:6488853" // Check if AE2 growth ac works on sunflower
     implementation "curse.maven:guideme-1173950:6488254" // Dep of AE2
+    implementation("maven.modrinth:fFEIiSDQ:JuYIXjpy") // supplementaries
+    implementation("maven.modrinth:twkfQtEc:QApXKOnl") // moonlight lib
 
 //    localRuntime "maven.modrinth:fRiHVvU7:5sIPA1To" // EMI
-    localRuntime "maven.modrinth:R2OftAxM:XTVZDOol" // Farmer's Delight
+//    localRuntime "maven.modrinth:R2OftAxM:XTVZDOol" // Farmer's Delight
     localRuntime "maven.modrinth:2MgfuPip:6gXB1Kcv" // Tag tooltips
     localRuntime("maven.modrinth:T8bvmqVZ:g9Lmjjc5") // Bits 'n' Bobs
     localRuntime("maven.modrinth:RpH8tmT1:dxtZVosY") // Azimuth API (req by BnB)

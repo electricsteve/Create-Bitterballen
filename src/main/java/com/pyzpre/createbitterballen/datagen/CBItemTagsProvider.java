@@ -6,6 +6,7 @@ import com.pyzpre.createbitterballen.index.CBTags;
 import com.pyzpre.createbitterballen.index.FluidRegistry;
 import com.pyzpre.createbitterballen.index.ItemRegistry;
 
+import net.mehvahdjukaar.supplementaries.reg.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
@@ -120,6 +121,10 @@ public class CBItemTagsProvider extends ItemTagsProvider {
         this.tag(ItemTags.FISHES)
             .add(ItemRegistry.RAW_HERRING.value())
             .add(ItemRegistry.COOKED_HERRING.value());
+        // supplementaries
+        this.tag(ModTags.COOKIES)
+            .add(ItemRegistry.STROOPWAFEL.value())
+            .add(ItemRegistry.CHOCOLATE_GLAZED_STROOPWAFEL.value());
     }
 
     private static TagKey<Item> cTag(String name) {
