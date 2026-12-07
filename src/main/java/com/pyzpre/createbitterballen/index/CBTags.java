@@ -75,7 +75,16 @@ public class CBTags {
         SNACKS_DEEPFRIED,
         TULIP,
         WRAPPED_SNACKS,
+
+        FOODS_SAFE_RAW_FISH(COMMON, "foods/safe_raw_fish"),
+        CHEESE(COMMON),
+        ICE(COMMON),
+        PAPER(COMMON),
+        RAW_FISHES(COMMON),
+        RAW_MEAT(COMMON),
+
         BWG_FLOWERS_TULIPS(BWG, "flowers/tulips");
+
         public final TagKey<Item> tag;
 
         Items() {
