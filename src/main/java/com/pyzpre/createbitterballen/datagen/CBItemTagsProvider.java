@@ -2,6 +2,7 @@ package com.pyzpre.createbitterballen.datagen;
 
 import com.pyzpre.createbitterballen.CreateBitterballen;
 import com.pyzpre.createbitterballen.index.BlockRegistry;
+import com.pyzpre.createbitterballen.index.CBTags;
 import com.pyzpre.createbitterballen.index.FluidRegistry;
 import com.pyzpre.createbitterballen.index.ItemRegistry;
 
@@ -21,6 +22,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.CompletableFuture;
+
+import vectorwing.farmersdelight.FarmersDelight;
 
 public class CBItemTagsProvider extends ItemTagsProvider {
     public static final TagKey<Item> C_FOODS_SAFE_RAW_FISH = cTag("foods/safe_raw_fish");
@@ -68,9 +71,66 @@ public class CBItemTagsProvider extends ItemTagsProvider {
             .addTag(Tags.Items.FOODS_RAW_MEAT);
         this.tag(Tags.Items.SEEDS)
             .add(BlockRegistry.SUNFLOWERSTEM.asItem());
+        // mod
+        this.copy(CBTags.Blocks.CHEESE.tag, CBTags.Items.CHEESE_WHEEL.tag);
+        this.tag(CBTags.Items.KETCHUP_INGREDIENT.tag)
+            .add(Items.BEETROOT)
+            .addOptional(fd("tomato"));
+        this.tag(CBTags.Items.RAW_MEAT_DELIGHT.tag)
+            .addTag(Tags.Items.FOODS_RAW_MEAT)
+            .addOptional(fd("minced_beef"))
+            .addOptional(fd("chicken_cuts"))
+            .addOptional(fd("bacon"))
+            .addOptional(fd("mutton_chops"))
+            .addOptional(fd("ham"));
+        this.tag(CBTags.Items.SNACKS.tag)
+            .add(ItemRegistry.BITTERBALLEN.value())
+            .add(ItemRegistry.FRIKANDEL.value())
+            .add(ItemRegistry.KROKET.value())
+            .add(ItemRegistry.FRIES.value())
+            .add(ItemRegistry.OLIEBOLLEN.value())
+            .add(ItemRegistry.ENDERBALL.value())
+            .add(ItemRegistry.CHURROS.value())
+            .add(ItemRegistry.CHEESE_SOUFFLE.value())
+            .add(ItemRegistry.EGGBALL.value());
+        // TODO: move this to deepfried (just add an optional tag here)
+        this.tag(CBTags.Items.SNACKS_DEEPFRIED.tag)
+            .addOptional(df("corn_dog"))
+            .addOptional(df("chicken_nuggets"))
+            .addOptional(df("yuca_fries"))
+            .addOptional(df("springroll"))
+            .addOptional(df("tempura"))
+            .addOptional(df("calamari"))
+            .addOptional(df("apfelkuchle"))
+            .addOptional(df("berliner"))
+            .addOptional(df("deepfried_chocolate_bar"))
+            .addOptional(df("fried_chicken"))
+            .addOptional(df("panzerotto"))
+            .addOptional(df("onion_rings"))
+            .addOptional(df("blooming_onion"));
+        this.tag(CBTags.Items.TULIP.tag)
+            .add(Items.RED_TULIP)
+            .add(Items.WHITE_TULIP)
+            .add(Items.PINK_TULIP)
+            .add(Items.ORANGE_TULIP)
+            .addOptionalTag(CBTags.Items.BWG_FLOWERS_TULIPS.tag);
+        this.tag(CBTags.Items.WRAPPED_SNACKS.tag)
+            .add(ItemRegistry.WRAPPED_FRIES.value())
+            .add(ItemRegistry.WRAPPED_CHURROS.value())
+            .add(ItemRegistry.WRAPPED_COATED_CHURROS.value())
+            .add(ItemRegistry.WRAPPED_STROOPWAFEL.value())
+            .add(ItemRegistry.WRAPPED_COATED_STROOPWAFEL.value());
     }
 
     private static TagKey<Item> cTag(String name) {
         return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", name));
+    }
+
+    private static ResourceLocation fd(String name) {
+        return ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, name);
+    }
+
+    private static ResourceLocation df(String name) {
+        return ResourceLocation.fromNamespaceAndPath("create_deepfried", name);
     }
 }

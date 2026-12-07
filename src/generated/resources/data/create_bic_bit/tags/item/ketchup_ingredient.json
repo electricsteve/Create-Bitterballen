@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:beetroot",
+    {
+      "id": "farmersdelight:tomato",
+      "required": false
+    }
+  ]
+}
