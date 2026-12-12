@@ -1,13 +1,13 @@
 {
   "type": "minecraft:smelting",
   "category": "food",
-  "experience": 0.2,
   "cookingtime": 200,
+  "experience": 0.2,
   "ingredient": {
-    "item": "create_bic_bit:unbaked_stroopwafel"
+    "item": "create_bic_bit:sunflower_seeds"
   },
   "result": {
     "count": 1,
-    "id": "create_bic_bit:stroopwafel"
+    "id": "create_bic_bit:roasted_sunflower_seeds"
   }
 }

@@ -9,6 +9,7 @@ import com.pyzpre.createbitterballen.datagen.CBDataMapProvider;
 import com.pyzpre.createbitterballen.datagen.CBEntriesProvider;
 import com.pyzpre.createbitterballen.datagen.CBItemTagsProvider;
 import com.pyzpre.createbitterballen.datagen.CBLootTableProvider;
+import com.pyzpre.createbitterballen.datagen.CBRecipeProvider;
 import com.pyzpre.createbitterballen.datagen.registrate.LangGen;
 import com.pyzpre.createbitterballen.events.EntityEffectHandler;
 import com.pyzpre.createbitterballen.events.LootTableInjections;
@@ -135,5 +136,6 @@ public class CreateBitterballen {
         TagsProvider<Block> blockTagsProvider = generator.addProvider(event.includeServer(), new CBBlockTagsProvider(output, lookupProvider, existingFileHelper));
         generator.addProvider(event.includeServer(), new CBItemTagsProvider(output, lookupProvider, blockTagsProvider.contentsGetter(), existingFileHelper));
         generator.addProvider(event.includeServer(), new CBBiomeTagsProvider(output, lookupProvider, existingFileHelper));
+        generator.addProvider(event.includeServer(), new CBRecipeProvider(output, lookupProvider));
     }
 }

@@ -1,8 +1,8 @@
 {
-  "type": "minecraft:smoking",
+  "type": "minecraft:smelting",
   "category": "food",
+  "cookingtime": 200,
   "experience": 0.2,
-  "cookingtime": 100,
   "ingredient": {
     "item": "create_bic_bit:sweet_dough"
   },

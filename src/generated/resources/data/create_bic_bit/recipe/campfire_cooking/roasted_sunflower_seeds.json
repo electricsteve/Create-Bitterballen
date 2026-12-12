@@ -1,14 +1,13 @@
 {
   "type": "minecraft:campfire_cooking",
-  "group": "food",
   "category": "food",
-  "experience": 0,
   "cookingtime": 600,
+  "experience": 0.0,
   "ingredient": {
-    "item": "create_bic_bit:raw_herring"
+    "item": "create_bic_bit:sunflower_seeds"
   },
   "result": {
     "count": 1,
-    "id": "create_bic_bit:cooked_herring"
+    "id": "create_bic_bit:roasted_sunflower_seeds"
   }
 }

@@ -1,8 +1,8 @@
 {
   "type": "minecraft:campfire_cooking",
   "category": "food",
-  "experience": 0,
   "cookingtime": 600,
+  "experience": 0.0,
   "ingredient": {
     "item": "create_bic_bit:sweet_dough"
   },

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sweet_dough": {
+      "conditions": {
+        "items": [
+          {
+            "items": "create_bic_bit:sweet_dough"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "create_bic_bit:smelting/speculaas"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sweet_dough"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "create_bic_bit:smelting/speculaas"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sunflower_seeds": {
+      "conditions": {
+        "items": [
+          {
+            "items": "create_bic_bit:sunflower_seeds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "create_bic_bit:smoking/roasted_sunflower_seeds"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sunflower_seeds"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "create_bic_bit:smoking/roasted_sunflower_seeds"
+    ]
+  }
+}
