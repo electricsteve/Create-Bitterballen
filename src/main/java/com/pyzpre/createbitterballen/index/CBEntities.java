@@ -1,27 +1,29 @@
 package com.pyzpre.createbitterballen.index;
 
-import com.pyzpre.createbitterballen.CreateBitterballen;
-import com.pyzpre.createbitterballen.entity.HerringEntity;
+import static com.pyzpre.createbitterballen.CreateBitterballen.REGISTRATE;
 
-import net.minecraft.world.entity.EntityType;
+import com.pyzpre.createbitterballen.datagen.registrate.LootTableGen;
+import com.pyzpre.createbitterballen.entity.HerringEntity;
+import com.tterrag.registrate.util.entry.EntityEntry;
+
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.SmeltItemFunction;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class CBEntities {
-    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
-        DeferredRegister.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, CreateBitterballen.MOD_ID);
-
-    public static final DeferredHolder<EntityType<?>, EntityType<HerringEntity>> HERRING = ENTITY_TYPES.register("herring",
-        () -> EntityType.Builder.of(HerringEntity::new, MobCategory.WATER_AMBIENT)
-            .sized(0.65f, 0.4f)
-            .build(CreateBitterballen.asResource("herring").toString())
-    );
+    public static final EntityEntry<HerringEntity> HERRING = REGISTRATE
+        .entity("herring", HerringEntity::new, MobCategory.WATER_AMBIENT)
+        .properties(b -> b.sized(0.65f, 0.4f))
+        .loot(LootTableGen::herring)
+        .register();
 
     public static void register(IEventBus eventBus) {
-        ENTITY_TYPES.register(eventBus);
         eventBus.addListener(CBEntities::onRegisterAttributes);
     }
 

@@ -58,9 +58,8 @@ neoForge {
     runs {
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
-
             systemProperty 'forge.logging.console.level', 'debug'
-
+            logLevel = org.slf4j.event.Level.DEBUG
         }
         client {
             client()
@@ -73,7 +72,6 @@ neoForge {
         }
         data {
             data()
-
             gameDirectory = project.file('run')
             systemProperty 'forge.logging.markers', 'REGISTRIES,REGISTRYDUMP'
             systemProperty 'forge.logging.console.level', 'debug'

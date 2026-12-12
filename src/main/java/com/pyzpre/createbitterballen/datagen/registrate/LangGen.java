@@ -25,8 +25,6 @@ public class LangGen {
         registrate.addLang("effect", CBEffects.OILED_UP.getId(), "Oiled Up");
         registrate.addLang("effect", CBEffects.UNANCHORED.getId(), "Unanchored");
 
-        registrate.addLang("entity", CBEntities.HERRING.getId(), "Herring");
-
         registrate.addLang("item", WRAPPED_TOOLTIP, "part1", "Wrapped ");
         registrate.addLang("item", WRAPPED_TOOLTIP, "part2", "items are consumed faster ");
         registrate.addLang("item", WRAPPED_TOOLTIP, "part3", "than normal items.");

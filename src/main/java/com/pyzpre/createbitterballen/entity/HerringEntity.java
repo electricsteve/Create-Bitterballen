@@ -53,11 +53,6 @@ public class HerringEntity extends AbstractSchoolingFish {
     }
 
     @Override
-    public ItemStack getPickedResult(HitResult target) {
-        return this.getBucketItemStack();
-    }
-
-    @Override
     @Nonnull
     public ItemStack getBucketItemStack() {
         return new ItemStack(CBItems.HERRING_BUCKET.get());
