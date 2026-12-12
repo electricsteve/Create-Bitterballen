@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#create_bic_bit:herring_ocean",
+  "spawners": {
+    "type": "create_bic_bit:herring",
+    "maxCount": 5,
+    "minCount": 2,
+    "weight": 15
+  }
+}

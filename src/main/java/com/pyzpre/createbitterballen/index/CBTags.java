@@ -1,6 +1,8 @@
 package com.pyzpre.createbitterballen.index;
 
-import static com.pyzpre.createbitterballen.index.CBTags.NameSpace.*;
+import static com.pyzpre.createbitterballen.index.CBTags.NameSpace.BWG;
+import static com.pyzpre.createbitterballen.index.CBTags.NameSpace.COMMON;
+import static com.pyzpre.createbitterballen.index.CBTags.NameSpace.MOD;
 
 import com.pyzpre.createbitterballen.CreateBitterballen;
 
@@ -8,15 +10,14 @@ import net.createmod.catnip.lang.Lang;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
 
 import org.jetbrains.annotations.Nullable;
 
 public class CBTags {
+    @SuppressWarnings("SpellCheckingInspection")
     public enum NameSpace {
         MOD(CreateBitterballen.MOD_ID),
         COMMON("c"),
@@ -52,19 +53,6 @@ public class CBTags {
         Blocks(CBTags.NameSpace namespace, @Nullable String pathOverride) {
             this.tag = TagKey.create(Registries.BLOCK, namespace.id(this, pathOverride));
         }
-
-        @SuppressWarnings("deprecation")
-        public boolean matches(Block block) {
-            return block.builtInRegistryHolder().is(tag);
-        }
-
-        public boolean matches(ItemStack stack) {
-            return stack != null && stack.getItem() instanceof BlockItem blockItem && matches(blockItem.getBlock());
-        }
-
-        public boolean matches(BlockState state) {
-            return state.is(tag);
-        }
     }
 
     public enum Items {
@@ -98,14 +86,23 @@ public class CBTags {
         Items(CBTags.NameSpace namespace, @Nullable String pathOverride) {
             this.tag = TagKey.create(Registries.ITEM, namespace.id(this, pathOverride));
         }
+    }
 
-        @SuppressWarnings("deprecation")
-        public boolean matches(Item item) {
-            return item.builtInRegistryHolder().is(tag);
+    public enum Biomes {
+        HERRING_OCEAN;
+
+        public final TagKey<Biome> tag;
+
+        Biomes() {
+            this(MOD);
         }
 
-        public boolean matches(ItemStack stack) {
-            return stack.is(tag);
+        Biomes(CBTags.NameSpace namespace) {
+            this(namespace, null);
+        }
+
+        Biomes(CBTags.NameSpace namespace, @Nullable String pathOverride) {
+            this.tag = TagKey.create(Registries.BIOME, namespace.id(this, pathOverride));
         }
     }
 }
