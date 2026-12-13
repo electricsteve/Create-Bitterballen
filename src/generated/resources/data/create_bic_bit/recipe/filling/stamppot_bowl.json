@@ -5,7 +5,7 @@
       "item": "minecraft:bowl"
     },
     {
-      "type": "fluid_stack",
+      "type": "neoforge:single",
       "amount": 250,
       "fluid": "create_bic_bit:stamppot"
     }

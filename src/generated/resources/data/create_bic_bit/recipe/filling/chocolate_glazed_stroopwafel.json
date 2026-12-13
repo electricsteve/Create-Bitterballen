@@ -5,7 +5,7 @@
       "item": "create_bic_bit:stroopwafel"
     },
     {
-      "type": "fluid_stack",
+      "type": "neoforge:single",
       "amount": 250,
       "fluid": "create:chocolate"
     }

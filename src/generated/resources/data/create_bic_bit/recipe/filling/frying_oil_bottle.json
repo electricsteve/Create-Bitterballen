@@ -5,14 +5,14 @@
       "item": "minecraft:glass_bottle"
     },
     {
-      "type": "fluid_stack",
+      "type": "neoforge:single",
       "amount": 250,
-      "fluid": "create_bic_bit:mayonnaise"
+      "fluid": "create_bic_bit:frying_oil"
     }
   ],
   "results": [
     {
-      "id": "create_bic_bit:mayonnaise_bottle"
+      "id": "create_bic_bit:frying_oil_bottle"
     }
   ]
 }
