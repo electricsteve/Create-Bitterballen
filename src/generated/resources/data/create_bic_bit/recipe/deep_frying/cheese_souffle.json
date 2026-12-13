@@ -3,18 +3,17 @@
   "heat_requirement": "heated",
   "ingredients": [
     {
-      "item": "create_bic_bit:raw_eggball"
+      "item": "create_bic_bit:raw_cheese_souffle"
     },
     {
-      "type": "fluid_stack",
+      "type": "neoforge:single",
       "amount": 125,
       "fluid": "create_bic_bit:frying_oil"
     }
   ],
-  "processingTime": 100,
   "results": [
     {
-      "id": "create_bic_bit:eggball"
+      "id": "create_bic_bit:cheese_souffle"
     }
   ]
 }

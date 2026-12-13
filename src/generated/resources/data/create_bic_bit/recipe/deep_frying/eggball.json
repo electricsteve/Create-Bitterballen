@@ -3,17 +3,17 @@
   "heat_requirement": "heated",
   "ingredients": [
     {
-      "item": "create_bic_bit:raw_frikandel"
+      "item": "create_bic_bit:raw_eggball"
     },
     {
-      "type": "fluid_stack",
+      "type": "neoforge:single",
       "amount": 125,
       "fluid": "create_bic_bit:frying_oil"
     }
   ],
   "results": [
     {
-      "id": "create_bic_bit:frikandel"
+      "id": "create_bic_bit:eggball"
     }
   ]
 }

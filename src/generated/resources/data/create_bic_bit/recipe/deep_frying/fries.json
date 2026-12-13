@@ -3,20 +3,17 @@
   "heat_requirement": "heated",
   "ingredients": [
     {
-      "item": "create_bic_bit:raw_cheese_souffle"
+      "item": "create_bic_bit:raw_fries"
     },
     {
-      "type": "fluid_stack",
+      "type": "neoforge:single",
       "amount": 125,
       "fluid": "create_bic_bit:frying_oil"
     }
   ],
   "results": [
     {
-      "item": {
-        "count": 1,
-        "id": "create_bic_bit:cheese_souffle"
-      }
+      "id": "create_bic_bit:fries"
     }
   ]
 }

@@ -3,17 +3,17 @@
   "heat_requirement": "heated",
   "ingredients": [
     {
-      "tag": "c:foods/dough/wheat"
+      "item": "create_bic_bit:raw_churros"
     },
     {
-      "type": "fluid_stack",
+      "type": "neoforge:single",
       "amount": 125,
       "fluid": "create_bic_bit:frying_oil"
     }
   ],
   "results": [
     {
-      "id": "create_bic_bit:oliebollen"
+      "id": "create_bic_bit:churros"
     }
   ]
 }

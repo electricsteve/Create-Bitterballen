@@ -3,18 +3,17 @@
   "heat_requirement": "heated",
   "ingredients": [
     {
-      "item": "minecraft:ender_pearl"
+      "item": "minecraft:magma_block"
     },
     {
-      "type": "fluid_stack",
-      "amount": 125,
+      "type": "neoforge:single",
+      "amount": 1000,
       "fluid": "create_bic_bit:frying_oil"
     }
   ],
-  "processingTime": 100,
   "results": [
     {
-      "id": "create_bic_bit:enderball"
+      "id": "create_bic_bit:crystallised_oil"
     }
   ]
 }

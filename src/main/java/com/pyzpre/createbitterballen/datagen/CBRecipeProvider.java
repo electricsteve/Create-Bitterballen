@@ -3,6 +3,7 @@ package com.pyzpre.createbitterballen.datagen;
 import com.google.common.base.Supplier;
 import com.pyzpre.createbitterballen.CreateBitterballen;
 import com.pyzpre.createbitterballen.datagen.recipes.CBCompactingRecipeGen;
+import com.pyzpre.createbitterballen.datagen.recipes.CBDeepfryingRecipeGen;
 import com.pyzpre.createbitterballen.datagen.recipes.CBDeployingRecipeGen;
 import com.pyzpre.createbitterballen.datagen.recipes.CBEmptyingRecipeGen;
 import com.pyzpre.createbitterballen.datagen.recipes.CBFillingRecipeGen;
@@ -155,6 +156,7 @@ public class CBRecipeProvider extends BaseRecipeProvider {
         GENERATORS.add(new CBPressingRecipeGen(output, registries));
         GENERATORS.add(new CBWashingRecipeGen(output, registries));
         GENERATORS.add(new CBMixingRecipeGen(output, registries));
+        GENERATORS.add(new CBDeepfryingRecipeGen(output, registries));
 
         gen.addProvider(true, new DataProvider() {
 

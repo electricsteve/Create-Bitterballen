@@ -6,21 +6,20 @@
       "item": "minecraft:magma_block"
     },
     {
-      "type": "fluid_stack",
-      "fluid": "create:potion",
+      "type": "neoforge:components",
       "amount": 250,
       "components": {
+        "create:potion_fluid_bottle_type": "regular",
         "minecraft:potion_contents": {
-          "potion": "minecraft:fire_resistance"
-        },
-        "create:potion_fluid_bottle_type": "regular"
-      }
+          "potion": "minecraft:leaping"
+        }
+      },
+      "fluids": "create:potion"
     }
   ],
-  "processingTime": 100,
   "results": [
     {
-      "id": "minecraft:ochre_froglight"
+      "id": "minecraft:verdant_froglight"
     }
   ]
 }

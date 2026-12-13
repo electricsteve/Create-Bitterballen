@@ -6,18 +6,17 @@
       "item": "minecraft:magma_block"
     },
     {
-      "type": "fluid_stack",
-      "fluid": "create:potion",
+      "type": "neoforge:components",
       "amount": 250,
       "components": {
+        "create:potion_fluid_bottle_type": "regular",
         "minecraft:potion_contents": {
           "potion": "minecraft:invisibility"
-        },
-        "create:potion_fluid_bottle_type": "regular"
-      }
+        }
+      },
+      "fluids": "create:potion"
     }
   ],
-  "processingTime": 100,
   "results": [
     {
       "id": "minecraft:pearlescent_froglight"

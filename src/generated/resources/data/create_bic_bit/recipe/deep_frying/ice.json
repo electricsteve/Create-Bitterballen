@@ -3,17 +3,18 @@
   "heat_requirement": "heated",
   "ingredients": [
     {
-      "item": "minecraft:magma_block"
+      "tag": "c:ice"
     },
     {
-      "type": "fluid_stack",
-      "amount": 1000,
+      "type": "neoforge:single",
+      "amount": 125,
       "fluid": "create_bic_bit:frying_oil"
     }
   ],
   "results": [
     {
-      "id": "create_bic_bit:crystallised_oil"
+      "amount": 500,
+      "id": "minecraft:water"
     }
   ]
 }
