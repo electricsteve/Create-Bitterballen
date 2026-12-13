@@ -2,13 +2,13 @@
   "type": "create:milling",
   "ingredients": [
     {
-      "item": "minecraft:nether_wart"
+      "item": "create_bic_bit:sunflower_seeds"
     }
   ],
   "processing_time": 50,
   "results": [
     {
-      "id": "create_bic_bit:crushed_nether_wart"
+      "id": "create_bic_bit:crushed_sunflower_seeds"
     }
   ]
 }

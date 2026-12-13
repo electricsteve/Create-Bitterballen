@@ -143,6 +143,7 @@ public class CBRecipeProvider extends BaseRecipeProvider {
         GENERATORS.add(new CBDeployingRecipeGen(output, registries));
         GENERATORS.add(new CBEmptyingRecipeGen(output, registries));
         GENERATORS.add(new CBFillingRecipeGen(output, registries));
+        GENERATORS.add(new CBMillingRecipeGen(output, registries));
 
         gen.addProvider(true, new DataProvider() {
 
