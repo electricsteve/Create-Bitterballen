@@ -42,8 +42,10 @@ import java.util.function.UnaryOperator;
 
 public class CBRecipeProvider extends BaseRecipeProvider {
 
+    // Start of recipes
+
     GeneratedRecipe
-        EMPTY = null,
+        EMPTY,
 
     BASKET = create(CBItems.BASKET)
         .unlockedByTag(() -> CommonMetal.IRON.plates)
@@ -81,62 +83,42 @@ public class CBRecipeProvider extends BaseRecipeProvider {
             .define('A', AllBlocks.COPPER_CASING)
             .define('I', CBItems.BASKET)),
 
-    WRAPPED_CHURROS = create(CBItems.WRAPPED_CHURROS)
-        .unlockedBy(() -> CBItems.CHURROS)
-        .viaShaped(b -> b
-            .pattern("F")
-            .pattern("B")
-            .define('F', CBItems.CHURROS)
-            .define('B', Items.PAPER)),
+    WRAPPED,
+        WRAPPED_CHURROS = wrapped(CBItems.WRAPPED_CHURROS, CBItems.CHURROS),
+        WRAPPED_COATED_CHURROS = wrapped(CBItems.WRAPPED_COATED_CHURROS, CBItems.COATED_CHURROS),
+        WRAPPED_COATED_STROOPWAFEL = wrapped(CBItems.WRAPPED_COATED_STROOPWAFEL, CBItems.CHOCOLATE_GLAZED_STROOPWAFEL),
+        WRAPPED_FRIES = wrapped(CBItems.WRAPPED_FRIES, CBItems.FRIES),
+        WRAPPED_STROOPWAFEL = wrapped(CBItems.WRAPPED_STROOPWAFEL, CBItems.STROOPWAFEL),
 
-    WRAPPED_COATED_CHURROS = create(CBItems.WRAPPED_COATED_CHURROS)
-        .unlockedBy(() -> CBItems.COATED_CHURROS)
-        .viaShaped(b -> b
-            .pattern("F")
-            .pattern("B")
-            .define('F', CBItems.COATED_CHURROS)
-            .define('B', Items.PAPER)),
+    COOKING,
+        HERRING = create(CBItems.COOKED_HERRING)
+            .viaCooking(() -> CBItems.RAW_HERRING)
+            .inSmoker(),
+        SUNFLOWER_SEEDS = create(CBItems.ROASTED_SUNFLOWER_SEEDS)
+            .viaCooking(() -> CBBlocks.SUNFLOWERSTEM)
+            .inSmoker(),
+        SPECULAAS = create(CBItems.SPECULAAS)
+            .viaCooking(() -> CBItems.SWEET_DOUGH)
+            .inSmoker(),
+        STROOPWAFEL = create(CBItems.STROOPWAFEL)
+            .viaCooking(() -> CBItems.UNBAKED_STROOPWAFEL)
+            .inSmoker();
 
-    WRAPPED_COATED_STROOPWAFEL = create(CBItems.WRAPPED_COATED_STROOPWAFEL)
-        .unlockedBy(() -> CBItems.CHOCOLATE_GLAZED_STROOPWAFEL)
-        .viaShaped(b -> b
-            .pattern("F")
-            .pattern("B")
-            .define('F', CBItems.CHOCOLATE_GLAZED_STROOPWAFEL)
-            .define('B', Items.PAPER)),
+    // End of recipes
+    // Start of utilities
 
-    WRAPPED_FRIES = create(CBItems.WRAPPED_FRIES)
-        .unlockedBy(() -> CBItems.FRIES)
-        .viaShaped(b -> b
-            .pattern("F")
-            .pattern("B")
-            .define('F', CBItems.FRIES)
-            .define('B', Items.PAPER)),
+    private GeneratedRecipe wrapped(ItemProviderEntry<? extends ItemLike, ? extends ItemLike> wrapped, ItemLike unwrapped) {
+        return create(wrapped)
+            .unlockedBy(() -> unwrapped)
+            .viaShaped(b -> b
+                .pattern("F")
+                .pattern("B")
+                .define('F', unwrapped)
+                .define('B', Items.PAPER));
+    }
 
-    WRAPPED_STROOPWAFEL = create(CBItems.WRAPPED_STROOPWAFEL)
-        .unlockedBy(() -> CBItems.STROOPWAFEL)
-        .viaShaped(b -> b
-            .pattern("F")
-            .pattern("B")
-            .define('F', CBItems.STROOPWAFEL)
-            .define('B', Items.PAPER)),
-
-
-    HERRING = create(CBItems.COOKED_HERRING)
-        .viaCooking(() -> CBItems.RAW_HERRING)
-        .inSmoker(),
-
-    SUNFLOWER_SEEDS = create(CBItems.ROASTED_SUNFLOWER_SEEDS)
-        .viaCooking(() -> CBBlocks.SUNFLOWERSTEM)
-        .inSmoker(),
-
-    SPECULAAS = create(CBItems.SPECULAAS)
-        .viaCooking(() -> CBItems.SWEET_DOUGH)
-        .inSmoker(),
-
-    STROOPWAFEL = create(CBItems.STROOPWAFEL)
-        .viaCooking(() -> CBItems.UNBAKED_STROOPWAFEL)
-        .inSmoker();
+    // End of utilities
+    // Start of builders
 
     public CBRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, CreateBitterballen.MOD_ID);
