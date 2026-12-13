@@ -11,6 +11,7 @@ import com.pyzpre.createbitterballen.datagen.recipes.CBMillingRecipeGen;
 import com.pyzpre.createbitterballen.datagen.recipes.CBMixingRecipeGen;
 import com.pyzpre.createbitterballen.datagen.recipes.CBPressingRecipeGen;
 import com.pyzpre.createbitterballen.datagen.recipes.CBWashingRecipeGen;
+import com.pyzpre.createbitterballen.datagen.recipes.compat.CBCuttingRecipeGen;
 import com.pyzpre.createbitterballen.datagen.recipes.compat.CBExtrudingRecipeGen;
 import com.pyzpre.createbitterballen.index.CBBlocks;
 import com.pyzpre.createbitterballen.index.CBItems;
@@ -160,6 +161,7 @@ public class CBRecipeProvider extends BaseRecipeProvider {
         GENERATORS.add(new CBMixingRecipeGen(output, registries));
         GENERATORS.add(new CBDeepfryingRecipeGen(output, registries));
         GENERATORS.add(new CBExtrudingRecipeGen(output, registries));
+        GENERATORS.add(new CBCuttingRecipeGen(output, registries));
 
         gen.addProvider(true, new DataProvider() {
 

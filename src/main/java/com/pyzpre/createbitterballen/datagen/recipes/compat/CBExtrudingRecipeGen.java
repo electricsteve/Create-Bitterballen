@@ -5,7 +5,6 @@ import com.oierbravo.create_mechanical_extruder.components.extruder.recipe.Extru
 import com.oierbravo.mechanicals.foundation.data.AbstractMechanicalRecipeGenerator;
 import com.pyzpre.createbitterballen.CreateBitterballen;
 import com.pyzpre.createbitterballen.index.CBBlocks;
-import com.pyzpre.createbitterballen.index.CBFluids;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
 
 import net.createmod.catnip.registry.RegisteredObjectsHelper;

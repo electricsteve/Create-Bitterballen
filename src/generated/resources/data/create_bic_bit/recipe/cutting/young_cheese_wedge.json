@@ -8,18 +8,18 @@
   "type": "farmersdelight:cutting",
   "ingredients": [
     {
-      "item": "minecraft:nether_wart"
+      "item": "create_bic_bit:young_cheese"
     }
   ],
   "result": [
     {
       "item": {
-        "id": "create_bic_bit:crushed_nether_wart",
-        "count": 1
+        "count": 4,
+        "id": "create_bic_bit:young_cheese_wedge"
       }
     }
   ],
   "tool": {
-    "tag": "forge:tools/knives"
+    "tag": "c:tools/knife"
   }
 }

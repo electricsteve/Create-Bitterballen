@@ -1,13 +1,14 @@
-{  "neoforge:conditions": [
-  {
-    "type": "neoforge:mod_loaded",
-    "modid": "farmersdelight"
-  }
-],
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
   "type": "farmersdelight:cutting",
   "ingredients": [
     {
-      "item": "create_bic_bit:unripe_cheese"
+      "item": "create_bic_bit:waxed_unripe_cheese"
     }
   ],
   "result": [
