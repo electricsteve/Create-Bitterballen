@@ -2,13 +2,11 @@
   "type": "create:mixing",
   "ingredients": [
     {
-      "item": "minecraft:potato"
-
+      "tag": "c:crops/potato"
     }
   ],
   "results": [
     {
-
       "id": "create_bic_bit:raw_fries"
     }
   ]

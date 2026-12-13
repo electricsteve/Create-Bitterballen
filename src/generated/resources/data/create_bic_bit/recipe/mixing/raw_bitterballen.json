@@ -5,16 +5,17 @@
       "tag": "create_bic_bit:raw_meat_delight"
     },
     {
-      "item": "create:wheat_flour"
+      "tag": "c:flours/wheat"
     },
     {
-      "item": "minecraft:egg"
+      "type": "neoforge:tag",
+      "amount": 125,
+      "tag": "c:milk"
     }
   ],
   "results": [
     {
-    
-      "id": "create_bic_bit:raw_frikandel"
+      "id": "create_bic_bit:raw_bitterballen"
     }
   ]
 }

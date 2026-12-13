@@ -3,14 +3,12 @@
   "ingredients": [
     {
       "item": "create_bic_bit:waxed_young_cheese"
-
     }
   ],
   "results": [
     {
-
-      "id": "create_bic_bit:young_cheese_wedge",
-      "count": 4
+      "count": 4,
+      "id": "create_bic_bit:young_cheese_wedge"
     }
   ]
 }

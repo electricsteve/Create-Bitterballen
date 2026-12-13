@@ -6,13 +6,11 @@
     }
   ],
   "results": [
-  	{
-    "id": "create_bic_bit:sunflower_seeds",
-    "count": 1
-  },
-   {
-      "chance": 0.10,
-      "count": 1,
+    {
+      "id": "create_bic_bit:sunflower_seeds"
+    },
+    {
+      "chance": 0.1,
       "id": "create_bic_bit:sunflower_seeds"
     }
   ]

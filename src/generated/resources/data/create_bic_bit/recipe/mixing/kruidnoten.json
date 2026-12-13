@@ -11,8 +11,8 @@
   ],
   "results": [
     {
-      "id": "create_bic_bit:kruidnoten",
-      "count": 2
+      "count": 2,
+      "id": "create_bic_bit:kruidnoten"
     }
   ]
 }

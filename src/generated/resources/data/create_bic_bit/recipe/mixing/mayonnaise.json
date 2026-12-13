@@ -2,18 +2,18 @@
   "type": "create:mixing",
   "ingredients": [
     {
-      "item": "minecraft:egg"
+      "tag": "c:eggs"
     },
     {
-      "item": "minecraft:egg"
+      "tag": "c:eggs"
     },
     {
-      "item": "minecraft:egg"
+      "tag": "c:eggs"
     },
     {
-      "type": "fluid_stack",
+      "type": "neoforge:tag",
       "amount": 250,
-      "fluid": "minecraft:milk"
+      "tag": "c:milk"
     }
   ],
   "results": [

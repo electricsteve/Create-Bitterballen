@@ -15,9 +15,9 @@
       "tag": "create_bic_bit:ketchup_ingredient"
     },
     {
-      "type": "fluid_stack",
+      "type": "neoforge:tag",
       "amount": 250,
-      "fluid": "minecraft:water"
+      "tag": "c:water"
     }
   ],
   "results": [

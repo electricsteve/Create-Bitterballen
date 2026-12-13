@@ -3,16 +3,13 @@
   "ingredients": [
     {
       "tag": "c:foods/dough/wheat"
-
     },
     {
       "item": "minecraft:sugar"
-
     }
   ],
   "results": [
     {
-
       "id": "create_bic_bit:raw_churros"
     }
   ]

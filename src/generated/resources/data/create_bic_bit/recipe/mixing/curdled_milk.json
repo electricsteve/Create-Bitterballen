@@ -3,18 +3,18 @@
   "heat_requirement": "heated",
   "ingredients": [
     {
-      "item": "create_bic_bit:crushed_sunflower_seeds"
+      "item": "create_bic_bit:crushed_nether_wart"
     },
     {
-      "type": "fluid_stack",
+      "type": "neoforge:tag",
       "amount": 250,
-      "fluid": "minecraft:water"
+      "tag": "c:milk"
     }
   ],
   "results": [
     {
       "amount": 250,
-      "id": "create_bic_bit:frying_oil"
+      "id": "create_bic_bit:curdled_milk"
     }
   ]
 }
