@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bread"
+    },
+    "F": {
+      "item": "create_bic_bit:kroket"
+    }
+  },
+  "pattern": [
+    "F",
+    "B"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_bic_bit:kroket_sandwich"
+  }
+}

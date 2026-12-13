@@ -1,47 +1,320 @@
 package com.pyzpre.createbitterballen.datagen;
 
+import com.google.common.base.Supplier;
+import com.pyzpre.createbitterballen.CreateBitterballen;
 import com.pyzpre.createbitterballen.index.CBBlocks;
 import com.pyzpre.createbitterballen.index.CBItems;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.api.data.recipe.BaseRecipeProvider;
+import com.simibubi.create.foundation.data.recipe.CommonMetal;
+import com.tterrag.registrate.util.entry.ItemProviderEntry;
 
+import net.createmod.catnip.registry.RegisteredObjectsHelper;
+import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
-import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.AbstractCookingRecipe;
+import net.minecraft.world.item.crafting.BlastingRecipe;
+import net.minecraft.world.item.crafting.CampfireCookingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.SmeltingRecipe;
+import net.minecraft.world.item.crafting.SmokingRecipe;
 import net.minecraft.world.level.ItemLike;
+import net.neoforged.neoforge.common.conditions.ICondition;
+import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
+import net.neoforged.neoforge.common.conditions.NotCondition;
 
-import org.jetbrains.annotations.NotNull;
-
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.UnaryOperator;
 
-public class CBRecipeProvider extends RecipeProvider {
+public class CBRecipeProvider extends BaseRecipeProvider {
+
+    GeneratedRecipe
+        EMPTY = null,
+
+    BASKET = create(CBItems.BASKET)
+        .unlockedByTag(() -> CommonMetal.IRON.plates)
+        .category(RecipeCategory.MISC)
+        .viaShaped(b -> b
+            .pattern("A A")
+            .pattern("III")
+            .define('A', AllItems.ANDESITE_ALLOY)
+            .define('I', CommonMetal.IRON.plates)),
+
+    FRIKANDEL = create(CBItems.FRIKANDEL_SANDWICH)
+        .unlockedBy(() -> CBItems.FRIKANDEL)
+        .viaShaped(b -> b
+            .pattern("F")
+            .pattern("B")
+            .define('F', CBItems.FRIKANDEL)
+            .define('B', Items.BREAD)),
+
+    KROKET = create(CBItems.KROKET_SANDWICH)
+        .unlockedBy(() -> CBItems.KROKET)
+        .viaShaped(b -> b
+            .pattern("F")
+            .pattern("B")
+            .define('F', CBItems.KROKET)
+            .define('B', Items.BREAD)),
+
+    FRYER = create(CBBlocks.MECHANICAL_FRYER)
+        .unlockedBy(() -> CBItems.BASKET)
+        .category(RecipeCategory.MISC)
+        .viaShaped(b -> b
+            .pattern("B")
+            .pattern("A")
+            .pattern("I")
+            .define('B', AllBlocks.SHAFT)
+            .define('A', AllBlocks.COPPER_CASING)
+            .define('I', CBItems.BASKET)),
+
+    WRAPPED_CHURROS = create(CBItems.WRAPPED_CHURROS)
+        .unlockedBy(() -> CBItems.CHURROS)
+        .viaShaped(b -> b
+            .pattern("F")
+            .pattern("B")
+            .define('F', CBItems.CHURROS)
+            .define('B', Items.PAPER)),
+
+    WRAPPED_COATED_CHURROS = create(CBItems.WRAPPED_COATED_CHURROS)
+        .unlockedBy(() -> CBItems.COATED_CHURROS)
+        .viaShaped(b -> b
+            .pattern("F")
+            .pattern("B")
+            .define('F', CBItems.COATED_CHURROS)
+            .define('B', Items.PAPER)),
+
+    WRAPPED_COATED_STROOPWAFEL = create(CBItems.WRAPPED_COATED_STROOPWAFEL)
+        .unlockedBy(() -> CBItems.CHOCOLATE_GLAZED_STROOPWAFEL)
+        .viaShaped(b -> b
+            .pattern("F")
+            .pattern("B")
+            .define('F', CBItems.CHOCOLATE_GLAZED_STROOPWAFEL)
+            .define('B', Items.PAPER)),
+
+    WRAPPED_FRIES = create(CBItems.WRAPPED_FRIES)
+        .unlockedBy(() -> CBItems.FRIES)
+        .viaShaped(b -> b
+            .pattern("F")
+            .pattern("B")
+            .define('F', CBItems.FRIES)
+            .define('B', Items.PAPER)),
+
+    WRAPPED_STROOPWAFEL = create(CBItems.WRAPPED_STROOPWAFEL)
+        .unlockedBy(() -> CBItems.STROOPWAFEL)
+        .viaShaped(b -> b
+            .pattern("F")
+            .pattern("B")
+            .define('F', CBItems.STROOPWAFEL)
+            .define('B', Items.PAPER)),
+
+
+    HERRING = create(CBItems.COOKED_HERRING)
+        .viaCooking(() -> CBItems.RAW_HERRING)
+        .inSmoker(),
+
+    SUNFLOWER_SEEDS = create(CBItems.ROASTED_SUNFLOWER_SEEDS)
+        .viaCooking(() -> CBBlocks.SUNFLOWERSTEM)
+        .inSmoker(),
+
+    SPECULAAS = create(CBItems.SPECULAAS)
+        .viaCooking(() -> CBItems.SWEET_DOUGH)
+        .inSmoker(),
+
+    STROOPWAFEL = create(CBItems.STROOPWAFEL)
+        .viaCooking(() -> CBItems.UNBAKED_STROOPWAFEL)
+        .inSmoker();
+
     public CBRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries);
+        super(output, registries, CreateBitterballen.MOD_ID);
     }
 
-    @Override
-    protected void buildRecipes(@NotNull RecipeOutput recipeOutput) {
-        cooking(CBItems.RAW_HERRING, CBItems.COOKED_HERRING, recipeOutput);
-        cooking(CBBlocks.SUNFLOWERSTEM, CBItems.ROASTED_SUNFLOWER_SEEDS, recipeOutput);
-        cooking(CBItems.SWEET_DOUGH, CBItems.SPECULAAS, recipeOutput);
-        cooking(CBItems.UNBAKED_STROOPWAFEL, CBItems.STROOPWAFEL, recipeOutput);
+    GeneratedRecipeBuilder create(Supplier<ItemLike> result) {
+        return new GeneratedRecipeBuilder(result);
     }
 
-    private static void cooking(ItemLike ingredient, ItemLike result, RecipeOutput recipeOutput) {
-        SimpleCookingRecipeBuilder
-            .smelting(Ingredient.of(ingredient), RecipeCategory.FOOD, result, 0.2f, 200)
-            .unlockedBy(getHasName(ingredient), has(ingredient))
-            .save(recipeOutput, BuiltInRegistries.ITEM.getKey(result.asItem()).withPrefix("smelting/"));
-        SimpleCookingRecipeBuilder
-            .smoking(Ingredient.of(ingredient), RecipeCategory.FOOD, result, 0.2f, 100)
-            .unlockedBy(getHasName(ingredient), has(ingredient))
-            .save(recipeOutput, BuiltInRegistries.ITEM.getKey(result.asItem()).withPrefix("smoking/"));
-        SimpleCookingRecipeBuilder
-            .campfireCooking(Ingredient.of(ingredient), RecipeCategory.FOOD, result, 0, 600)
-            .unlockedBy(getHasName(ingredient), has(ingredient))
-            .save(recipeOutput, BuiltInRegistries.ITEM.getKey(result.asItem()).withPrefix("campfire_cooking/"));
+    GeneratedRecipeBuilder create(ItemProviderEntry<? extends ItemLike, ? extends ItemLike> result) {
+        return create(result::get);
+    }
+
+    class GeneratedRecipeBuilder {
+        private String suffix = "";
+        private final Supplier<? extends ItemLike> result;
+        private final List<ICondition> recipeConditions = new ArrayList<>();
+        private Supplier<ItemPredicate> unlockedBy;
+        private int amount = 1;
+        private RecipeCategory category = RecipeCategory.FOOD;
+
+        public GeneratedRecipeBuilder(Supplier<? extends ItemLike> result) {
+            this.result = result;
+        }
+
+        GeneratedRecipeBuilder returns(int amount) {
+            this.amount = amount;
+            return this;
+        }
+
+        GeneratedRecipeBuilder unlockedBy(Supplier<? extends ItemLike> item) {
+            this.unlockedBy = () -> ItemPredicate.Builder.item()
+                .of(item.get())
+                .build();
+            return this;
+        }
+
+        GeneratedRecipeBuilder unlockedByTag(Supplier<TagKey<Item>> tag) {
+            this.unlockedBy = () -> ItemPredicate.Builder.item()
+                .of(tag.get())
+                .build();
+            return this;
+        }
+
+        GeneratedRecipeBuilder category(RecipeCategory category) {
+            this.category = category;
+            return this;
+        }
+
+        GeneratedRecipeBuilder whenModLoaded(String modid) {
+            return withCondition(new ModLoadedCondition(modid));
+        }
+
+        GeneratedRecipeBuilder whenModMissing(String modid) {
+            return withCondition(new NotCondition(new ModLoadedCondition(modid)));
+        }
+
+        GeneratedRecipeBuilder withCondition(ICondition condition) {
+            recipeConditions.add(condition);
+            return this;
+        }
+
+        GeneratedRecipeBuilder withSuffix(String suffix) {
+            this.suffix = suffix;
+            return this;
+        }
+
+        // FIXME 5.1 refactor - recipe categories as markers instead of sections?
+        BaseRecipeProvider.GeneratedRecipe viaShaped(UnaryOperator<ShapedRecipeBuilder> builder) {
+            return register(consumer -> {
+                ShapedRecipeBuilder b =
+                    builder.apply(ShapedRecipeBuilder.shaped(category, result.get(), amount));
+                if (unlockedBy != null)
+                    b.unlockedBy("has_item", inventoryTrigger(unlockedBy.get()));
+                b.save(consumer, createCraftingLocation());
+            });
+        }
+
+        BaseRecipeProvider.GeneratedRecipe viaShapeless(UnaryOperator<ShapelessRecipeBuilder> builder) {
+            return register(recipeOutput -> {
+                ShapelessRecipeBuilder b =
+                    builder.apply(ShapelessRecipeBuilder.shapeless(category, result.get(), amount));
+                if (unlockedBy != null)
+                    b.unlockedBy("has_item", inventoryTrigger(unlockedBy.get()));
+
+                RecipeOutput conditionalOutput = recipeOutput.withConditions(recipeConditions.toArray(new ICondition[0]));
+
+                b.save(conditionalOutput, createCraftingLocation());
+            });
+        }
+
+        private ResourceLocation createSimpleLocation(String recipeType) {
+            return CreateBitterballen.asResource(recipeType + "/" + getRegistryName().getPath() + suffix);
+        }
+
+        private ResourceLocation createCraftingLocation() {
+            return CreateBitterballen.asResource("crafting/" + getRegistryName().getPath() + suffix);
+        }
+
+        private ResourceLocation getRegistryName() {
+            return RegisteredObjectsHelper.getKeyOrThrow(result.get().asItem());
+        }
+
+        GeneratedRecipeBuilder.GeneratedCookingRecipeBuilder viaCooking(Supplier<? extends ItemLike> item) {
+            return unlockedBy(item).viaCookingIngredient(() -> Ingredient.of(item.get()));
+        }
+
+        GeneratedRecipeBuilder.GeneratedCookingRecipeBuilder viaCookingTag(Supplier<TagKey<Item>> tag) {
+            return unlockedByTag(tag).viaCookingIngredient(() -> Ingredient.of(tag.get()));
+        }
+
+        GeneratedRecipeBuilder.GeneratedCookingRecipeBuilder viaCookingIngredient(Supplier<Ingredient> ingredient) {
+            return new GeneratedRecipeBuilder.GeneratedCookingRecipeBuilder(ingredient);
+        }
+
+        class GeneratedCookingRecipeBuilder {
+
+            private final Supplier<Ingredient> ingredient;
+            private float exp;
+            private int cookingTime;
+
+            GeneratedCookingRecipeBuilder(Supplier<Ingredient> ingredient) {
+                this.ingredient = ingredient;
+                cookingTime = 200;
+                exp = 0.2f;
+            }
+
+            GeneratedRecipeBuilder.GeneratedCookingRecipeBuilder forDuration(int duration) {
+                cookingTime = duration;
+                return this;
+            }
+
+            GeneratedRecipeBuilder.GeneratedCookingRecipeBuilder rewardXP(float xp) {
+                exp = xp;
+                return this;
+            }
+
+            BaseRecipeProvider.GeneratedRecipe inFurnace() {
+                return inFurnace(b -> b);
+            }
+
+            BaseRecipeProvider.GeneratedRecipe inFurnace(UnaryOperator<SimpleCookingRecipeBuilder> builder) {
+                return create(RecipeSerializer.SMELTING_RECIPE, builder, SmeltingRecipe::new, 1, 1);
+            }
+
+            BaseRecipeProvider.GeneratedRecipe inSmoker() {
+                return inSmoker(b -> b);
+            }
+
+            BaseRecipeProvider.GeneratedRecipe inSmoker(UnaryOperator<SimpleCookingRecipeBuilder> builder) {
+                create(RecipeSerializer.SMELTING_RECIPE, builder, SmeltingRecipe::new, 1, 1);
+                create(RecipeSerializer.CAMPFIRE_COOKING_RECIPE, builder, CampfireCookingRecipe::new, 3, 0);
+                return create(RecipeSerializer.SMOKING_RECIPE, builder, SmokingRecipe::new, .5f, 1);
+            }
+
+            BaseRecipeProvider.GeneratedRecipe inBlastFurnace() {
+                return inBlastFurnace(b -> b);
+            }
+
+            BaseRecipeProvider.GeneratedRecipe inBlastFurnace(UnaryOperator<SimpleCookingRecipeBuilder> builder) {
+                create(RecipeSerializer.SMELTING_RECIPE, builder, SmeltingRecipe::new, 1, 1);
+                return create(RecipeSerializer.BLASTING_RECIPE, builder, BlastingRecipe::new, .5f, 1);
+            }
+
+            private <T extends AbstractCookingRecipe> BaseRecipeProvider.GeneratedRecipe create(RecipeSerializer<T> serializer,
+                                                                                                UnaryOperator<SimpleCookingRecipeBuilder> builder, AbstractCookingRecipe.Factory<T> factory, float cookingTimeModifier, int expModifier) {
+                return register(recipeOutput -> {
+                    SimpleCookingRecipeBuilder b = builder.apply(SimpleCookingRecipeBuilder.generic(ingredient.get(),
+                        category, result.get(), exp * expModifier,
+                        (int) (cookingTime * cookingTimeModifier), serializer, factory));
+                    if (unlockedBy != null)
+                        b.unlockedBy("has_item", inventoryTrigger(unlockedBy.get()));
+
+                    RecipeOutput conditionalOutput = recipeOutput.withConditions(recipeConditions.toArray(new ICondition[0]));
+
+                    b.save(conditionalOutput, createSimpleLocation(RegisteredObjectsHelper.getKeyOrThrow(serializer).getPath()));
+                });
+            }
+        }
     }
 }

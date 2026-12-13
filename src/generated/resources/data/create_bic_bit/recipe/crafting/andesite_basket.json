@@ -5,16 +5,16 @@
     "A": {
       "item": "create:andesite_alloy"
     },
-  "I": {
-    "tag": "c:plates/iron"
-  }
-},
+    "I": {
+      "tag": "c:plates/iron"
+    }
+  },
   "pattern": [
     "A A",
     "III"
   ],
   "result": {
+    "count": 1,
     "id": "create_bic_bit:andesite_basket"
-  },
-"show_notification": true
+  }
 }

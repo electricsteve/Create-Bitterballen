@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:paper"
+    },
+    "F": {
+      "item": "create_bic_bit:coated_churros"
+    }
+  },
+  "pattern": [
+    "F",
+    "B"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_bic_bit:wrapped_coated_churros"
+  }
+}
