@@ -137,5 +137,6 @@ public class CreateBitterballen {
         generator.addProvider(event.includeServer(), new CBItemTagsProvider(output, lookupProvider, blockTagsProvider.contentsGetter(), existingFileHelper));
         generator.addProvider(event.includeServer(), new CBBiomeTagsProvider(output, lookupProvider, existingFileHelper));
         generator.addProvider(event.includeServer(), new CBRecipeProvider(output, lookupProvider));
+        CBRecipeProvider.registerAllProcessing(generator, output, lookupProvider);
     }
 }

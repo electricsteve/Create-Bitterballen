@@ -1,5 +1,4 @@
 {
-  "type": "create:compacting",
   "neoforge:conditions": [
     {
       "type": "neoforge:not",
@@ -9,6 +8,7 @@
       }
     }
   ],
+  "type": "create:compacting",
   "ingredients": [
     {
       "item": "minecraft:baked_potato"

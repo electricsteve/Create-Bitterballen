@@ -7,12 +7,16 @@ import com.pyzpre.createbitterballen.index.CBItems;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.api.data.recipe.BaseRecipeProvider;
+import com.simibubi.create.api.data.recipe.ProcessingRecipeGen;
 import com.simibubi.create.foundation.data.recipe.CommonMetal;
 import com.tterrag.registrate.util.entry.ItemProviderEntry;
 
 import net.createmod.catnip.registry.RegisteredObjectsHelper;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.data.CachedOutput;
+import net.minecraft.data.DataGenerator;
+import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -35,6 +39,8 @@ import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.neoforged.neoforge.common.conditions.NotCondition;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -44,6 +50,7 @@ public class CBRecipeProvider extends BaseRecipeProvider {
 
     // Start of recipes
 
+    @SuppressWarnings("unused")
     GeneratedRecipe
         EMPTY,
 
@@ -122,6 +129,32 @@ public class CBRecipeProvider extends BaseRecipeProvider {
 
     public CBRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, CreateBitterballen.MOD_ID);
+    }
+
+    @Override
+    public @NotNull String getName() {
+        return "Create: Bitterballen's Normal Recipes";
+    }
+
+    static final List<ProcessingRecipeGen<?, ?, ?>> GENERATORS = new ArrayList<>();
+
+    public static void registerAllProcessing(DataGenerator gen, PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        GENERATORS.add(new CBCompactingRecipeGen(output, registries));
+
+        gen.addProvider(true, new DataProvider() {
+
+            @Override
+            public @NotNull String getName() {
+                return "Create: Bitterballen's Processing Recipes";
+            }
+
+            @Override
+            public @NotNull CompletableFuture<?> run(@NotNull CachedOutput dc) {
+                return CompletableFuture.allOf(GENERATORS.stream()
+                    .map(gen -> gen.run(dc))
+                    .toArray(CompletableFuture[]::new));
+            }
+        });
     }
 
     GeneratedRecipeBuilder create(Supplier<ItemLike> result) {
