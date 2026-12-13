@@ -2,6 +2,11 @@ package com.pyzpre.createbitterballen.datagen;
 
 import com.google.common.base.Supplier;
 import com.pyzpre.createbitterballen.CreateBitterballen;
+import com.pyzpre.createbitterballen.datagen.recipes.CBCompactingRecipeGen;
+import com.pyzpre.createbitterballen.datagen.recipes.CBDeployingRecipeGen;
+import com.pyzpre.createbitterballen.datagen.recipes.CBEmptyingRecipeGen;
+import com.pyzpre.createbitterballen.datagen.recipes.CBFillingRecipeGen;
+import com.pyzpre.createbitterballen.datagen.recipes.CBMillingRecipeGen;
 import com.pyzpre.createbitterballen.index.CBBlocks;
 import com.pyzpre.createbitterballen.index.CBItems;
 import com.simibubi.create.AllBlocks;

@@ -1,4 +1,4 @@
-package com.pyzpre.createbitterballen.datagen;
+package com.pyzpre.createbitterballen.datagen.recipes;
 
 import com.pyzpre.createbitterballen.CreateBitterballen;
 import com.pyzpre.createbitterballen.index.CBBlocks;
