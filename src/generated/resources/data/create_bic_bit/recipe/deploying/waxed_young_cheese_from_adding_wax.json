@@ -2,16 +2,16 @@
   "type": "create:deploying",
   "ingredients": [
     {
-      "item": "create_bic_bit:unripe_cheese"
+      "item": "create_bic_bit:young_cheese"
     },
     {
       "item": "minecraft:honeycomb_block"
     }
   ],
+  "keep_held_item": true,
   "results": [
     {
-      "id": "create_bic_bit:waxed_unripe_cheese"
+      "id": "create_bic_bit:waxed_young_cheese"
     }
-  ],
-  "keepHeldItem": true
+  ]
 }

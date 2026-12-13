@@ -30,6 +30,5 @@ public class CBCompactingRecipeGen extends CompactingRecipeGen {
 
     UNRIPE_CHEESE = create("unripe_cheese", b -> b
         .require(CBFluids.CURDLED_MILK.get(), 500)
-        .output(CBBlocks.UNRIPE_CHEESE))
-    ;
+        .output(CBBlocks.UNRIPE_CHEESE));
 }

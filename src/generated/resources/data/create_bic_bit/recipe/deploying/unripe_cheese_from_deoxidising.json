@@ -5,13 +5,13 @@
       "item": "create_bic_bit:young_cheese"
     },
     {
-      "item": "minecraft:honeycomb_block"
+      "tag": "minecraft:axes"
     }
   ],
+  "keep_held_item": true,
   "results": [
     {
-      "id": "create_bic_bit:waxed_young_cheese"
+      "id": "create_bic_bit:unripe_cheese"
     }
-  ],
-  "keepHeldItem": true
+  ]
 }

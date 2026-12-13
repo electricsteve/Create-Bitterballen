@@ -140,6 +140,7 @@ public class CBRecipeProvider extends BaseRecipeProvider {
 
     public static void registerAllProcessing(DataGenerator gen, PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         GENERATORS.add(new CBCompactingRecipeGen(output, registries));
+        GENERATORS.add(new CBDeployingRecipeGen(output, registries));
 
         gen.addProvider(true, new DataProvider() {
 
