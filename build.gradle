@@ -117,6 +117,8 @@ dependencies {
     implementation "curse.maven:guideme-1173950:6488254" // Dep of AE2
     implementation("maven.modrinth:fFEIiSDQ:JuYIXjpy") // supplementaries
     implementation("maven.modrinth:twkfQtEc:QApXKOnl") // moonlight lib
+    implementation("maven.modrinth:hGAlcCDJ:fFDOEXAA") // create mechanical extruder
+    implementation("maven.modrinth:ProvjTA7:GBSlpwLT") // mechanicals lib (required by create mechanical extruder)
 
 //    localRuntime "maven.modrinth:fRiHVvU7:5sIPA1To" // EMI
 //    localRuntime "maven.modrinth:R2OftAxM:XTVZDOol" // Farmer's Delight

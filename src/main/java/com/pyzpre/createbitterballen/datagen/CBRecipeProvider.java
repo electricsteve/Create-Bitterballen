@@ -11,6 +11,7 @@ import com.pyzpre.createbitterballen.datagen.recipes.CBMillingRecipeGen;
 import com.pyzpre.createbitterballen.datagen.recipes.CBMixingRecipeGen;
 import com.pyzpre.createbitterballen.datagen.recipes.CBPressingRecipeGen;
 import com.pyzpre.createbitterballen.datagen.recipes.CBWashingRecipeGen;
+import com.pyzpre.createbitterballen.datagen.recipes.compat.CBExtrudingRecipeGen;
 import com.pyzpre.createbitterballen.index.CBBlocks;
 import com.pyzpre.createbitterballen.index.CBItems;
 import com.simibubi.create.AllBlocks;
@@ -29,6 +30,7 @@ import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
@@ -145,7 +147,7 @@ public class CBRecipeProvider extends BaseRecipeProvider {
         return "Create: Bitterballen's Normal Recipes";
     }
 
-    static final List<ProcessingRecipeGen<?, ?, ?>> GENERATORS = new ArrayList<>();
+    static final List<RecipeProvider> GENERATORS = new ArrayList<>();
 
     public static void registerAllProcessing(DataGenerator gen, PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         GENERATORS.add(new CBCompactingRecipeGen(output, registries));
@@ -157,6 +159,7 @@ public class CBRecipeProvider extends BaseRecipeProvider {
         GENERATORS.add(new CBWashingRecipeGen(output, registries));
         GENERATORS.add(new CBMixingRecipeGen(output, registries));
         GENERATORS.add(new CBDeepfryingRecipeGen(output, registries));
+        GENERATORS.add(new CBExtrudingRecipeGen(output, registries));
 
         gen.addProvider(true, new DataProvider() {
 
