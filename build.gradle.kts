@@ -68,15 +68,15 @@ neoForge {
         }
         register("client") {
             client()
-            gameDirectory = project.file("run/client")
+            gameDirectory = file("run/client")
         }
         register("server") {
             server()
-            gameDirectory = project.file("run/server")
+            gameDirectory = file("run/server")
         }
         register("data") {
             data()
-            gameDirectory = project.file("run/data")
+            gameDirectory = file("run/data")
             systemProperty("forge.logging.markers", "REGISTRIES,REGISTRYDUMP")
             programArguments.addAll(
                 "--mod", property("mod_id") as String,
@@ -119,7 +119,7 @@ configurations {
 tasks {
     processResources {
         fun MutableMap<String, String>.register(key: String, property: String? = null) {
-            val value: String = property(property ?: key) as String
+            val value: String = project.property(property ?: key) as String
             inputs.property(key, value)
             set(key, value)
         }
