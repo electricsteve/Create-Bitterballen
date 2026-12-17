@@ -1,0 +1,164 @@
+plugins {
+    id("idea")
+    id("java-library")
+    id("maven-publish")
+    id("net.neoforged.moddev")
+}
+
+version = property("mod_version") as String
+base.archivesName = "create_bitterballen+${property("minecraft_version")}"
+
+var minecraftVersion = property("minecraft_version") as String
+var createVersion = property("create_version") as String
+var ponderVersion = property("ponder_version") as String
+var flywheelVersion = property("flywheel_version") as String
+var registrateVersion = property("registrate_version") as String
+var jeiVersion = property("jei_version") as String
+
+val requiredJava = JavaVersion.VERSION_21
+val compatibleMCVersions = property("minecraft_version_range").toString().split(",")
+
+var localRuntime = configurations.create("localRuntime")
+
+dependencies {
+    implementation("com.simibubi.create:create-${minecraftVersion}:${createVersion}:slim") { isTransitive = false }
+    implementation("net.createmod.ponder:ponder-neoforge:${ponderVersion}+mc${minecraftVersion}")
+    compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraftVersion}:${flywheelVersion}")
+    runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraftVersion}:${flywheelVersion}")
+    implementation("com.tterrag.registrate:Registrate:${registrateVersion}")
+
+    compileOnly("mezz.jei:jei-${minecraftVersion}-neoforge-api:${jeiVersion}")
+    localRuntime("mezz.jei:jei-${minecraftVersion}-neoforge:${jeiVersion}")
+
+    implementation("curse.maven:jade-324717:6291517") //Jade
+    implementation("curse.maven:appleskin-248787:5586600") //Appleskin
+    implementation("maven.modrinth:R2OftAxM:XTVZDOol") //Farmer's delight
+    implementation("curse.maven:applied-energistics-2-223794:6488853") // Check if AE2 growth ac works on sunflower
+    implementation("curse.maven:guideme-1173950:6488254") // Dep of AE2
+    implementation("maven.modrinth:fFEIiSDQ:JuYIXjpy") // supplementaries
+    implementation("maven.modrinth:twkfQtEc:QApXKOnl") // moonlight lib
+    implementation("maven.modrinth:hGAlcCDJ:fFDOEXAA") // create mechanical extruder
+    implementation("maven.modrinth:ProvjTA7:GBSlpwLT") // mechanicals lib (required by create mechanical extruder)
+
+//    localRuntime "maven.modrinth:fRiHVvU7:5sIPA1To" // EMI
+//    localRuntime "maven.modrinth:R2OftAxM:XTVZDOol" // Farmer's Delight
+    localRuntime("maven.modrinth:2MgfuPip:6gXB1Kcv") // Tag tooltips
+    localRuntime("maven.modrinth:T8bvmqVZ:g9Lmjjc5") // Bits 'n' Bobs
+    localRuntime("maven.modrinth:RpH8tmT1:dxtZVosY") // Azimuth API (req by BnB)
+    localRuntime("maven.modrinth:sHO3MhQx:BOTN7zzN") // Strut Your Stuff (req by BnB)
+}
+
+neoForge {
+    version = property("neo_version") as String
+
+    validateAccessTransformers = true
+
+    mods {
+        register(property("mod_id") as String) {
+            sourceSet(sourceSets.main.get())
+        }
+    }
+
+    runs {
+        configureEach {
+            systemProperty("forge.logging.markers", "REGISTRIES")
+            systemProperty("forge.logging.console.level", "debug")
+            logLevel = org.slf4j.event.Level.DEBUG
+            devLogin = true
+        }
+        register("client") {
+            client()
+            gameDirectory = project.file("run/client")
+        }
+        register("server") {
+            server()
+            gameDirectory = project.file("run/server")
+        }
+        register("data") {
+            data()
+            gameDirectory = project.file("run/data")
+            systemProperty("forge.logging.markers", "REGISTRIES,REGISTRYDUMP")
+            programArguments.addAll(
+                "--mod", property("mod_id") as String,
+                "--all",
+                "--output", file("src/generated/resources/").absolutePath,
+                "--existing", file("src/main/resources").absolutePath
+            )
+        }
+        register("gameTestServer") {
+            type = "gameTestServer"
+            systemProperty("neoforge.enabledGameTestNamespaces", property("mod_id") as String)
+        }
+    }
+}
+
+java {
+    withSourcesJar()
+    targetCompatibility = requiredJava
+    sourceCompatibility = requiredJava
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(requiredJava.majorVersion)
+    }
+}
+
+sourceSets.main {
+    resources {
+        srcDir("src/generated/resources")
+        // Exclude common development only resources from finalized outputs
+        exclude("**/*.bbmodel") // BlockBench project files
+        exclude("**/.cache/**") // datagen cache files
+    }
+}
+
+configurations {
+    runtimeClasspath {
+        extendsFrom(localRuntime)
+    }
+}
+
+tasks {
+    processResources {
+        fun MutableMap<String, String>.register(key: String, property: String? = null) {
+            val value: String = property(property ?: key) as String
+            inputs.property(key, value)
+            set(key, value)
+        }
+
+        val props = buildMap {
+            register("mod_id")
+            register("mod_name")
+            register("mod_license")
+            register("mod_version")
+            register("mod_authors")
+            register("mod_description")
+            register("minecraft_version")
+            register("minecraft_version_range")
+            register("neo_version")
+            register("neo_version_range")
+            register("loader_version_range")
+        }
+
+        filesMatching("META-INF/neoforge.mods.toml") { expand(props) }
+
+        val mixinJava = "JAVA_${requiredJava.majorVersion}"
+        filesMatching("*.mixins.json") { expand("java" to mixinJava) }
+    }
+
+    withType<JavaCompile> {
+        options.encoding = "UTF-8"
+    }
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("mavenJava") {
+            groupId = "com.pyzpre"
+            artifactId = "create-bitterballen"
+
+            from(components["java"])
+        }
+    }
+    repositories {
+        // TODO: setup a maven repository
+    }
+}
