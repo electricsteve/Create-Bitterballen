@@ -3,6 +3,7 @@ plugins {
     id("java-library")
     id("maven-publish")
     id("net.neoforged.moddev")
+    id("me.modmuss50.mod-publish-plugin") version "2.2.1"
 }
 
 // Versioning
@@ -170,5 +171,50 @@ publishing {
     }
     repositories {
         // TODO: setup a maven repository
+    }
+}
+
+publishMods {
+    val modName = property("mod_name") as String
+    val minecraftVersion = property("minecraft_version") as String
+
+    val changelogText: Provider<String> = providers.fileContents(
+        layout.projectDirectory.file("CHANGELOG-latest.md")
+    ).asText.map { it.trim() }
+
+    file.set(tasks.named<Jar>("jar").flatMap { it.archiveFile })
+    changelog.set(changelogText)
+    type.set(STABLE)
+    modLoaders.add("neoforge")
+    displayName.set("$modName ${project.version} ${minecraftVersion}-neoforge")
+    version.set("${project.version}+${minecraftVersion}-neoforge")
+//    dryRun.set(true)
+
+    curseforge {
+        projectId.set("918751")
+        projectSlug.set("create-bitterballen") // Required for discord webhook
+        accessToken.set(providers.environmentVariable("CURSEFORGE_TOKEN"))
+        minecraftVersions.addAll(compatibleMCVersions)
+        client.set(true)
+        server.set(true)
+        requires("create")
+    }
+    modrinth {
+        projectId.set("16DuAG4k")
+        accessToken.set(providers.environmentVariable("MODRINTH_TOKEN"))
+        minecraftVersions.addAll(compatibleMCVersions)
+        environment.set(CLIENT_AND_SERVER)
+        requires("LNytGWDc") // Create & Bitterballen
+    }
+    github {
+        repository.set("electricsteve/create-bitterballen")
+        accessToken.set(providers.environmentVariable("GITHUB_TOKEN"))
+        commitish.set(minecraftVersion) // The main branch, should be the same as the Minecraft version
+    }
+    discord {
+        webhookUrl.set(providers.environmentVariable("DISCORD_WEBHOOK"))
+        dryRunWebhookUrl.set(providers.environmentVariable("DRYRUN_DISCORD_WEBHOOK"))
+        username.set(modName)
+        content.set(changelog.map { "$it\n<@&1561736982441492612>" })
     }
 }
