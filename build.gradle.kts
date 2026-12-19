@@ -5,22 +5,26 @@ plugins {
     id("net.neoforged.moddev")
 }
 
-version = property("mod_version") as String
+// Versioning
+
+var devEnv = System.getenv("CI") != "true"
+var releaseEnv = System.getenv("RELEASE") == "true"
+var modVersion = project.property("mod_version") as String
+
+version = modVersion + (if (devEnv) "-DEV" else (if (!releaseEnv) "-GH" + System.getenv("GITHUB_RUN_NUMBER") else ""))
 base.archivesName = "create_bitterballen+${property("minecraft_version")}"
 
-var minecraftVersion = property("minecraft_version") as String
-var createVersion = property("create_version") as String
-var ponderVersion = property("ponder_version") as String
-var flywheelVersion = property("flywheel_version") as String
-var registrateVersion = property("registrate_version") as String
-var jeiVersion = property("jei_version") as String
-
-val requiredJava = JavaVersion.VERSION_21
-val compatibleMCVersions = property("minecraft_version_range").toString().split(",")
+// Dependencies
 
 var localRuntime = configurations.create("localRuntime")
-
 dependencies {
+    val minecraftVersion = property("minecraft_version") as String
+    val createVersion = property("create_version") as String
+    val ponderVersion = property("ponder_version") as String
+    val flywheelVersion = property("flywheel_version") as String
+    val registrateVersion = property("registrate_version") as String
+    val jeiVersion = property("jei_version") as String
+
     implementation("com.simibubi.create:create-${minecraftVersion}:${createVersion}:slim") { isTransitive = false }
     implementation("net.createmod.ponder:ponder-neoforge:${ponderVersion}+mc${minecraftVersion}")
     compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraftVersion}:${flywheelVersion}")
@@ -92,6 +96,8 @@ neoForge {
     }
 }
 
+val requiredJava = JavaVersion.VERSION_21
+
 java {
     withSourcesJar()
     targetCompatibility = requiredJava
@@ -148,6 +154,10 @@ tasks {
         options.encoding = "UTF-8"
     }
 }
+
+// Publishing maven + mr/cf
+
+val compatibleMCVersions = property("minecraft_version_range").toString().split(",")
 
 publishing {
     publications {
