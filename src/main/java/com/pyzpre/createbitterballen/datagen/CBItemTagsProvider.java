@@ -124,7 +124,8 @@ public class CBItemTagsProvider extends ItemTagsProvider {
         // supplementaries
         this.tag(ModTags.COOKIES)
             .add(CBItems.STROOPWAFEL.value())
-            .add(CBItems.CHOCOLATE_GLAZED_STROOPWAFEL.value());
+            .add(CBItems.CHOCOLATE_GLAZED_STROOPWAFEL.value())
+            .add(CBItems.SPECULAAS.value());
     }
 
     private static TagKey<Item> cTag(String name) {

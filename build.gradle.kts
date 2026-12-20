@@ -18,6 +18,7 @@ base.archivesName = "create_bitterballen+${property("minecraft_version")}"
 // Dependencies
 
 var localRuntime = configurations.create("localRuntime")
+@Suppress("SpellCheckingInspection")
 dependencies {
     val minecraftVersion = property("minecraft_version") as String
     val createVersion = property("create_version") as String
@@ -26,27 +27,29 @@ dependencies {
     val registrateVersion = property("registrate_version") as String
     val jeiVersion = property("jei_version") as String
 
+    // Create
     implementation("com.simibubi.create:create-${minecraftVersion}:${createVersion}:slim") { isTransitive = false }
     implementation("net.createmod.ponder:ponder-neoforge:${ponderVersion}+mc${minecraftVersion}")
     compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraftVersion}:${flywheelVersion}")
     runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraftVersion}:${flywheelVersion}")
     implementation("com.tterrag.registrate:Registrate:${registrateVersion}")
 
+    // JEI
     compileOnly("mezz.jei:jei-${minecraftVersion}-neoforge-api:${jeiVersion}")
     localRuntime("mezz.jei:jei-${minecraftVersion}-neoforge:${jeiVersion}")
 
-    implementation("curse.maven:jade-324717:6291517") //Jade
-    implementation("curse.maven:appleskin-248787:5586600") //Appleskin
-    implementation("maven.modrinth:R2OftAxM:XTVZDOol") //Farmer's delight
-    implementation("curse.maven:applied-energistics-2-223794:6488853") // Check if AE2 growth ac works on sunflower
-    implementation("curse.maven:guideme-1173950:6488254") // Dep of AE2
+    // Data generation
+    implementation("maven.modrinth:R2OftAxM:XTVZDOol") // Farmer's delight
+    implementation("maven.modrinth:XxWD5pD3:7Ac6mXbf") // AE2
+    implementation("maven.modrinth:Ck4E7v7R:QeYKsstN") // Dep of AE2
     implementation("maven.modrinth:fFEIiSDQ:JuYIXjpy") // supplementaries
     implementation("maven.modrinth:twkfQtEc:QApXKOnl") // moonlight lib
     implementation("maven.modrinth:hGAlcCDJ:fFDOEXAA") // create mechanical extruder
     implementation("maven.modrinth:ProvjTA7:GBSlpwLT") // mechanicals lib (required by create mechanical extruder)
 
-//    localRuntime "maven.modrinth:fRiHVvU7:5sIPA1To" // EMI
-//    localRuntime "maven.modrinth:R2OftAxM:XTVZDOol" // Farmer's Delight
+    // Testing mods
+    localRuntime("maven.modrinth:nvQzSEkH:j3kLnyzH") // Jade
+    localRuntime("maven.modrinth:EsAfCjCV:uAKA6Laj") // Appleskin
     localRuntime("maven.modrinth:2MgfuPip:6gXB1Kcv") // Tag tooltips
     localRuntime("maven.modrinth:T8bvmqVZ:g9Lmjjc5") // Bits 'n' Bobs
     localRuntime("maven.modrinth:RpH8tmT1:dxtZVosY") // Azimuth API (req by BnB)
@@ -69,10 +72,10 @@ neoForge {
             systemProperty("forge.logging.markers", "REGISTRIES")
             systemProperty("forge.logging.console.level", "debug")
             logLevel = org.slf4j.event.Level.DEBUG
-            devLogin = true
         }
         register("client") {
             client()
+            devLogin = true
             gameDirectory = file("run/client")
         }
         register("server") {
@@ -81,7 +84,10 @@ neoForge {
         }
         register("data") {
             data()
-            gameDirectory = file("run/data")
+            // For some reason it doesn't create the gameDirectory automatically
+            val file = file("run/data")
+            file.mkdirs()
+            gameDirectory = file
             systemProperty("forge.logging.markers", "REGISTRIES,REGISTRYDUMP")
             programArguments.addAll(
                 "--mod", property("mod_id") as String,
