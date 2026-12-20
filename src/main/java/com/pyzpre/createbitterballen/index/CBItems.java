@@ -4,7 +4,6 @@ import static com.pyzpre.createbitterballen.CreateBitterballen.REGISTRATE;
 
 import com.pyzpre.createbitterballen.item.BottleItem;
 import com.pyzpre.createbitterballen.item.EffectTooltipItem;
-import com.pyzpre.createbitterballen.item.FryingOilBottleItem;
 import com.pyzpre.createbitterballen.item.WrappedItem;
 import com.simibubi.create.AllTags;
 import com.simibubi.create.foundation.data.CreateRegistrate;
@@ -214,7 +213,7 @@ public class CBItems {
             .fast()
             .build()))
         .register();
-    public static final ItemEntry<FryingOilBottleItem> FRYING_OIL_BOTTLE = REGISTRATE.item("frying_oil_bottle", FryingOilBottleItem::new)
+    public static final ItemEntry<BottleItem> FRYING_OIL_BOTTLE = REGISTRATE.item("frying_oil_bottle", BottleItem::new)
         .tag(AllTags.AllItemTags.UPRIGHT_ON_BELT.tag)
         .properties(p -> p.stacksTo(16)
             .food((new FoodProperties.Builder())

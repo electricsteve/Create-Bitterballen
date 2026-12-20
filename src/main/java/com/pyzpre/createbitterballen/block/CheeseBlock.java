@@ -161,8 +161,6 @@ public class CheeseBlock extends Block implements ChangeOverTimeBlock<CheeseBloc
         }
     }
 
-    // TODO: cheese advancement through normal trigger
-
     static Optional<Block> getNext(Block block) {
         return Optional.ofNullable(DataMapHooks.getNextOxidizedStage(block));
     }

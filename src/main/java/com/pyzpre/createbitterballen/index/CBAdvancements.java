@@ -19,7 +19,6 @@ import net.minecraft.advancements.critereon.ItemUsedOnLocationTrigger;
 import net.minecraft.advancements.critereon.LocationPredicate;
 import net.minecraft.advancements.critereon.TradeTrigger;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
@@ -48,13 +47,6 @@ import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 
 public class CBAdvancements implements DataProvider {
-    // TODO: tags class
-    private static final TagKey<Item> SNACKS = TagKey.create(Registries.ITEM, CreateBitterballen.asResource("snacks"));
-    private static final TagKey<Item> SNACKS_DEEPFRIED = TagKey.create(Registries.ITEM, CreateBitterballen.asResource("snacks_deepfried"));
-    private static final TagKey<Item> TULIP = TagKey.create(Registries.ITEM, CreateBitterballen.asResource("tulip"));
-    private static final TagKey<Item> WRAPPED_SNACKS = TagKey.create(Registries.ITEM, CreateBitterballen.asResource("wrapped_snacks"));
-    private static final TagKey<Block> CHEESE_TAG = TagKey.create(Registries.BLOCK, CreateBitterballen.asResource("cheese"));
-
     public static final List<CBAdvancement> ENTRIES = new ArrayList<>();
 
     @SuppressWarnings({"unused"})
@@ -86,8 +78,8 @@ public class CBAdvancements implements DataProvider {
             .description("Deepfry a Snack")
             .after(LAWN_DEFENDER)
             .or()
-            .whenItemCollected(SNACKS)
-            .whenItemCollected(SNACKS_DEEPFRIED)),
+            .whenItemCollected(CBTags.Items.SNACKS.tag)
+            .whenItemCollected(CBTags.Items.SNACKS_DEEPFRIED.tag)),
         SINTERKLAAS_KAPOENTJE = create("sinterklaas_kapoentje", b -> b.icon(CBItems.SPECULAAS)
             .title("Sinterklaas Kapoentje")
             .description("Bake Your First Speculaas Cookie")
@@ -145,12 +137,12 @@ public class CBAdvancements implements DataProvider {
             .description("Trade an Emerald for a Tulip with a Wandering Trader")
             .special(CBAdvancement.TaskType.SECRET_CHALLENGE)
             .after(SPANISH_INQUISITION)
-            .whenItemTraded(TULIP)),
+            .whenItemTraded(CBTags.Items.TULIP.tag)),
         WRAPPED_UP = create("wrapped_up", b -> b.icon(Items.PAPER)
             .title("Wrapped Up")
             .description("Some Snacks can be Wrapped in Paper to be Consumed Quicker")
             .after(SPANISH_INQUISITION)
-            .whenItemCollected(WRAPPED_SNACKS)),
+            .whenItemCollected(CBTags.Items.WRAPPED_SNACKS.tag)),
         DUTCH_MENTALITY = create("dutch_mentality", b -> b.icon(CBItems.CRUSHED_NETHER_WART)
             .title("Dutch Mentality")
             .description("Crush Nether Wart to Obtain Spices")
@@ -160,7 +152,7 @@ public class CBAdvancements implements DataProvider {
             .title("Feeling Gouda")
             .description("Place Down Cheese to Age it")
             .after(DUTCH_MENTALITY)
-            .whenBlockPlaced(CHEESE_TAG)),
+            .whenBlockPlaced(CBTags.Blocks.CHEESE.tag)),
         NETHER_NIBBLES = create("nether_nibbles", b -> b.icon(CBItems.KRUIDNOTEN)
             .title("Nether Nibbles!")
             .description("Bake Your First Kruidnoten")
