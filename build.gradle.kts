@@ -143,6 +143,7 @@ tasks {
             register("neo_version")
             register("neo_version_range")
             register("loader_version_range")
+            register("create_version_range")
         }
 
         filesMatching("META-INF/neoforge.mods.toml") { expand(props) }
@@ -177,6 +178,8 @@ publishing {
 publishMods {
     val modName = property("mod_name") as String
     val minecraftVersion = property("minecraft_version") as String
+    val discordPing = providers.environmentVariable("DISCORD_PING_ROLE")
+    val modVersion = modVersion
 
     val changelogText: Provider<String> = providers.fileContents(
         layout.projectDirectory.file("CHANGELOG-latest.md")
@@ -214,7 +217,11 @@ publishMods {
     discord {
         webhookUrl.set(providers.environmentVariable("DISCORD_WEBHOOK"))
         dryRunWebhookUrl.set(providers.environmentVariable("DRYRUN_DISCORD_WEBHOOK"))
+
         username.set(modName)
-        content.set(changelog.map { "$it\n<@&1561736982441492612>" })
+        avatarUrl.set("https://raw.githubusercontent.com/electricsteve/Create-Bitterballen/refs/heads/1.21.1/src/main/resources/icon.png")
+        content.set(changelog.map { "# $modName $modVersion\n## Changes\n$it\n\n<@&${discordPing.get()}>" })
+        // Reorder the platform links
+        setPlatforms(publishMods.platforms.getByName("modrinth"), publishMods.platforms.getByName("curseforge"), publishMods.platforms.getByName("github"))
     }
 }
