@@ -14,8 +14,8 @@ import com.pyzpre.createbitterballen.datagen.registrate.LangGen;
 import com.pyzpre.createbitterballen.events.EntityEffectHandler;
 import com.pyzpre.createbitterballen.events.LootTableInjections;
 import com.pyzpre.createbitterballen.events.SunflowerInteractionHandler;
-import com.pyzpre.createbitterballen.index.CBAdvancements;
 import com.pyzpre.createbitterballen.index.CBAdvancementTriggers;
+import com.pyzpre.createbitterballen.index.CBAdvancements;
 import com.pyzpre.createbitterballen.index.CBBlockEntities;
 import com.pyzpre.createbitterballen.index.CBBlocks;
 import com.pyzpre.createbitterballen.index.CBEffects;
@@ -30,8 +30,11 @@ import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.item.ItemDescription;
 import com.simibubi.create.foundation.item.KineticStats;
 import com.simibubi.create.foundation.item.TooltipModifier;
+import com.tterrag.registrate.util.entry.BlockEntry;
+import com.tterrag.registrate.util.entry.ItemEntry;
 
 import net.createmod.catnip.lang.FontHelper;
+import net.createmod.catnip.registry.RegisteredObjectsHelper;
 import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
@@ -43,7 +46,9 @@ import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -138,5 +143,18 @@ public class CreateBitterballen {
         generator.addProvider(event.includeServer(), new CBBiomeTagsProvider(output, lookupProvider, existingFileHelper));
         generator.addProvider(event.includeServer(), new CBRecipeProvider(output, lookupProvider));
         CBRecipeProvider.registerAllProcessing(generator, output, lookupProvider);
+    }
+
+    public static String path(ItemLike itemLike) {
+        if (itemLike instanceof ItemEntry<?> itemEntry)
+            return RegisteredObjectsHelper.getKeyOrThrow(itemEntry.asItem()).getPath();
+        else if (itemLike instanceof BlockEntry<?> blockEntry)
+            return RegisteredObjectsHelper.getKeyOrThrow(blockEntry.asItem()).getPath();
+        else return RegisteredObjectsHelper.getKeyOrThrow(itemLike).getPath();
+    }
+
+    public static String fluidPath(Fluid fluid) {
+        String path = RegisteredObjectsHelper.getKeyOrThrow(fluid).getPath();
+        return path.startsWith("flowing_") ? path.substring(8) : path;
     }
 }

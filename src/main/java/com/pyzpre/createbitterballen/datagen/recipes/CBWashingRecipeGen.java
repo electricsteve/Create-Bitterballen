@@ -13,12 +13,9 @@ import java.util.concurrent.CompletableFuture;
 public class CBWashingRecipeGen extends WashingRecipeGen {
     public CBWashingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, CreateBitterballen.MOD_ID);
+
+        create("paper", b -> b
+            .require(CBItems.DIRTY_PAPER)
+            .output(Items.PAPER));
     }
-
-    @SuppressWarnings("unused")
-    GeneratedRecipe NULL,
-
-    PAPER = create("paper", b -> b
-        .require(CBItems.DIRTY_PAPER)
-        .output(Items.PAPER));
 }

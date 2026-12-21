@@ -12,12 +12,9 @@ import java.util.concurrent.CompletableFuture;
 public class CBPressingRecipeGen extends PressingRecipeGen {
     public CBPressingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, CreateBitterballen.MOD_ID);
+
+        create("unbaked_stroopwafel", b -> b
+            .require(CBItems.SWEET_DOUGH)
+            .output(CBItems.UNBAKED_STROOPWAFEL));
     }
-
-    @SuppressWarnings("unused")
-    GeneratedRecipe NULL,
-
-    STROOPWAFEL = create("unbaked_stroopwafel", b -> b
-        .require(CBItems.SWEET_DOUGH)
-        .output(CBItems.UNBAKED_STROOPWAFEL));
 }

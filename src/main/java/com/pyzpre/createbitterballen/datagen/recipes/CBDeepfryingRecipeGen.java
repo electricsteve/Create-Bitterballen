@@ -27,58 +27,54 @@ import java.util.concurrent.CompletableFuture;
 public class CBDeepfryingRecipeGen extends DeepFryingRecipeGen {
     public CBDeepfryingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, CreateBitterballen.MOD_ID);
-    }
 
-    @SuppressWarnings("unused")
-    GeneratedRecipe NULL,
 
-    SNACKS,
-        BITTERBALLEN = create(CBItems.RAW_BITTERBALLEN, CBItems.BITTERBALLEN),
-        CHEESE_SOUFFLE = create(CBItems.RAW_CHEESE_SOUFFLE, CBItems.CHEESE_SOUFFLE),
-        CHURROS = create(CBItems.RAW_CHURROS, CBItems.CHURROS),
-        EGGBALL = create(CBItems.RAW_EGGBALL, CBItems.EGGBALL),
-        ENDERBALL = create(Items.ENDER_PEARL, CBItems.ENDERBALL),
-        FRIES = create(CBItems.RAW_FRIES, CBItems.FRIES),
-        FRIKANDEL = create(CBItems.RAW_FRIKANDEL, CBItems.FRIKANDEL),
-        KROKET = create(CBItems.RAW_KROKET, CBItems.KROKET),
-        OLIEBOLLEN = create(AllTags.AllItemTags.FOODS_DOUGH_WHEAT.tag, CBItems.OLIEBOLLEN),
+        heated(CBItems.RAW_BITTERBALLEN, CBItems.BITTERBALLEN);
+        heated(CBItems.RAW_CHEESE_SOUFFLE, CBItems.CHEESE_SOUFFLE);
+        heated(CBItems.RAW_CHURROS, CBItems.CHURROS);
+        heated(CBItems.RAW_EGGBALL, CBItems.EGGBALL);
 
-    FROGLIGHTS,
-        OCHRE = froglight(Potions.FIRE_RESISTANCE, Items.OCHRE_FROGLIGHT),
-        PEARLESCENT = froglight(Potions.INVISIBILITY, Items.PEARLESCENT_FROGLIGHT),
-        VERDANT = froglight(Potions.LEAPING, Items.VERDANT_FROGLIGHT),
+        heated(Items.ENDER_PEARL, CBItems.ENDERBALL);
+        heated(CBItems.RAW_FRIES, CBItems.FRIES);
+        heated(CBItems.RAW_FRIKANDEL, CBItems.FRIKANDEL);
+        heated(CBItems.RAW_KROKET, CBItems.KROKET);
+        heated(AllTags.AllItemTags.FOODS_DOUGH_WHEAT.tag, CBItems.OLIEBOLLEN);
 
-    MISC,
-        CRYSTALLISED_OIL = create("crystallised_oil", b -> b
-            .requiresHeat(HeatCondition.HEATED)
-            .require(Items.MAGMA_BLOCK)
-            .require(CBFluids.FRYING_OIL.get(), 1000)
-            .output(CBBlocks.CRYSTALLISED_OIL)),
-        ICE = create("ice", b -> b
+        froglight(Potions.FIRE_RESISTANCE, Items.OCHRE_FROGLIGHT);
+        froglight(Potions.INVISIBILITY, Items.PEARLESCENT_FROGLIGHT);
+        froglight(Potions.LEAPING, Items.VERDANT_FROGLIGHT);
+
+        heated(Items.MAGMA_BLOCK, CBBlocks.CRYSTALLISED_OIL, 1000);
+        create("ice", b -> b
             .requiresHeat(HeatCondition.HEATED)
             .require(CBTags.Items.ICE.tag)
             .require(CBFluids.FRYING_OIL.get(), 125)
             .output(Fluids.WATER, 500));
+    }
 
-    private GeneratedRecipe create(ItemLike raw, ItemLike fried) {
-        return create(RegisteredObjectsHelper.getKeyOrThrow(fried.asItem()).getPath(), b -> b
+    private void heated(ItemLike raw, ItemLike fried, int amount) {
+        create(RegisteredObjectsHelper.getKeyOrThrow(fried.asItem()).getPath(), b -> b
             .requiresHeat(HeatCondition.HEATED)
             .require(raw)
-            .require(CBFluids.FRYING_OIL.get(), 125)
+            .require(CBFluids.FRYING_OIL.get(), amount)
             .output(fried));
+    }
+
+    private void heated(ItemLike raw, ItemLike fried) {
+        heated(raw, fried, 125);
     }
 
     @SuppressWarnings("SameParameterValue")
-    private GeneratedRecipe create(TagKey<Item> raw, ItemLike fried) {
-        return create(RegisteredObjectsHelper.getKeyOrThrow(fried.asItem()).getPath(), b -> b
+    private void heated(TagKey<Item> raw, ItemLike fried) {
+        create(RegisteredObjectsHelper.getKeyOrThrow(fried.asItem()).getPath(), b -> b
             .requiresHeat(HeatCondition.HEATED)
             .require(raw)
             .require(CBFluids.FRYING_OIL.get(), 125)
             .output(fried));
     }
 
-    private GeneratedRecipe froglight(Holder<Potion> potion, ItemLike froglight) {
-        return create(RegisteredObjectsHelper.getKeyOrThrow(froglight.asItem()).getPath(), b -> b
+    private void froglight(Holder<Potion> potion, ItemLike froglight) {
+        create(RegisteredObjectsHelper.getKeyOrThrow(froglight.asItem()).getPath(), b -> b
             .requiresHeat(HeatCondition.HEATED)
             .require(Items.MAGMA_BLOCK)
             .require(PotionFluidHandler.potionIngredient(potion, 250))

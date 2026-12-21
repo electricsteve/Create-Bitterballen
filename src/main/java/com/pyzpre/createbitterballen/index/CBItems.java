@@ -8,6 +8,7 @@ import com.pyzpre.createbitterballen.item.WrappedItem;
 import com.simibubi.create.AllTags;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.builders.ItemBuilder;
+import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.entry.ItemEntry;
 
 import net.minecraft.sounds.SoundEvents;
@@ -19,6 +20,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MobBucketItem;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+
+import java.util.Map;
 
 import javax.annotation.Nullable;
 
@@ -49,7 +52,7 @@ public class CBItems {
     public static final ItemEntry<Item> UNRIPE_CHEESE_WEDGE = simpleFood("unripe_cheese_wedge", 3, 0.3f).register();
     public static final ItemEntry<Item> UNBAKED_STROOPWAFEL = simpleFood("unbaked_stroopwafel", 1, 0.3f).register();
     public static final ItemEntry<Item> CHEESE_SOUFFLE = simpleFood("cheese_souffle", 11, 0.5f, "Cheese Soufflé").register();
-    public static final ItemEntry<Item> CHOCOLATE_GLAZED_STROOPWAFEL = simpleFood("chocolate_glazed_stroopwafel", 11, 0.7f).register();
+    public static final ItemEntry<Item> COATED_STROOPWAFEL = simpleFood("chocolate_glazed_stroopwafel", 11, 0.7f).register();
     public static final ItemEntry<Item> COATED_CHURROS = simpleFood("coated_churros", 10, 0.8f, "Chocolate Glazed Churros").register();
     public static final ItemEntry<Item> RAW_CHEESE_SOUFFLE = simpleFood("raw_cheese_souffle", 3, 0.5f, "Raw Cheese Soufflé").register();
     public static final ItemEntry<Item> COATED_OLIEBOLLEN = simpleFood("coated_oliebollen", 9, 0.4f, "Sugar Coated Oliebollen").register();
@@ -241,6 +244,24 @@ public class CBItems {
             ))
         .lang("Bucket of Herring")
         .register();
+
+    // Maps for datagen
+
+    public static final Map<ItemEntry<?>, ItemEntry<?>> WRAPPED_MAP = Map.of(
+        CHURROS, WRAPPED_CHURROS,
+        COATED_CHURROS, WRAPPED_COATED_CHURROS,
+        COATED_STROOPWAFEL, WRAPPED_COATED_STROOPWAFEL,
+        FRIES, WRAPPED_FRIES,
+        STROOPWAFEL, WRAPPED_STROOPWAFEL
+    );
+    public static final Map<BlockEntry<?>, ItemEntry<?>> CHEESE_MAP = Map.of(
+        CBBlocks.UNRIPE_CHEESE, UNRIPE_CHEESE_WEDGE,
+        CBBlocks.WAXED_UNRIPE_CHEESE, UNRIPE_CHEESE_WEDGE,
+        CBBlocks.YOUNG_CHEESE, YOUNG_CHEESE_WEDGE,
+        CBBlocks.WAXED_YOUNG_CHEESE, YOUNG_CHEESE_WEDGE,
+        CBBlocks.AGED_CHEESE, AGED_CHEESE_WEDGE,
+        CBBlocks.WAXED_AGED_CHEESE, AGED_CHEESE_WEDGE
+    );
 
     public static void register() {
     }

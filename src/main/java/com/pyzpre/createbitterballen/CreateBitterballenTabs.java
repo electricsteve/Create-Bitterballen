@@ -68,7 +68,7 @@ public class CreateBitterballenTabs {
         output.accept(CBItems.COATED_OLIEBOLLEN);
         output.accept(CBItems.UNBAKED_STROOPWAFEL);
         output.accept(CBItems.STROOPWAFEL);
-        output.accept(CBItems.CHOCOLATE_GLAZED_STROOPWAFEL);
+        output.accept(CBItems.COATED_STROOPWAFEL);
         output.accept(CBItems.WRAPPED_STROOPWAFEL);
         output.accept(CBItems.WRAPPED_COATED_STROOPWAFEL);
         output.accept(CBItems.KRUIDNOTEN);

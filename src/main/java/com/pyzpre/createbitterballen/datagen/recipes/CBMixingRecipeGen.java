@@ -1,112 +1,126 @@
 package com.pyzpre.createbitterballen.datagen.recipes;
 
+import static com.pyzpre.createbitterballen.CreateBitterballen.fluidPath;
+import static com.pyzpre.createbitterballen.CreateBitterballen.path;
+import static com.pyzpre.createbitterballen.index.CBBlocks.SUNFLOWERSTEM;
+import static com.pyzpre.createbitterballen.index.CBFluids.CURDLED_MILK;
+import static com.pyzpre.createbitterballen.index.CBFluids.FRYING_OIL;
+import static com.pyzpre.createbitterballen.index.CBFluids.KETCHUP;
+import static com.pyzpre.createbitterballen.index.CBFluids.MAYONNAISE;
+import static com.pyzpre.createbitterballen.index.CBItems.CRUSHED_NETHER_WART;
+import static com.pyzpre.createbitterballen.index.CBItems.KRUIDNOTEN;
+import static com.pyzpre.createbitterballen.index.CBItems.SWEET_DOUGH;
+import static com.pyzpre.createbitterballen.index.CBTags.Items.CHEESE;
+import static com.pyzpre.createbitterballen.index.CBTags.Items.KETCHUP_INGREDIENT;
+import static com.pyzpre.createbitterballen.index.CBTags.Items.RAW_MEAT_DELIGHT;
+import static com.simibubi.create.AllTags.AllItemTags.FOODS_DOUGH_WHEAT;
+import static com.simibubi.create.AllTags.AllItemTags.WHEAT_FLOURS;
+import static net.minecraft.world.item.Items.SUNFLOWER;
+import static net.neoforged.neoforge.common.Tags.Fluids.MILK;
+import static net.neoforged.neoforge.common.Tags.Fluids.WATER;
+import static net.neoforged.neoforge.common.Tags.Items.CROPS_POTATO;
+import static net.neoforged.neoforge.common.Tags.Items.EGGS;
+
 import com.pyzpre.createbitterballen.CreateBitterballen;
-import com.pyzpre.createbitterballen.index.CBBlocks;
-import com.pyzpre.createbitterballen.index.CBFluids;
+import com.pyzpre.createbitterballen.datagen.api.ProcessingRecipeIngredient;
+import com.pyzpre.createbitterballen.datagen.api.ProcessingRecipeOutput;
 import com.pyzpre.createbitterballen.index.CBItems;
-import com.pyzpre.createbitterballen.index.CBTags;
-import com.simibubi.create.AllTags;
 import com.simibubi.create.api.data.recipe.MixingRecipeGen;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 
-import net.createmod.catnip.registry.RegisteredObjectsHelper;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
-import net.neoforged.neoforge.common.Tags;
+import net.minecraft.world.level.material.Fluid;
 
 import java.util.concurrent.CompletableFuture;
 
+@SuppressWarnings("SameParameterValue")
 public class CBMixingRecipeGen extends MixingRecipeGen {
     public CBMixingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, CreateBitterballen.MOD_ID);
+
+        // Cheese wedges
+        CBItems.CHEESE_MAP.forEach((block, item) ->
+            create((path(block).startsWith("waxed") ? "waxed_" : "") + path(item), b -> b
+                .require(block)
+                .output(item, 4)));
+
+        // Fluids
+        create(true, fluidOutput(CURDLED_MILK, 250), itemInput(CBItems.CRUSHED_NETHER_WART), fluidInput(MILK, 250));
+        create(true, fluidOutput(FRYING_OIL, 250), itemInput(CBItems.CRUSHED_SUNFLOWER_SEEDS), fluidInput(WATER, 250));
+        create(true, fluidOutput(KETCHUP, 250), itemInput(Items.SUGAR), itemInput(CBItems.CRUSHED_NETHER_WART),
+            itemInput(KETCHUP_INGREDIENT.tag), itemInput(KETCHUP_INGREDIENT.tag), fluidInput(WATER, 250));
+        create(false, fluidOutput(MAYONNAISE, 250), itemInput(EGGS), itemInput(EGGS), itemInput(EGGS),
+            fluidInput(MILK, 250));
+
+        // Raw foods
+        create(false, itemOutput(CBItems.RAW_BITTERBALLEN), itemInput(RAW_MEAT_DELIGHT.tag),
+            itemInput(WHEAT_FLOURS.tag), fluidInput(MILK, 125));
+        create(false, itemOutput(CBItems.RAW_CHEESE_SOUFFLE), itemInput(CHEESE.tag), itemInput(WHEAT_FLOURS.tag));
+        create(false, itemOutput(CBItems.RAW_CHURROS), itemInput(FOODS_DOUGH_WHEAT.tag), itemInput(Items.SUGAR));
+        create(false, itemOutput(CBItems.RAW_EGGBALL), itemInput(EGGS), itemInput(WHEAT_FLOURS.tag));
+        create(false, itemOutput(CBItems.RAW_FRIES), itemInput(CROPS_POTATO));
+        create(false, itemOutput(CBItems.RAW_FRIKANDEL), itemInput(RAW_MEAT_DELIGHT.tag),
+            itemInput(WHEAT_FLOURS.tag), itemInput(EGGS));
+        create(false, itemOutput(CBItems.RAW_KROKET), itemInput(RAW_MEAT_DELIGHT.tag),
+            itemInput(WHEAT_FLOURS.tag), itemInput(WHEAT_FLOURS.tag), fluidInput(MILK, 250));
+
+        // Foods
+        create(true, itemOutput(KRUIDNOTEN, 2), itemInput(SWEET_DOUGH), itemInput(CRUSHED_NETHER_WART));
+
+        // Misc
+        create(false, itemOutput(SUNFLOWERSTEM.asItem()), itemOutput(SUNFLOWERSTEM, 1, 0.1f), itemInput(SUNFLOWER));
     }
 
-    @SuppressWarnings("unused")
-    GeneratedRecipe NULL,
+    private void create(boolean heated, ProcessingRecipeOutput output, ProcessingRecipeIngredient... ingredients) {
+        create(output.isFluid() ? fluidPath(output.getFluid()) : path(output.getItem()), b -> {
+            if (heated) b.requiresHeat(HeatCondition.HEATED);
+            for (ProcessingRecipeIngredient ingredient : ingredients) ingredient.apply(b);
+            output.apply(b);
+            return b;
+        });
+    }
 
-    CHEESE,
-        AGED = cheese(CBBlocks.AGED_CHEESE, CBItems.AGED_CHEESE_WEDGE, false),
-        YOUNG = cheese(CBBlocks.YOUNG_CHEESE, CBItems.YOUNG_CHEESE_WEDGE, false),
-        UNRIPE = cheese(CBBlocks.UNRIPE_CHEESE, CBItems.UNRIPE_CHEESE_WEDGE, false),
-        WAXED_AGED = cheese(CBBlocks.WAXED_AGED_CHEESE, CBItems.AGED_CHEESE_WEDGE, true),
-        WAXED_YOUNG = cheese(CBBlocks.WAXED_YOUNG_CHEESE, CBItems.YOUNG_CHEESE_WEDGE, true),
-        WAXED_UNRIPE = cheese(CBBlocks.WAXED_UNRIPE_CHEESE, CBItems.UNRIPE_CHEESE_WEDGE, true),
+    private void create(boolean heated, ProcessingRecipeOutput output, ProcessingRecipeOutput output2, ProcessingRecipeIngredient... ingredients) {
+        create(output.isFluid() ? fluidPath(output.getFluid()) : path(output.getItem()), b -> {
+            if (heated) b.requiresHeat(HeatCondition.HEATED);
+            for (ProcessingRecipeIngredient ingredient : ingredients) ingredient.apply(b);
+            output.apply(b);
+            output2.apply(b);
+            return b;
+        });
+    }
 
-    FLUIDS,
-        CURDLED_MILK = create("curdled_milk", b -> b
-            .requiresHeat(HeatCondition.HEATED)
-            .require(CBItems.CRUSHED_NETHER_WART)
-            .require(Tags.Fluids.MILK, 250)
-            .output(CBFluids.CURDLED_MILK.get(), 250)),
-        FRYING_OIL = create("frying_oil", b -> b
-            .requiresHeat(HeatCondition.HEATED)
-            .require(CBItems.CRUSHED_SUNFLOWER_SEEDS)
-            .require(Tags.Fluids.WATER, 250)
-            .output(CBFluids.FRYING_OIL.get(), 250)),
-        KETCHUP = create("ketchup", b -> b
-            .requiresHeat(HeatCondition.HEATED)
-            .require(Items.SUGAR)
-            .require(CBItems.CRUSHED_NETHER_WART)
-            .require(CBTags.Items.KETCHUP_INGREDIENT.tag)
-            .require(CBTags.Items.KETCHUP_INGREDIENT.tag)
-            .require(Tags.Fluids.WATER, 250)
-            .output(CBFluids.KETCHUP.get(), 250)),
-        MAYONNAISE = create("mayonnaise", b -> b
-            .require(Tags.Items.EGGS)
-            .require(Tags.Items.EGGS)
-            .require(Tags.Items.EGGS)
-            .require(Tags.Fluids.MILK, 250)
-            .output(CBFluids.MAYONNAISE.get(), 250)),
+    private ProcessingRecipeIngredient itemInput(ItemLike item) {
+        return ProcessingRecipeIngredient.item(item);
+    }
 
-    SNACKS,
-        BITTERBALLEN = create("raw_bitterballen", b -> b
-            .require(CBTags.Items.RAW_MEAT_DELIGHT.tag)
-            .require(AllTags.AllItemTags.WHEAT_FLOURS.tag)
-            .require(Tags.Fluids.MILK, 125)
-            .output(CBItems.RAW_BITTERBALLEN)),
-        CHEESE_SOUFFLE = create("raw_cheese_souffle", b -> b
-            .require(CBTags.Items.CHEESE.tag)
-            .require(AllTags.AllItemTags.WHEAT_FLOURS.tag)
-            .output(CBItems.RAW_CHEESE_SOUFFLE)),
-        CHURROS = create("raw_churros", b -> b
-            .require(AllTags.AllItemTags.FOODS_DOUGH_WHEAT.tag)
-            .require(Items.SUGAR)
-            .output(CBItems.RAW_CHURROS)),
-        EGGBALL = create("raw_eggball", b -> b
-            .require(Tags.Items.EGGS)
-            .require(AllTags.AllItemTags.WHEAT_FLOURS.tag)
-            .output(CBItems.RAW_EGGBALL)),
-        FRIES = create("raw_fries", b -> b
-            .require(Tags.Items.CROPS_POTATO)
-            .output(CBItems.RAW_FRIES)),
-        FRIKANDEL = create("raw_frikandel", b -> b
-            .require(CBTags.Items.RAW_MEAT_DELIGHT.tag)
-            .require(AllTags.AllItemTags.WHEAT_FLOURS.tag)
-            .require(Tags.Items.EGGS)
-            .output(CBItems.RAW_FRIKANDEL)),
-        KROKET = create("raw_kroket", b -> b
-            .require(CBTags.Items.RAW_MEAT_DELIGHT.tag)
-            .require(AllTags.AllItemTags.WHEAT_FLOURS.tag)
-            .require(AllTags.AllItemTags.WHEAT_FLOURS.tag)
-            .require(Tags.Fluids.MILK, 250)
-            .output(CBItems.RAW_KROKET)),
+    private ProcessingRecipeIngredient itemInput(TagKey<Item> item) {
+        return ProcessingRecipeIngredient.itemTag(item);
+    }
 
-    MISC,
-        KRUIDNOTEN = create("kruidnoten", b -> b
-            .requiresHeat(HeatCondition.HEATED)
-            .require(CBItems.SWEET_DOUGH)
-            .require(CBItems.CRUSHED_NETHER_WART)
-            .output(CBItems.KRUIDNOTEN, 2)),
-        SUNFLOWER_SEEDS = create("sunflower_seeds", b -> b
-            .require(Items.SUNFLOWER)
-            .output(CBBlocks.SUNFLOWERSTEM)
-            .output(0.1f, CBBlocks.SUNFLOWERSTEM));
+    private ProcessingRecipeIngredient fluidInput(TagKey<Fluid> fluid, int amount) {
+        return ProcessingRecipeIngredient.fluidTag(fluid, amount);
+    }
 
-    private GeneratedRecipe cheese(ItemLike input, ItemLike output, boolean waxed) {
-        return create((waxed ? "waxed_" : "") + RegisteredObjectsHelper.getKeyOrThrow(output.asItem()).getPath(), b -> b
-            .require(input)
-            .output(output, 4));
+    private ProcessingRecipeOutput itemOutput(ItemLike item) {
+        return ProcessingRecipeOutput.item(item);
+    }
+
+    private ProcessingRecipeOutput itemOutput(ItemLike item, int amount) {
+        return ProcessingRecipeOutput.item(item, amount);
+    }
+
+    private ProcessingRecipeOutput itemOutput(ItemLike item, int amount, float chance) {
+        return ProcessingRecipeOutput.item(item, amount, chance);
+    }
+
+    private ProcessingRecipeOutput fluidOutput(Holder<Fluid> fluid, int amount) {
+        return ProcessingRecipeOutput.fluid(fluid, amount);
     }
 }

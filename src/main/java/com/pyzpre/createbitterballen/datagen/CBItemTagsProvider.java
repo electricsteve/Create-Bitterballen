@@ -2,9 +2,9 @@ package com.pyzpre.createbitterballen.datagen;
 
 import com.pyzpre.createbitterballen.CreateBitterballen;
 import com.pyzpre.createbitterballen.index.CBBlocks;
-import com.pyzpre.createbitterballen.index.CBTags;
 import com.pyzpre.createbitterballen.index.CBFluids;
 import com.pyzpre.createbitterballen.index.CBItems;
+import com.pyzpre.createbitterballen.index.CBTags;
 
 import net.mehvahdjukaar.supplementaries.reg.ModTags;
 import net.minecraft.core.HolderLookup;
@@ -12,12 +12,11 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -110,11 +109,7 @@ public class CBItemTagsProvider extends ItemTagsProvider {
             .add(Items.ORANGE_TULIP)
             .addOptionalTag(CBTags.Items.BWG_FLOWERS_TULIPS.tag);
         this.tag(CBTags.Items.WRAPPED_SNACKS.tag)
-            .add(CBItems.WRAPPED_FRIES.value())
-            .add(CBItems.WRAPPED_CHURROS.value())
-            .add(CBItems.WRAPPED_COATED_CHURROS.value())
-            .add(CBItems.WRAPPED_STROOPWAFEL.value())
-            .add(CBItems.WRAPPED_COATED_STROOPWAFEL.value());
+            .addAll(CBItems.WRAPPED_MAP.values().stream().map(DeferredHolder::getKey).sorted().toList());
         // mc
         this.tag(ItemTags.CHICKEN_FOOD)
             .add(CBBlocks.SUNFLOWERSTEM.asItem());
@@ -124,12 +119,8 @@ public class CBItemTagsProvider extends ItemTagsProvider {
         // supplementaries
         this.tag(ModTags.COOKIES)
             .add(CBItems.STROOPWAFEL.value())
-            .add(CBItems.CHOCOLATE_GLAZED_STROOPWAFEL.value())
+            .add(CBItems.COATED_STROOPWAFEL.value())
             .add(CBItems.SPECULAAS.value());
-    }
-
-    private static TagKey<Item> cTag(String name) {
-        return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", name));
     }
 
     private static ResourceLocation fd(String name) {
