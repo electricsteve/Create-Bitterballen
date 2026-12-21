@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- speculaas can now be put in the supplementaries jar just like stroopwafels
+
 ## 1.1.0
 
 - general code cleanup
