@@ -34,7 +34,6 @@ import java.util.function.Supplier;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
-// TODO: what is this...
 public class CBSounds {
     public static final Map<ResourceLocation, SoundEntry> ALL = new HashMap<>();
 
@@ -73,11 +72,6 @@ public class CBSounds {
         return new SoundEntryProvider(generator);
     }
 
-    public static void playItemPickup(Player player) {
-        player.level().playSound(null, player.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, .2f,
-            1f + CreateBitterballen.RANDOM.nextFloat());
-    }
-
     @ParametersAreNonnullByDefault
     @MethodsReturnNonnullByDefault
     public static class SoundEntryProvider implements DataProvider {
@@ -94,19 +88,16 @@ public class CBSounds {
 
         @Override
         public String getName() {
-            return "Create Custom Sounds";
+            return "Create: Bitterballen's Custom Sounds";
         }
 
         public CompletableFuture<?> generate(Path path, CachedOutput cache) {
-            path = path.resolve("assets/create_bic_bit");
+            path = path.resolve("assets/" + CreateBitterballen.MOD_ID);
             JsonObject json = new JsonObject();
             ALL.entrySet()
                 .stream()
                 .sorted(Map.Entry.comparingByKey())
-                .forEach(entry -> {
-                    entry.getValue()
-                        .write(json);
-                });
+                .forEach(entry -> entry.getValue().write(json));
             return DataProvider.saveStable(cache, json, path.resolve("sounds.json"));
         }
     }
@@ -202,6 +193,8 @@ public class CBSounds {
 
         public abstract void write(JsonObject json);
 
+        public abstract Holder<SoundEvent> getMainEventHolder();
+
         public abstract SoundEvent getMainEvent();
 
         public String getSubtitleKey() {
@@ -264,7 +257,6 @@ public class CBSounds {
     }
 
     private static class WrappedSoundEntry extends SoundEntry {
-
         private final List<ConfiguredSoundEvent> wrappedEvents;
         private final List<CompiledSoundEvent> compiledEvents;
 
@@ -293,6 +285,10 @@ public class CBSounds {
             }
         }
 
+        @Override
+        public Holder<SoundEvent> getMainEventHolder() {
+            return compiledEvents.getFirst().event();
+        }
 
         @Override
         public SoundEvent getMainEvent() {
@@ -347,43 +343,34 @@ public class CBSounds {
     }
 
     private static class CustomSoundEntry extends SoundEntry {
+        protected List<ResourceLocation> variants;
+        protected DeferredHolder<SoundEvent, SoundEvent> event;
 
-        private final List<ConfiguredSoundEvent> wrappedEvents = List.of();
-        private List<WrappedSoundEntry.CompiledSoundEvent> compiledEvents;
-        private final List<ResourceLocation> variants;
-        private DeferredHolder<SoundEvent, SoundEvent> event;
-
-        public CustomSoundEntry(ResourceLocation id, List<ResourceLocation> variants, String subtitle, SoundSource category, int attenuationDistance) {
+        public CustomSoundEntry(ResourceLocation id, List<ResourceLocation> variants, String subtitle,
+                                SoundSource category, int attenuationDistance) {
             super(id, subtitle, category, attenuationDistance);
             this.variants = variants;
         }
 
-        protected ResourceLocation getIdOf(int i) {
-            return ResourceLocation.fromNamespaceAndPath(id.getNamespace(), i == 0 ? id.getPath() : id.getPath() + "_compounded_" + i);
-        }
-
         @Override
         public void prepare() {
-            for (int i = 0; i < wrappedEvents.size(); i++) {
-                ConfiguredSoundEvent wrapped = wrappedEvents.get(i);
-                ResourceLocation location = getIdOf(i);
-                DeferredHolder<SoundEvent, SoundEvent> event = DeferredHolder.create(Registries.SOUND_EVENT, location);
-                compiledEvents.add(new WrappedSoundEntry.CompiledSoundEvent(event, wrapped.volume(), wrapped.pitch()));
-            }
+            event = DeferredHolder.create(Registries.SOUND_EVENT, id);
         }
 
         @Override
         public void register(RegisterEvent.RegisterHelper<SoundEvent> helper) {
-            for (WrappedSoundEntry.CompiledSoundEvent compiledEvent : compiledEvents) {
-                ResourceLocation location = compiledEvent.event().getId();
-                helper.register(location, SoundEvent.createVariableRangeEvent(location));
-            }
+            ResourceLocation location = event.getId();
+            helper.register(location, SoundEvent.createVariableRangeEvent(location));
         }
 
+        @Override
+        public Holder<SoundEvent> getMainEventHolder() {
+            return event;
+        }
 
         @Override
         public SoundEvent getMainEvent() {
-            return compiledEvents.getFirst().event().get();
+            return event.get();
         }
 
         @Override
@@ -424,5 +411,4 @@ public class CBSounds {
         }
 
     }
-
 }
