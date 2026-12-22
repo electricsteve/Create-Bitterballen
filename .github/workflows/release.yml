@@ -20,7 +20,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Build + Publish
-        run: ./gradlew publishMods
+        run: ./gradlew publishMods publish
         env:
           RELEASE: true
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
@@ -29,6 +29,8 @@ jobs:
           DRYRUN_DISCORD_WEBHOOK: ${{ secrets.DRYRUN_DISCORD_WEBHOOK }}
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MAVEN_USER: ${{ secrets.MAVEN_USER }}
+          MAVEN_PASS: ${{ secrets.MAVEN_PASS }}
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:

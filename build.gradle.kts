@@ -177,7 +177,13 @@ publishing {
         }
     }
     repositories {
-        // TODO: setup a maven repository
+        maven {
+            url = uri("https://maven.electricsteve.dev/" + if (releaseEnv) "releases" else "snapshots")
+            credentials {
+                username = providers.environmentVariable("MAVEN_USER").get()
+                password = providers.environmentVariable("MAVEN_PASS").get()
+            }
+        }
     }
 }
 
