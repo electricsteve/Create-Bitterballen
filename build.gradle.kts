@@ -180,8 +180,8 @@ publishing {
         maven {
             url = uri("https://maven.electricsteve.dev/" + if (releaseEnv) "releases" else "snapshots")
             credentials {
-                username = providers.environmentVariable("MAVEN_USER").get()
-                password = providers.environmentVariable("MAVEN_PASS").get()
+                username = providers.environmentVariable("MAVEN_USER").orNull
+                password = providers.environmentVariable("MAVEN_PASS").orNull
             }
         }
     }
