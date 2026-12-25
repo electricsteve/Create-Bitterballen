@@ -65,7 +65,6 @@ import java.util.concurrent.CompletableFuture;
 
 @Mod(CreateBitterballen.MOD_ID)
 public class CreateBitterballen {
-
     public static final String MOD_ID = "create_bic_bit";
     public static final CreateRegistrate REGISTRATE = CreateRegistrate.create(CreateBitterballen.MOD_ID)
         .defaultCreativeTab((ResourceKey<CreativeModeTab>) null)
@@ -73,8 +72,6 @@ public class CreateBitterballen {
             new ItemDescription.Modifier(item, FontHelper.Palette.STANDARD_CREATE)
                 .andThen(TooltipModifier.mapNull(KineticStats.create(item)))
         );
-
-    public static final Random RANDOM = new Random();
 
     public CreateBitterballen(IEventBus eventBus) {
         REGISTRATE.registerEventListeners(eventBus);

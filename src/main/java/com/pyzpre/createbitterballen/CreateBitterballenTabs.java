@@ -18,7 +18,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class CreateBitterballenTabs {
 
     private static final DeferredRegister<CreativeModeTab> TAB_REGISTER = DeferredRegister
-        .create(Registries.CREATIVE_MODE_TAB, "create_bic_bit");
+        .create(Registries.CREATIVE_MODE_TAB, CreateBitterballen.MOD_ID);
     @SuppressWarnings("unused")
     public static final Holder<CreativeModeTab> BASE = TAB_REGISTER.register("base", CreateBitterballenTabs::base);
 

@@ -36,7 +36,7 @@ dependencies {
 
     // JEI
     compileOnly("mezz.jei:jei-${minecraftVersion}-neoforge-api:${jeiVersion}")
-    localRuntime("mezz.jei:jei-${minecraftVersion}-neoforge:${jeiVersion}")
+    runtimeOnly("mezz.jei:jei-${minecraftVersion}-neoforge:${jeiVersion}")
 
     // Data generation
     implementation("maven.modrinth:R2OftAxM:XTVZDOol") // Farmer's delight
@@ -219,7 +219,7 @@ publishMods {
         accessToken.set(providers.environmentVariable("MODRINTH_TOKEN"))
         minecraftVersions.addAll(compatibleMCVersions)
         environment.set(CLIENT_AND_SERVER)
-        requires("LNytGWDc") // Create & Bitterballen
+        requires("LNytGWDc") // Create
     }
     github {
         repository.set("electricsteve/create-bitterballen")
@@ -234,6 +234,10 @@ publishMods {
         avatarUrl.set("https://raw.githubusercontent.com/electricsteve/Create-Bitterballen/refs/heads/1.21.1/src/main/resources/icon.png")
         content.set(changelog.map { "# $modName $modVersion\n## Changes\n$it\n\n<@&${discordPing.get()}>" })
         // Reorder the platform links
-        setPlatforms(publishMods.platforms.getByName("modrinth"), publishMods.platforms.getByName("curseforge"), publishMods.platforms.getByName("github"))
+        setPlatforms(
+            publishMods.platforms.getByName("modrinth"),
+            publishMods.platforms.getByName("curseforge"),
+            publishMods.platforms.getByName("github")
+        )
     }
 }
