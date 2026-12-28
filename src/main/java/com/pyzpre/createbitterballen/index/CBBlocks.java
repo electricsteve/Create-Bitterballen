@@ -45,7 +45,6 @@ public class CBBlocks {
                 .noCollission()
                 .instabreak()
                 .noOcclusion()
-                .strength(1.0f)
                 .pushReaction(PushReaction.DESTROY)
                 .mapColor(MapColor.PLANT)
                 .sound(SoundType.GRASS))
