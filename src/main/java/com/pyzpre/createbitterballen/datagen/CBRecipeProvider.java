@@ -159,7 +159,7 @@ public class CBRecipeProvider extends BaseRecipeProvider {
         return create(result::get);
     }
 
-    public class GeneratedRecipeBuilder {
+    class GeneratedRecipeBuilder {
         private String suffix = "";
         private final Supplier<? extends ItemLike> result;
         private final List<ICondition> recipeConditions = new ArrayList<>();
@@ -171,50 +171,50 @@ public class CBRecipeProvider extends BaseRecipeProvider {
             this.result = result;
         }
 
-        public GeneratedRecipeBuilder returns(int amount) {
+        GeneratedRecipeBuilder returns(int amount) {
             this.amount = amount;
             return this;
         }
 
-        public GeneratedRecipeBuilder unlockedBy(Supplier<? extends ItemLike> item) {
+        GeneratedRecipeBuilder unlockedBy(Supplier<? extends ItemLike> item) {
             this.unlockedBy = () -> ItemPredicate.Builder.item()
                 .of(item.get())
                 .build();
             return this;
         }
 
-        public GeneratedRecipeBuilder unlockedByTag(Supplier<TagKey<Item>> tag) {
+        GeneratedRecipeBuilder unlockedByTag(Supplier<TagKey<Item>> tag) {
             this.unlockedBy = () -> ItemPredicate.Builder.item()
                 .of(tag.get())
                 .build();
             return this;
         }
 
-        public GeneratedRecipeBuilder category(RecipeCategory category) {
+        GeneratedRecipeBuilder category(RecipeCategory category) {
             this.category = category;
             return this;
         }
 
-        public GeneratedRecipeBuilder whenModLoaded(String modid) {
+        GeneratedRecipeBuilder whenModLoaded(String modid) {
             return withCondition(new ModLoadedCondition(modid));
         }
 
-        public GeneratedRecipeBuilder whenModMissing(String modid) {
+        GeneratedRecipeBuilder whenModMissing(String modid) {
             return withCondition(new NotCondition(new ModLoadedCondition(modid)));
         }
 
-        public GeneratedRecipeBuilder withCondition(ICondition condition) {
+        GeneratedRecipeBuilder withCondition(ICondition condition) {
             recipeConditions.add(condition);
             return this;
         }
 
-        public GeneratedRecipeBuilder withSuffix(String suffix) {
+        GeneratedRecipeBuilder withSuffix(String suffix) {
             this.suffix = suffix;
             return this;
         }
 
         // FIXME 5.1 refactor - recipe categories as markers instead of sections?
-        public BaseRecipeProvider.GeneratedRecipe viaShaped(UnaryOperator<ShapedRecipeBuilder> builder) {
+        BaseRecipeProvider.GeneratedRecipe viaShaped(UnaryOperator<ShapedRecipeBuilder> builder) {
             return register(consumer -> {
                 ShapedRecipeBuilder b =
                     builder.apply(ShapedRecipeBuilder.shaped(category, result.get(), amount));
@@ -224,7 +224,7 @@ public class CBRecipeProvider extends BaseRecipeProvider {
             });
         }
 
-        public BaseRecipeProvider.GeneratedRecipe viaShapeless(UnaryOperator<ShapelessRecipeBuilder> builder) {
+        BaseRecipeProvider.GeneratedRecipe viaShapeless(UnaryOperator<ShapelessRecipeBuilder> builder) {
             return register(recipeOutput -> {
                 ShapelessRecipeBuilder b =
                     builder.apply(ShapelessRecipeBuilder.shapeless(category, result.get(), amount));
@@ -249,19 +249,19 @@ public class CBRecipeProvider extends BaseRecipeProvider {
             return RegisteredObjectsHelper.getKeyOrThrow(result.get().asItem());
         }
 
-        public GeneratedRecipeBuilder.GeneratedCookingRecipeBuilder viaCooking(Supplier<? extends ItemLike> item) {
+        GeneratedRecipeBuilder.GeneratedCookingRecipeBuilder viaCooking(Supplier<? extends ItemLike> item) {
             return unlockedBy(item).viaCookingIngredient(() -> Ingredient.of(item.get()));
         }
 
-        public GeneratedRecipeBuilder.GeneratedCookingRecipeBuilder viaCookingTag(Supplier<TagKey<Item>> tag) {
+        GeneratedRecipeBuilder.GeneratedCookingRecipeBuilder viaCookingTag(Supplier<TagKey<Item>> tag) {
             return unlockedByTag(tag).viaCookingIngredient(() -> Ingredient.of(tag.get()));
         }
 
-        public GeneratedRecipeBuilder.GeneratedCookingRecipeBuilder viaCookingIngredient(Supplier<Ingredient> ingredient) {
+        GeneratedRecipeBuilder.GeneratedCookingRecipeBuilder viaCookingIngredient(Supplier<Ingredient> ingredient) {
             return new GeneratedRecipeBuilder.GeneratedCookingRecipeBuilder(ingredient);
         }
 
-        public class GeneratedCookingRecipeBuilder {
+        class GeneratedCookingRecipeBuilder {
 
             private final Supplier<Ingredient> ingredient;
             private float exp;
@@ -273,39 +273,39 @@ public class CBRecipeProvider extends BaseRecipeProvider {
                 exp = 0.2f;
             }
 
-            public GeneratedRecipeBuilder.GeneratedCookingRecipeBuilder forDuration(int duration) {
+            GeneratedRecipeBuilder.GeneratedCookingRecipeBuilder forDuration(int duration) {
                 cookingTime = duration;
                 return this;
             }
 
-            public GeneratedRecipeBuilder.GeneratedCookingRecipeBuilder rewardXP(float xp) {
+            GeneratedRecipeBuilder.GeneratedCookingRecipeBuilder rewardXP(float xp) {
                 exp = xp;
                 return this;
             }
 
-            public BaseRecipeProvider.GeneratedRecipe inFurnace() {
+            BaseRecipeProvider.GeneratedRecipe inFurnace() {
                 return inFurnace(b -> b);
             }
 
-            public BaseRecipeProvider.GeneratedRecipe inFurnace(UnaryOperator<SimpleCookingRecipeBuilder> builder) {
+            BaseRecipeProvider.GeneratedRecipe inFurnace(UnaryOperator<SimpleCookingRecipeBuilder> builder) {
                 return create(RecipeSerializer.SMELTING_RECIPE, builder, SmeltingRecipe::new, 1, 1);
             }
 
-            public BaseRecipeProvider.GeneratedRecipe inSmoker() {
+            BaseRecipeProvider.GeneratedRecipe inSmoker() {
                 return inSmoker(b -> b);
             }
 
-            public BaseRecipeProvider.GeneratedRecipe inSmoker(UnaryOperator<SimpleCookingRecipeBuilder> builder) {
+            BaseRecipeProvider.GeneratedRecipe inSmoker(UnaryOperator<SimpleCookingRecipeBuilder> builder) {
                 create(RecipeSerializer.SMELTING_RECIPE, builder, SmeltingRecipe::new, 1, 1);
                 create(RecipeSerializer.CAMPFIRE_COOKING_RECIPE, builder, CampfireCookingRecipe::new, 3, 0);
                 return create(RecipeSerializer.SMOKING_RECIPE, builder, SmokingRecipe::new, .5f, 1);
             }
 
-            public BaseRecipeProvider.GeneratedRecipe inBlastFurnace() {
+            BaseRecipeProvider.GeneratedRecipe inBlastFurnace() {
                 return inBlastFurnace(b -> b);
             }
 
-            public BaseRecipeProvider.GeneratedRecipe inBlastFurnace(UnaryOperator<SimpleCookingRecipeBuilder> builder) {
+            BaseRecipeProvider.GeneratedRecipe inBlastFurnace(UnaryOperator<SimpleCookingRecipeBuilder> builder) {
                 create(RecipeSerializer.SMELTING_RECIPE, builder, SmeltingRecipe::new, 1, 1);
                 return create(RecipeSerializer.BLASTING_RECIPE, builder, BlastingRecipe::new, .5f, 1);
             }
