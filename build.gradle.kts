@@ -225,6 +225,7 @@ publishMods {
         repository.set("electricsteve/create-bitterballen")
         accessToken.set(providers.environmentVariable("GITHUB_TOKEN"))
         commitish.set(minecraftVersion) // The main branch, should be the same as the Minecraft version
+        tagName.set("v${project.version}")
     }
     discord {
         webhookUrl.set(providers.environmentVariable("DISCORD_WEBHOOK"))

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2
+
+- fix: sunflower seeds don't insta break
+- some behind the scenes stuff (now published to a maven repo)
+
 ## 1.1.1
 
 - speculaas can now be put in the supplementaries jar just like stroopwafels

@@ -1,1 +1,2 @@
-- speculaas can now be put in the supplementaries jar just like stroopwafels
+- fix: sunflower seeds don't insta break
+- some behind the scenes stuff (now published to a maven repo)
