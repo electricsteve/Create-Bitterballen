@@ -187,7 +187,7 @@ public class CheeseBlock extends Block implements ChangeOverTimeBlock<CheeseBloc
 
     @Override
     protected boolean isRandomlyTicking(BlockState blockState) {
-        return waxed && getNext(blockState).isPresent();
+        return !waxed && getNext(blockState).isPresent();
     }
 
     public enum AgingState implements StringRepresentable {
