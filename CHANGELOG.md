@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3
+
+- fix: cheese block not aging
+
 ## 1.1.2
 
 - fix: sunflower seeds don't insta break
